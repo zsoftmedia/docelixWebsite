@@ -1,0 +1,198 @@
+"use client";
+
+import { createClient, type Session, type SupabaseClient } from "@supabase/supabase-js";
+import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import type { Locale } from "@/lib/site";
+
+type DemoRequest = {
+  id: string;
+  first_name: string;
+  last_name: string;
+  company: string;
+  email: string;
+  team_size: string | null;
+  message: string | null;
+  status: "new" | "contacted" | "closed";
+  created_at: string;
+};
+type Post = {
+  id: string; locale: "de" | "en"; slug: string; title: string; excerpt: string;
+  content: string; cover_image_url: string | null; status: "draft" | "published";
+  published_at: string | null; updated_at: string;
+};
+type PostForm = { locale: "de" | "en"; slug: string; title: string; excerpt: string; content: string; cover_image_url: string; status: "draft" | "published" };
+const blankPost = (): PostForm => ({ locale: "de", slug: "", title: "", excerpt: "", content: "", cover_image_url: "", status: "draft" });
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+
+function slugify(value: string) {
+  return value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 180);
+}
+
+export function AdminDashboard({ locale }: { locale: Locale }) {
+  const de = locale === "de";
+  const client = useMemo<SupabaseClient | null>(() => {
+    if (!supabaseUrl || !supabaseAnonKey) return null;
+    return createClient(supabaseUrl, supabaseAnonKey);
+  }, []);
+  const [session, setSession] = useState<Session | null>(null);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [tab, setTab] = useState<"requests" | "blog">("requests");
+  const [requests, setRequests] = useState<DemoRequest[]>([]);
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [form, setForm] = useState<PostForm>(blankPost);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    if (!client) return;
+    client.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data } = client.auth.onAuthStateChange((_event, nextSession) => setSession(nextSession));
+    return () => data.subscription.unsubscribe();
+  }, [client]);
+
+  const adminFetch = useCallback(async (path: string, init: RequestInit = {}) => {
+    if (!session?.access_token) throw new Error(de ? "Bitte melden Sie sich erneut an." : "Please sign in again.");
+    const response = await fetch(path, {
+      ...init,
+      headers: { "content-type": "application/json", authorization: `Bearer ${session.access_token}`, ...(init.headers || {}) },
+      cache: "no-store",
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || (de ? "Die Anfrage ist fehlgeschlagen." : "The request failed."));
+    return result;
+  }, [de, session?.access_token]);
+
+  const loadDashboard = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const [requestResult, postResult] = await Promise.all([
+        adminFetch("/api/admin/demo-requests"),
+        adminFetch("/api/admin/blog-posts"),
+      ]);
+      setRequests(requestResult.data || []);
+      setPosts(postResult.data || []);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : (de ? "Daten konnten nicht geladen werden." : "Could not load data."));
+    } finally {
+      setLoading(false);
+    }
+  }, [adminFetch, de]);
+
+  useEffect(() => { if (session) void loadDashboard(); }, [session, loadDashboard]);
+
+  async function signIn(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!client) return;
+    setLoading(true); setError("");
+    const { data, error: authError } = await client.auth.signInWithPassword({ email: email.trim(), password });
+    setLoading(false);
+    if (authError) { setError(de ? "Anmeldung fehlgeschlagen. Prüfen Sie E-Mail und Passwort." : "Sign-in failed. Check your email and password."); return; }
+    setSession(data.session);
+  }
+
+  async function signOut() {
+    await client?.auth.signOut();
+    setSession(null); setRequests([]); setPosts([]);
+  }
+
+  async function updateStatus(id: string, status: DemoRequest["status"]) {
+    setError(""); setNotice("");
+    try {
+      await adminFetch(`/api/admin/demo-requests/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify({ status }) });
+      setRequests((items) => items.map((item) => item.id === id ? { ...item, status } : item));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : (de ? "Status konnte nicht geändert werden." : "Could not update status."));
+    }
+  }
+
+  function editPost(post: Post) {
+    setEditingId(post.id);
+    setForm({ locale: post.locale, slug: post.slug, title: post.title, excerpt: post.excerpt, content: post.content, cover_image_url: post.cover_image_url || "", status: post.status });
+    setNotice("");
+    setTab("blog");
+  }
+
+  function resetEditor() { setEditingId(null); setForm(blankPost()); setNotice(""); }
+
+  async function savePost(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSaving(true); setError(""); setNotice("");
+    try {
+      const path = editingId ? `/api/admin/blog-posts/${encodeURIComponent(editingId)}` : "/api/admin/blog-posts";
+      await adminFetch(path, { method: editingId ? "PATCH" : "POST", body: JSON.stringify({ ...form, cover_image_url: form.cover_image_url || null }) });
+      await loadDashboard();
+      resetEditor();
+      setNotice(de ? (form.status === "published" ? "Beitrag veröffentlicht." : "Entwurf gespeichert.") : (form.status === "published" ? "Article published." : "Draft saved."));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : (de ? "Beitrag konnte nicht gespeichert werden." : "Could not save article."));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  if (!client) return <section className="admin-login"><span className="eyebrow">Docelix CMS</span><h1>{de ? "Admin-Konfiguration fehlt" : "Admin configuration missing"}</h1><p>{de ? "Für die Admin-Anmeldung müssen NEXT_PUBLIC_SUPABASE_URL und NEXT_PUBLIC_SUPABASE_ANON_KEY in der Website-Umgebung gesetzt sein." : "Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in the website environment to enable admin sign-in."}</p></section>;
+
+  if (!session) return <section className="admin-login">
+    <span className="eyebrow">Docelix CMS</span>
+    <h1>{de ? "Admin-Anmeldung" : "Admin sign in"}</h1>
+    <p>{de ? "Melden Sie sich mit Ihrem Docelix-Administratorkonto an." : "Sign in with your Docelix administrator account."}</p>
+    <form onSubmit={signIn}>
+      <label>{de ? "E-Mail" : "Email"}<input type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} required/></label>
+      <label>{de ? "Passwort" : "Password"}<input type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required/></label>
+      {error && <p className="admin-error" role="alert">{error}</p>}
+      <button className="button" type="submit" disabled={loading}>{loading ? (de ? "Wird angemeldet …" : "Signing in …") : (de ? "Anmelden" : "Sign in")} →</button>
+    </form>
+  </section>;
+
+  return <section className="admin-shell">
+    <header className="admin-topbar"><div><span className="eyebrow">Docelix CMS</span><h1>{de ? "Inhalte & Anfragen" : "Content & requests"}</h1><p>{session.user.email}</p></div><button type="button" className="button button--secondary" onClick={signOut}>{de ? "Abmelden" : "Sign out"}</button></header>
+    <div className="admin-tabs" role="tablist">
+      <button type="button" role="tab" aria-selected={tab === "requests"} className={tab === "requests" ? "is-active" : ""} onClick={() => setTab("requests")}>{de ? "Demo-Anfragen" : "Demo requests"} <span>{requests.length}</span></button>
+      <button type="button" role="tab" aria-selected={tab === "blog"} className={tab === "blog" ? "is-active" : ""} onClick={() => setTab("blog")}>{de ? "Blog" : "Blog"} <span>{posts.length}</span></button>
+      <button type="button" className="admin-refresh" onClick={() => void loadDashboard()} disabled={loading}>{de ? "Aktualisieren" : "Refresh"} ↻</button>
+    </div>
+    {error && <p className="admin-error admin-alert" role="alert">{error}</p>}
+    {notice && <p className="admin-notice" role="status">{notice}</p>}
+    {loading && <p className="admin-loading">{de ? "Wird geladen …" : "Loading …"}</p>}
+
+    {tab === "requests" && <div className="admin-requests">
+      {requests.length === 0 && !loading && <div className="admin-empty"><h2>{de ? "Noch keine Anfragen" : "No demo requests yet"}</h2><p>{de ? "Neue Anfragen aus dem Website-Formular erscheinen hier." : "New website requests will appear here."}</p></div>}
+      {requests.map((request) => <article className="admin-request" key={request.id}>
+        <div className="admin-request__main"><div className="admin-request__heading"><h2>{request.first_name} {request.last_name}</h2><time dateTime={request.created_at}>{new Intl.DateTimeFormat(de ? "de-AT" : "en-AT", { dateStyle: "medium", timeStyle: "short" }).format(new Date(request.created_at))}</time></div>
+          <p className="admin-request__company">{request.company}{request.team_size ? <span> · {de ? "Team" : "Team"} {request.team_size}</span> : null}</p>
+          <a href={`mailto:${encodeURIComponent(request.email)}`}>{request.email}</a>
+          {request.message && <p className="admin-request__message">{request.message}</p>}
+        </div>
+        <label className="admin-status">{de ? "Status" : "Status"}<select value={request.status} onChange={(event) => void updateStatus(request.id, event.target.value as DemoRequest["status"])}>
+          <option value="new">{de ? "Neu" : "New"}</option><option value="contacted">{de ? "Kontaktiert" : "Contacted"}</option><option value="closed">{de ? "Abgeschlossen" : "Closed"}</option>
+        </select></label>
+      </article>)}
+    </div>}
+
+    {tab === "blog" && <div className="admin-blog-layout">
+      <section className="admin-editor">
+        <div className="admin-section-heading"><div><span className="eyebrow">{editingId ? (de ? "Beitrag bearbeiten" : "Edit article") : (de ? "Neuer Beitrag" : "New article")}</span><h2>{de ? "Blogbeitrag erstellen" : "Create a blog article"}</h2></div>{editingId && <button className="admin-text-button" type="button" onClick={resetEditor}>{de ? "Abbrechen" : "Cancel"}</button>}</div>
+        <form onSubmit={savePost}>
+          <div className="admin-form-grid"><label>{de ? "Sprache" : "Language"}<select value={form.locale} onChange={(event) => setForm((current) => ({ ...current, locale: event.target.value as "de" | "en" }))}><option value="de">Deutsch</option><option value="en">English</option></select></label>
+            <label>{de ? "Status" : "Status"}<select value={form.status} onChange={(event) => setForm((current) => ({ ...current, status: event.target.value as "draft" | "published" }))}><option value="draft">{de ? "Entwurf" : "Draft"}</option><option value="published">{de ? "Veröffentlicht" : "Published"}</option></select></label></div>
+          <label>{de ? "Titel" : "Title"}<input value={form.title} maxLength={180} onChange={(event) => setForm((current) => ({ ...current, title: event.target.value, slug: editingId ? current.slug : slugify(event.target.value) }))} required/></label>
+          <label>URL slug<input value={form.slug} maxLength={180} pattern="[a-z0-9]+(-[a-z0-9]+)*" onChange={(event) => setForm((current) => ({ ...current, slug: slugify(event.target.value) }))} required/><small>/{form.locale}/blog/{form.slug || "artikel-titel"}</small></label>
+          <label>{de ? "Kurzbeschreibung" : "Excerpt"}<textarea value={form.excerpt} maxLength={500} rows={3} onChange={(event) => setForm((current) => ({ ...current, excerpt: event.target.value }))} required/></label>
+          <label>{de ? "Titelbild-URL (optional)" : "Cover image URL (optional)"}<input type="url" value={form.cover_image_url} onChange={(event) => setForm((current) => ({ ...current, cover_image_url: event.target.value }))} placeholder="https://…"/></label>
+          <label>{de ? "Artikeltext (Markdown)" : "Article body (Markdown)"}<textarea className="admin-content-input" value={form.content} maxLength={100000} rows={14} onChange={(event) => setForm((current) => ({ ...current, content: event.target.value }))} placeholder={de ? "# Zwischenüberschrift\n\nAbsatztext …" : "# Section heading\n\nParagraph text …"} required/></label>
+          <div className="admin-editor__actions"><button className="button" type="submit" disabled={saving}>{saving ? (de ? "Wird gespeichert …" : "Saving …") : (form.status === "published" ? (de ? "Veröffentlichen" : "Publish") : (de ? "Entwurf speichern" : "Save draft"))}</button></div>
+        </form>
+      </section>
+      <aside className="admin-posts"><div className="admin-section-heading"><div><span className="eyebrow">{de ? "Bibliothek" : "Library"}</span><h2>{de ? "Beiträge" : "Articles"}</h2></div></div>
+        {posts.length === 0 && <p className="admin-muted">{de ? "Noch keine Beiträge angelegt." : "No articles yet."}</p>}
+        {posts.map((post) => <article className="admin-post" key={post.id}><div><span className={`admin-post__status admin-post__status--${post.status}`}>{post.status === "published" ? (de ? "Veröffentlicht" : "Published") : (de ? "Entwurf" : "Draft")}</span><strong>{post.title}</strong><small>{post.locale.toUpperCase()} · /{post.slug}</small></div><button type="button" onClick={() => editPost(post)}>{de ? "Bearbeiten" : "Edit"}</button></article>)}
+      </aside>
+    </div>}
+  </section>;
+}
