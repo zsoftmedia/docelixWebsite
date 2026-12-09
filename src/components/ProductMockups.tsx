@@ -12,7 +12,7 @@ export function DashboardMockup({ locale }: { locale: "de" | "en" }) {
       priority
       sizes="(max-width: 900px) 100vw, 58vw"
     />
-    <figcaption>{de ? "Produktvorschau mit synthetischen Daten · Mobile Apps: Demnächst" : "Product preview with synthetic data · Mobile apps: Coming soon"}</figcaption>
+    <figcaption>{de ? "Produktvorschau mit synthetischen Daten" : "Product preview with synthetic data"}</figcaption>
   </figure>;
 }
 

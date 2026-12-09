@@ -10,7 +10,7 @@ export function Logo({ locale, inverted = false }: { locale: Locale; inverted?: 
       width={1879}
       height={462}
       priority
-      sizes="(max-width: 680px) 118px, 136px"
+      sizes={inverted ? "156px" : "(max-width: 680px) 136px, (max-width: 1450px) 150px, 176px"}
     />
   </Link>;
 }

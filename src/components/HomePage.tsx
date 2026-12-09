@@ -1,17 +1,19 @@
 import Link from "next/link";
 import Image from "next/image";
-import { copy, getHomepageFeatures, operationalFeatures } from "@/lib/content";
+import { copy, operationalFeatures } from "@/lib/content";
 import { siteUrl, type Locale } from "@/lib/site";
 import { AvailabilityBadge } from "./AvailabilityBadge";
 import { FinalCTA } from "./FinalCTA";
 import { Icon } from "./Icon";
 import { IntegrationPreview } from "./IntegrationsPage";
 import { VatCalculator } from "./VatCalculator";
-import { DashboardMockup, InvoiceReviewMockup } from "./ProductMockups";
+import { InvoicePaymentSection } from "./InvoicePaymentSection";
+import { ToolkitSection } from "./ToolkitSection";
+import { HeroDashboardVisual } from "./HeroDashboardVisual";
+import { InvoiceReviewMockup } from "./ProductMockups";
 
 export function HomePage({ locale }: { locale: Locale }) {
   const c = copy[locale];
-  const features = getHomepageFeatures(locale);
   const de = locale === "de";
   const homeFaq = de ? [
     ["Welche E-Rechnungsformate unterstützt Docelix?", "Die Beta umfasst PDF, ZUGFeRD PDF und XML, Standard UBL XML sowie B2G PEPPOL UBL als Download. Eine direkte Übertragung ist nicht allgemein bestätigt."],
@@ -39,20 +41,16 @@ export function HomePage({ locale }: { locale: Locale }) {
   };
   return <main>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}/>
-    <section className="hero section-shell">
+    <section className="home-hero"><div className="hero section-shell">
       <div className="hero-copy">
-        <span className="pill"><i/><span>{c.hero.badge}</span></span>
         <h1>{c.hero.title}</h1>
         <p>{c.hero.text}</p>
-        <div className="hero-actions"><Link className="button" href={`/${locale}/demo`}>{c.hero.primary}<Icon name="arrow" size={18}/></Link><Link className="button button--secondary" href={`/${locale}/features`}>{c.hero.secondary}</Link></div>
         <div className="hero-assurance"><span><Icon name="shield" size={17}/>{locale === "de" ? "Kontrollierte Zugriffe" : "Controlled access"}</span><span><Icon name="clock" size={17}/>{locale === "de" ? "Persönliche Einführung" : "Personal onboarding"}</span></div>
       </div>
-      <div className="hero-visual"><DashboardMockup locale={locale}/></div>
-    </section>
+      <HeroDashboardVisual locale={locale}/>
+    </div></section>
 
-    <VatCalculator locale={locale}/>
-
-    <section className="benefit-strip section-shell" aria-label={locale === "de" ? "Vorteile" : "Benefits"}>{c.benefits.map(([title, text], index) => <div key={title}><span className="benefit-number">0{index + 1}</span><div><h2>{title}</h2><p>{text}</p></div></div>)}</section>
+    <ToolkitSection locale={locale}/>
 
     <section className="business-showcase" aria-labelledby="business-showcase-title">
       <div className="business-showcase__image">
@@ -67,14 +65,17 @@ export function HomePage({ locale }: { locale: Locale }) {
       </div>
     </section>
 
-    <section className="workflow-section section-block">
+    <InvoicePaymentSection locale={locale}/>
+
+    <VatCalculator locale={locale}/>
+
+    <section className="benefit-strip section-shell" aria-label={locale === "de" ? "Vorteile" : "Benefits"}>{c.benefits.map(([title, text], index) => <div key={title}><span className="benefit-number">0{index + 1}</span><div><h2>{title}</h2><p>{text}</p></div></div>)}</section>
+
+
+
+    <section className="workflow-section section-block" id="how-it-works">
       <div className="section-shell"><div className="section-heading section-heading--split"><div><span className="eyebrow">{c.workflow.eyebrow}</span><h2>{c.workflow.title}</h2></div><p>{c.workflow.text}</p></div>
       <ol className="workflow-steps">{c.workflow.steps.map((step, index) => <li key={step}><span>{index + 1}</span><strong>{step}</strong>{index < c.workflow.steps.length - 1 && <i/>}</li>)}</ol></div>
-    </section>
-
-    <section className="section-block section-shell" id="features">
-      <div className="section-heading centered"><span className="eyebrow">{c.features.eyebrow}</span><h2>{c.features.title}</h2><p>{c.features.text}</p></div>
-      <div className="feature-grid">{features.map((feature, index) => <Link className={`feature-card feature-card--${index + 1}`} href={`/${locale}/features/${feature.slug}`} key={feature.slug}><span className="feature-icon"><Icon name={feature.icon as any} size={23}/></span><span className="feature-index">0{index + 1}</span><AvailabilityBadge locale={locale} status={feature.availability}/><h3>{feature.title}</h3><p>{feature.short}</p><span className="card-link">{c.features.link}<Icon name="arrow" size={17}/></span></Link>)}</div>
     </section>
 
     <section className="spotlight-section section-block">
@@ -82,7 +83,7 @@ export function HomePage({ locale }: { locale: Locale }) {
     </section>
 
     <section className="operations-section section-block section-shell">
-      <div className="section-heading section-heading--split"><div><span className="eyebrow">{de ? "Operative Funktionen" : "Operational capabilities"}</span><h2>{de ? "Kleine Schritte, die den Finanzalltag zusammenhalten." : "The practical steps that keep finance work moving."}</h2></div><p>{de ? "Jede Funktion verweist auf ihren Arbeitsbereich und zeigt transparent, ob sie verfügbar, in Beta oder geplant ist." : "Every capability links to its workspace and clearly shows whether it is available, in beta, or planned."}</p></div>
+      <div className="section-heading section-heading--split"><div><span className="eyebrow">{de ? "Operative Funktionen" : "Operational capabilities"}</span><h2>{de ? "Kleine Schritte, die den Finanzalltag zusammenhalten." : "The practical steps that keep finance work moving."}</h2></div><p>{de ? "Jede Funktion verweist auf ihren Arbeitsbereich und zeigt transparent, ob sie verfügbar, in Beta oder in Entwicklung ist." : "Every capability links to its workspace and clearly shows whether it is available, in beta, or in development."}</p></div>
       <div className="operations-grid">{operationalFeatures[locale].map(([slug, title, status], index) => <Link key={`${slug}-${index}`} href={`/${locale}/features/${slug}`}><span className="operation-icon"><Icon name={["mail", "code", "check", "scan", "bell", "clock", "register", "mobile"][index] as any} size={19}/></span><strong>{title}</strong><AvailabilityBadge locale={locale} status={status}/><Icon name="arrow" size={17}/></Link>)}</div>
     </section>
 

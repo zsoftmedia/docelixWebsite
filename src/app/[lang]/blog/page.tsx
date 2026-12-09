@@ -36,7 +36,7 @@ export default async function BlogIndexPage({ params }: { params: { lang: string
             <span className="blog-card__read">{de ? "Artikel lesen" : "Read article"} <span aria-hidden="true">→</span></span>
           </div>
         </Link>
-      </article>) : <div className="blog-empty"><span className="eyebrow">{de ? "Demnächst" : "Coming soon"}</span><h2>{de ? "Neue Beiträge sind in Vorbereitung." : "New articles are on the way."}</h2><p>{de ? "Schauen Sie bald wieder vorbei." : "Please check back soon."}</p></div>}
+      </article>) : <div className="blog-empty"><span className="eyebrow">{de ? "Neuigkeiten" : "Updates"}</span><h2>{de ? "Neue Beiträge sind in Vorbereitung." : "New articles are on the way."}</h2><p>{de ? "Schauen Sie bald wieder vorbei." : "Please check back soon."}</p></div>}
     </section>
     <section className="blog-cta section-shell"><div><span className="eyebrow">{de ? "Docelix kennenlernen" : "Discover Docelix"}</span><h2>{de ? "Weniger Aufwand. Mehr Überblick." : "Less admin. More clarity."}</h2></div><Link className="button" href={`/${params.lang}/demo`}>{de ? "Persönliche Demo anfragen" : "Request a personal demo"} <span aria-hidden="true">→</span></Link></section>
   </main>;

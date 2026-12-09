@@ -225,6 +225,119 @@ function PrivacyPolicy({ de }: { de: boolean }) {
       <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer"> Datenschutzbestimmungen von Google</a>.
     </p>
 
+    <h3>Anmeldung mit ID Austria</h3>
+    <h4>Verarbeitete Daten</h4>
+    <p>
+      Wenn Sie ID Austria verwenden, verarbeitet Docelix – soweit bei der Authentifizierung bereitgestellt – folgende
+      Informationen:
+    </p>
+    <ul>
+      <li>Ihr bereichsspezifisches Personenkennzeichen (bPK);</li>
+      <li>Ihr Vor- und Nachname;</li>
+      <li>technische Informationen zum Identitätsanbieter, zum Vertrauensniveau und zum Identitätsstatus, insbesondere zur Unterscheidung von Test- und Produktividentitäten; sowie</li>
+      <li>technische Transaktions-, Sitzungs- und Sicherheitsinformationen, die für eine sichere Authentifizierung erforderlich sind.</li>
+    </ul>
+    <p>
+      Vor- und Nachname werden insbesondere zur Vorbefüllung Ihres Benutzerprofils verwendet. Ihre geschäftliche
+      E-Mail-Adresse erheben wir separat und verifizieren sie über einen Bestätigungslink. Über ID Austria fragen wir
+      keine E-Mail-Adresse, kein Geburtsdatum, keine Adresse und keine zusätzlichen Registerinformationen ab.
+    </p>
+    <p>Ihre ID-Austria-Anmeldedaten werden bei der Authentifizierung nicht an Docelix übermittelt.</p>
+
+    <h4>Schutz Ihres Personenkennzeichens</h4>
+    <p>
+      Das bPK wird während der Authentifizierung verarbeitet, aber weder dauerhaft im Klartext gespeichert noch in der
+      Benutzeroberfläche angezeigt. Um wiederkehrende Nutzer:innen zu erkennen, kombiniert Docelix das bPK mit der
+      Kennung des Identitätsanbieters und erzeugt mithilfe eines geheimen Schlüssels einen kryptografisch geschützten
+      Abgleichswert.
+    </p>
+    <p>Dieser Abgleichswert ist mit Ihrem Docelix-Konto verknüpft. Es handelt sich um pseudonymisierte personenbezogene Daten, nicht um anonyme Daten.</p>
+    <p>
+      ID-Austria-Identitätstoken werden im Docelix-Backend verifiziert und nicht an die Benutzeroberfläche weitergegeben.
+      Nach erfolgreicher Verifizierung wird eine reguläre Docelix-Sitzung erstellt.
+    </p>
+
+    <h4>Registrierung und Kontoverknüpfung</h4>
+    <p>
+      Bei der erstmaligen Registrierung werden Sie gebeten, eine geschäftliche E-Mail-Adresse anzugeben und zu
+      verifizieren. Vor Abschluss der Registrierung erhalten Sie die erforderlichen Informationen zu den
+      Nutzungsbedingungen und zur Verarbeitung Ihrer personenbezogenen Daten.
+    </p>
+    <p>
+      Ein bestehendes Docelix-Konto wird nicht allein deshalb automatisch mit einer ID-Austria-Identität verknüpft,
+      weil Namen oder E-Mail-Adressen übereinstimmen. Die Verknüpfung erfolgt über einen separaten Prozess, der von
+      einem Konto aus gestartet wird, bei dem Sie bereits angemeldet sind.
+    </p>
+
+    <h4>Rechtsgrundlagen</h4>
+    <p>
+      Die für Ihre gewünschte Registrierung, Anmeldung und Kontoverknüpfung erforderliche Verarbeitung beruht auf
+      Art. 6 Abs. 1 lit. b DSGVO, soweit sie erforderlich ist, um den gewünschten Kontozugang bereitzustellen oder
+      vorvertragliche Maßnahmen durchzuführen.
+    </p>
+    <p>
+      Die Verarbeitung zur Absicherung der Authentifizierung, zur Verhinderung von Missbrauch und zur Untersuchung
+      sicherheitsbezogener Ereignisse beruht auf Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist der Schutz
+      von Benutzerkonten, Unternehmensdaten und unserer technischen Infrastruktur.
+    </p>
+    <p>
+      Ihre freiwillige Entscheidung, ID Austria zu verwenden, bedeutet nicht, dass sämtliche damit verbundene
+      Verarbeitung datenschutzrechtlich auf einer Einwilligung beruht.
+    </p>
+
+    <h4>Empfänger und beteiligte Dienste</h4>
+    <p>
+      Für die Authentifizierung ist die erforderliche Kommunikation zwischen Ihrem Gerät, dem ID-Austria-System und
+      dem Docelix-Backend notwendig. Die Verarbeitung durch die an der Bereitstellung von ID Austria beteiligten
+      Organisationen unterliegt außerdem deren jeweiligen Datenschutzinformationen.
+    </p>
+    <p>
+      Auf Seiten von Docelix können die in dieser Datenschutzerklärung beschriebenen Hosting-, Datenbank-,
+      Authentifizierungs- und Sicherheitsanbieter einbezogen sein, soweit dies zur Bereitstellung der Funktion
+      erforderlich ist. Dazu gehört Supabase zur Verwaltung Ihres Docelix-Kontos und der regulären Anwendungssitzung.
+    </p>
+    <p>
+      Informationen zu möglichen Übermittlungen außerhalb des Europäischen Wirtschaftsraums und den angewandten
+      Garantien finden Sie in Abschnitt 13 dieser Datenschutzerklärung.
+    </p>
+
+    <h4>Speicherdauer und Sicherheitsprotokolle</h4>
+    <p>
+      Die Kontoverknüpfung und der pseudonymisierte Abgleichswert werden grundsätzlich so lange gespeichert, wie die
+      Verbindung für Ihr Konto aktiv ist. Wenn Sie ID Austria trennen oder Ihr Konto löschen, werden diese Datensätze
+      gelöscht, sofern keine konkret anwendbare gesetzliche Pflicht oder ein anderer rechtlich begründeter
+      Aufbewahrungsgrund entgegensteht.
+    </p>
+    <p>
+      Unvollständige Authentifizierungs- und Registrierungsdatensätze werden nach Ablauf ihrer technischen Gültigkeit
+      durch regelmäßige Bereinigungsprozesse gelöscht. Die Bereinigung erfolgt spätestens nach
+      <strong>[tatsächliche Löschfrist einfügen]</strong>.
+    </p>
+    <p>
+      Sicherheitsprotokolle können den Zeitpunkt und das Ergebnis eines Vorgangs, Nutzer- oder Transaktionsreferenzen
+      sowie erforderliche technische Informationen enthalten. Registrierungs- und Bestätigungsdatensätze können
+      außerdem die IP-Adresse, Browserinformationen und Versionen der bestätigten Rechtshinweise enthalten.
+    </p>
+    <p>
+      Sicherheitsprotokolle werden grundsätzlich für <strong>[tatsächliche Aufbewahrungsfrist einfügen]</strong>
+      gespeichert. Nachweise rechtlich relevanter Erklärungen werden für <strong>[Aufbewahrungsfrist oder eindeutige
+      Aufbewahrungskriterien einfügen]</strong> aufbewahrt. Eine längere Speicherung erfolgt nur, soweit dies
+      erforderlich und gesetzlich zulässig ist, etwa zur Untersuchung eines konkreten Sicherheitsvorfalls oder zur
+      Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.
+    </p>
+
+    <h4>Trennung von ID Austria und Ihre Rechte</h4>
+    <p>
+      Sie können ID Austria in Ihren Profileinstellungen trennen, sobald eine alternative Anmeldemethode eingerichtet
+      ist. Diese Voraussetzung soll verhindern, dass Sie den Zugang zu Ihrem Konto verlieren. Die Trennung von
+      ID Austria bei Docelix deaktiviert Ihre ID-Austria-Identität nicht.
+    </p>
+    <p>
+      Ihre Datenschutzrechte – einschließlich Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und
+      Widerspruch, soweit anwendbar – bleiben unberührt. Weitere Informationen und unsere Kontaktdaten finden Sie in
+      Abschnitt 16 dieser Datenschutzerklärung.
+    </p>
+
     <h2>6. Nutzung von Docelix und Geschäftsdokumente</h2>
     <p>
       Je nach verwendeten Funktionen verarbeiten wir Stammdaten von Unternehmen und Kontaktpersonen, Kund:innen- und
@@ -439,6 +552,115 @@ function PrivacyPolicy({ de }: { de: boolean }) {
       by Google in the consent screen, typically your name, email address, and an account identifier. We process it to
       perform the login you requested under Article 6(1)(b) GDPR. The
       <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer"> Google Privacy Policy</a> also applies.
+    </p>
+
+    <h3>ID Austria sign-in</h3>
+    <h4>Data processed</h4>
+    <p>
+      When you use ID Austria, Docelix processes the following information where provided during authentication:
+    </p>
+    <ul>
+      <li>your sector-specific personal identifier (<em>bereichsspezifisches Personenkennzeichen</em>, or <strong>bPK</strong>);</li>
+      <li>your given name and family name;</li>
+      <li>technical information about the identity provider, assurance level, and identity status, particularly to distinguish test identities from production identities; and</li>
+      <li>technical transaction, session, and security information necessary to complete the authentication process securely.</li>
+    </ul>
+    <p>
+      Your given name and family name are used particularly to prefill your user profile. We collect your business email
+      address separately and verify it through a confirmation link. Docelix does not request an email address, date of
+      birth, address, or additional register information through ID Austria.
+    </p>
+    <p>Your ID Austria login credentials are not transmitted to Docelix during authentication.</p>
+
+    <h4>Protection of your personal identifier</h4>
+    <p>
+      The bPK is processed during authentication but is not permanently stored in plain text or displayed in the user
+      interface. To recognise returning users, Docelix combines it with the identity-provider identifier and generates a
+      cryptographically protected matching value using a secret key.
+    </p>
+    <p>This matching value is linked to your Docelix account. It is pseudonymised personal data, not anonymous data.</p>
+    <p>
+      ID Austria identity tokens are verified on the Docelix backend and are not passed to the user interface. Following
+      successful verification, a standard Docelix session is created.
+    </p>
+
+    <h4>Registration and account linking</h4>
+    <p>
+      When registering for the first time, you will be asked to provide and verify a business email address. Before
+      completing registration, you will receive the necessary information about the Terms of Use and the processing of
+      your personal data.
+    </p>
+    <p>
+      An existing Docelix account is not automatically linked to an ID Austria identity solely because names or email
+      addresses match. Linking takes place through a separate process initiated from an account to which you are already
+      signed in.
+    </p>
+
+    <h4>Legal bases</h4>
+    <p>
+      Processing necessary to carry out your requested registration, sign-in, and account linking is based on
+      Article 6(1)(b) GDPR, insofar as it is necessary to provide the requested account access or take steps before
+      entering into a contract.
+    </p>
+    <p>
+      Processing to secure authentication, prevent misuse, and investigate security-related events is based on
+      Article 6(1)(f) GDPR. Our legitimate interest is to protect user accounts, company data, and our technical
+      infrastructure.
+    </p>
+    <p>
+      Your voluntary choice to use ID Austria does not mean that all associated processing is based on consent under
+      data protection law.
+    </p>
+
+    <h4>Recipients and services involved</h4>
+    <p>
+      Authentication involves the necessary communication between your device, the ID Austria system, and the Docelix
+      backend. Processing by the organisations involved in providing ID Austria is also subject to their respective
+      privacy information.
+    </p>
+    <p>
+      On the Docelix side, the hosting, database, authentication, and security providers described in this Privacy Policy
+      may be involved where necessary to provide the feature. This includes Supabase for managing your Docelix account
+      and standard application session.
+    </p>
+    <p>
+      Information about possible transfers outside the European Economic Area and the safeguards applied is available
+      in Section 13 of this Privacy Policy.
+    </p>
+
+    <h4>Retention and security logs</h4>
+    <p>
+      The account link and pseudonymised matching value are generally retained for as long as the connection remains
+      active for your account. When you disconnect ID Austria or delete your account, these records are deleted unless
+      a specifically applicable legal obligation or another legally justified retention requirement applies.
+    </p>
+    <p>
+      Incomplete authentication and registration records are deleted through regular cleanup processes after their
+      technical validity expires. Cleanup takes place no later than
+      <strong>[insert the actual cleanup period]</strong>.
+    </p>
+    <p>
+      Security logs may include the time and outcome of an action, user or transaction references, and necessary
+      technical information. Registration and confirmation records may also include the IP address, browser information,
+      and versions of the legal notices acknowledged.
+    </p>
+    <p>
+      Security logs are generally retained for <strong>[insert the actual retention period]</strong>. Evidence of
+      legally relevant declarations is retained for <strong>[insert the retention period or clear retention
+      criteria]</strong>. Longer retention occurs only where necessary and legally permitted, for example to investigate
+      a specific security incident or establish, exercise, or defend legal claims.
+    </p>
+
+    <h4>Disconnecting ID Austria and your rights</h4>
+    <p>
+      You may disconnect ID Austria through your profile settings once an alternative sign-in method has been
+      configured. This requirement helps prevent you from losing access to your account. Disconnecting ID Austria from
+      Docelix does not deactivate your ID Austria identity.
+    </p>
+    <p>
+      Your data protection rights—including access, rectification, erasure, restriction of processing, and objection
+      where applicable—remain unaffected. Further information and our contact details are available in Section 16 of
+      this Privacy Policy.
     </p>
 
     <h2>6. Use of Docelix and business documents</h2>

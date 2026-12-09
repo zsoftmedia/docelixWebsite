@@ -1,0 +1,221 @@
+{
+  "plans": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "kind": "core",
+      "offeredToNew": true,
+      "priceStatus": "approved",
+      "checkoutEnabled": false,
+      "monthlyPriceNet": 15,
+      "yearlyPriceNet": 180,
+      "currency": "EUR",
+      "features": ["sharing.adviser", "sales.invoices", "sales.quotations", "sales.payments", "sales.customers", "catalog.items", "purchases.ai_capture"],
+      "limits": {
+        "seats": 1,
+        "aiDocumentsPerMonth": 30,
+        "registers": 0
+      },
+      "availableIntervals": []
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "kind": "core",
+      "offeredToNew": true,
+      "priceStatus": "approved",
+      "checkoutEnabled": false,
+      "monthlyPriceNet": 39,
+      "yearlyPriceNet": 468,
+      "currency": "EUR",
+      "features": [
+        "sharing.adviser",
+        "sales.invoices",
+        "sales.quotations",
+        "sales.payments",
+        "sales.customers",
+        "catalog.items",
+        "documents.templates.advanced",
+        "purchases.manual",
+        "purchases.ai_capture",
+        "inventory.stock",
+        "banking.statement_import",
+        "mail.inbox",
+        "audit.activity_log",
+        "team.users"
+      ],
+      "limits": {
+        "seats": 3,
+        "aiDocumentsPerMonth": 150,
+        "registers": 0
+      },
+      "availableIntervals": []
+    },
+    {
+      "id": "professional",
+      "name": "Professional",
+      "kind": "core",
+      "offeredToNew": true,
+      "priceStatus": "approved",
+      "checkoutEnabled": false,
+      "monthlyPriceNet": 79,
+      "yearlyPriceNet": 948,
+      "currency": "EUR",
+      "features": [
+        "sharing.adviser",
+        "sales.invoices",
+        "sales.quotations",
+        "sales.payments",
+        "sales.customers",
+        "catalog.items",
+        "documents.templates.advanced",
+        "purchases.manual",
+        "purchases.ai_capture",
+        "inventory.stock",
+        "banking.statement_import",
+        "banking.reconciliation",
+        "accounting.journals",
+        "accounting.reports",
+        "assets.management",
+        "vehicles.logbook",
+        "tax.vat",
+        "integrations.finapi",
+        "mail.inbox",
+        "audit.activity_log",
+        "team.users"
+      ],
+      "limits": {
+        "seats": 5,
+        "aiDocumentsPerMonth": 300,
+        "registers": 0
+      },
+      "availableIntervals": []
+    },
+    {
+      "id": "kassa",
+      "name": "Kassa",
+      "kind": "core",
+      "offeredToNew": false,
+      "priceStatus": "approved",
+      "checkoutEnabled": false,
+      "monthlyPriceNet": 29,
+      "yearlyPriceNet": 348,
+      "currency": "EUR",
+      "features": ["sharing.adviser", "sales.customers", "catalog.items", "pos.rksv", "team.users"],
+      "limits": {
+        "seats": 1,
+        "aiDocumentsPerMonth": 0,
+        "registers": 1
+      },
+      "availableIntervals": []
+    },
+    {
+      "id": "founder",
+      "name": "Free Startup 2026",
+      "kind": "promo",
+      "offeredToNew": true,
+      "priceStatus": "approved",
+      "checkoutEnabled": false,
+      "monthlyPriceNet": 0,
+      "yearlyPriceNet": 0,
+      "currency": "EUR",
+      "features": [
+        "sharing.adviser",
+        "sales.invoices",
+        "sales.quotations",
+        "sales.payments",
+        "sales.customers",
+        "catalog.items",
+        "documents.templates.advanced",
+        "purchases.manual",
+        "purchases.ai_capture",
+        "inventory.stock",
+        "banking.statement_import",
+        "banking.reconciliation",
+        "accounting.journals",
+        "accounting.reports",
+        "assets.management",
+        "vehicles.logbook",
+        "tax.vat",
+        "integrations.finapi",
+        "pos.rksv",
+        "mail.inbox",
+        "audit.activity_log",
+        "team.users"
+      ],
+      "limits": {
+        "seats": 1,
+        "aiDocumentsPerMonth": null,
+        "registers": 1000000
+      },
+      "availableIntervals": []
+    },
+    {
+      "id": "accountant",
+      "name": "Accountant & Tax Advisor",
+      "kind": "partner",
+      "offeredToNew": true,
+      "priceStatus": "awaiting_approval",
+      "checkoutEnabled": false,
+      "monthlyPriceNet": 0,
+      "yearlyPriceNet": null,
+      "currency": "EUR",
+      "features": [
+        "sharing.adviser",
+        "sales.invoices",
+        "sales.quotations",
+        "sales.payments",
+        "sales.customers",
+        "catalog.items",
+        "documents.templates.advanced",
+        "purchases.manual",
+        "purchases.ai_capture",
+        "inventory.stock",
+        "banking.statement_import",
+        "banking.reconciliation",
+        "accounting.journals",
+        "accounting.reports",
+        "assets.management",
+        "vehicles.logbook",
+        "tax.vat",
+        "integrations.finapi",
+        "pos.rksv",
+        "mail.inbox",
+        "audit.activity_log",
+        "team.users"
+      ],
+      "limits": {
+        "seats": null,
+        "aiDocumentsPerMonth": null,
+        "registers": 1000000
+      },
+      "availableIntervals": []
+    }
+  ],
+  "kassaAddon": {
+    "available": false,
+    "currency": "EUR",
+    "includedRegisters": 1,
+    "maxAdditionalRegisters": 100,
+    "addonCents": {
+      "monthly": 2900,
+      "yearly": 34800
+    },
+    "registerCents": {
+      "monthly": 1900,
+      "yearly": 22800
+    },
+    "setupCents": 9900,
+    "content": {
+      "providerCostsConfirmed": false,
+      "finanzOnlineAssistance": null,
+      "reactivationSetupFee": null,
+      "setupScopeConfirmed": false
+    }
+  },
+  "freeStartup": {
+    "active": true,
+    "endsAt": "2027-01-01T00:00:00+01:00",
+    "planId": "founder"
+  }
+}

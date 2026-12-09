@@ -1,6 +1,8 @@
-export type IconName = "arrow" | "chevron" | "check" | "file" | "scan" | "chart" | "percent" | "box" | "users" | "menu" | "close" | "spark" | "shield" | "clock" | "code" | "bank" | "bell" | "mobile" | "mail" | "register" | "card";
+export type IconName = "plus" | "send" | "arrow" | "chevron" | "check" | "file" | "scan" | "chart" | "percent" | "box" | "users" | "menu" | "close" | "spark" | "shield" | "clock" | "code" | "bank" | "bell" | "mobile" | "mail" | "register" | "card";
 
 const paths: Record<IconName, React.ReactNode> = {
+  plus: <path d="M12 4v16M4 12h16"/>,
+  send: <><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="m22 2-11 11"/></>,
   arrow: <><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></>,
   chevron: <path d="m6 9 6 6 6-6"/>,
   check: <path d="m5 12 4 4L19 6"/>,
