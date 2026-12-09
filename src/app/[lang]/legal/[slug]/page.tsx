@@ -151,243 +151,9 @@ function Imprint({ de }: { de: boolean }) {
   </>;
 }
 
-// Keep these periods aligned with docelix's ID Austria controller and cleanup worker.
-const IDA_RETENTION = {
-  transactionMinutes: 10,
-  handoffMinutes: 2,
-  registrationMinutes: 30,
-  confirmationHours: 24,
-  auditDays: 90,
-};
-
-function IdAustriaPrivacy({ de }: { de: boolean }) {
-  if (de) return <>
-    <h3>Anmeldung mit ID Austria</h3>
-
-    <p><strong>Verarbeitete Daten</strong></p>
-    <p>Wenn Sie ID Austria verwenden, verarbeitet Docelix folgende Informationen, soweit sie bei der Authentifizierung bereitgestellt werden:</p>
-    <ul>
-      <li>Ihr bereichsspezifisches Personenkennzeichen (bPK).</li>
-      <li>Ihren Vor- und Familiennamen.</li>
-      <li>Technische Informationen über den Identitätsanbieter, das Vertrauensniveau und den Identitätsstatus, insbesondere zur Unterscheidung von Test- und Produktividentitäten.</li>
-      <li>Technische Transaktions-, Sitzungs- und Sicherheitsinformationen, die für den sicheren Abschluss der Authentifizierung erforderlich sind.</li>
-    </ul>
-    <p>
-      Ihr Vor- und Familienname wird insbesondere zur Vorbefüllung Ihres Benutzerprofils verwendet. Ihre geschäftliche
-      E-Mail-Adresse erhebt Docelix gesondert und bestätigt sie über einen Bestätigungslink. Docelix fragt über ID Austria
-      weder eine E-Mail-Adresse noch Geburtsdatum, Adresse oder weitere Registerinformationen ab.
-    </p>
-    <p>Ihre ID-Austria-Zugangsdaten werden bei der Authentifizierung nicht an Docelix übermittelt.</p>
-
-    <p><strong>Schutz Ihres Personenkennzeichens</strong></p>
-    <p>
-      Das bPK wird während der Authentifizierung verarbeitet, aber weder dauerhaft im Klartext gespeichert noch in der
-      Benutzeroberfläche angezeigt. Um wiederkehrende Nutzer:innen zu erkennen, verknüpft Docelix es mit der Kennung des
-      Identitätsanbieters und bildet daraus mithilfe eines geheimen Schlüssels einen kryptografisch geschützten Abgleichswert.
-    </p>
-    <p>Dieser Abgleichswert ist mit Ihrem Docelix-Konto verknüpft. Es handelt sich um pseudonymisierte personenbezogene Daten, nicht um anonyme Daten.</p>
-    <p>
-      ID-Austria-Identitätstoken werden im Docelix-Backend geprüft und nicht an die Benutzeroberfläche weitergegeben. Bei
-      einer Anmeldung wird für ein bereits verknüpftes Konto eine reguläre Docelix-Sitzung erstellt. Bei der Registrierung
-      ist dafür zusätzlich die Bestätigung Ihrer geschäftlichen E-Mail-Adresse erforderlich.
-    </p>
-
-    <p><strong>Registrierung und Kontoverknüpfung</strong></p>
-    <p>
-      Bei der erstmaligen Registrierung werden Sie gebeten, eine geschäftliche E-Mail-Adresse anzugeben und zu bestätigen.
-      Vor Abschluss der Registrierung erhalten Sie die erforderlichen Informationen zu den Nutzungsbedingungen und zur
-      Verarbeitung Ihrer personenbezogenen Daten.
-    </p>
-    <p>
-      Ein bestehendes Docelix-Konto wird nicht automatisch mit einer ID-Austria-Identität verknüpft, nur weil Namen oder
-      E-Mail-Adressen übereinstimmen. Die Verknüpfung erfolgt über einen gesonderten Vorgang, den Sie aus einem Konto
-      starten, in dem Sie bereits angemeldet sind.
-    </p>
-
-    <p><strong>Rechtsgrundlagen</strong></p>
-    <p>
-      Die Verarbeitung, die zur Durchführung der von Ihnen gewünschten Registrierung, Anmeldung und Kontoverknüpfung
-      erforderlich ist, erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, soweit sie für den gewünschten Kontozugang
-      oder für vorvertragliche Maßnahmen erforderlich ist.
-    </p>
-    <p>
-      Die Verarbeitung zur Absicherung der Authentifizierung, zur Verhinderung von Missbrauch und zur Untersuchung
-      sicherheitsrelevanter Ereignisse erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse
-      besteht im Schutz von Benutzerkonten, Unternehmensdaten und unserer technischen Infrastruktur.
-    </p>
-    <p>
-      Dass Sie ID Austria freiwillig nutzen, bedeutet nicht, dass sämtliche damit verbundene Verarbeitung
-      datenschutzrechtlich auf einer Einwilligung beruht.
-    </p>
-
-    <p><strong>Empfänger:innen und beteiligte Dienste</strong></p>
-    <p>
-      Die Authentifizierung erfordert die notwendige Kommunikation zwischen Ihrem Endgerät, dem ID-Austria-System und dem
-      Docelix-Backend. Für die Verarbeitung durch die an der Bereitstellung von ID Austria beteiligten Stellen gelten
-      zusätzlich deren jeweilige Datenschutzinformationen.
-    </p>
-    <p>
-      Auf Seiten von Docelix können die in dieser Datenschutzerklärung beschriebenen Hosting-, Datenbank-,
-      Authentifizierungs- und Sicherheitsanbieter eingebunden sein, soweit dies für die Bereitstellung der Funktion
-      erforderlich ist. Dazu zählt Supabase für die Verwaltung Ihres Docelix-Kontos und der regulären Anwendungssitzung.
-    </p>
-    <p>
-      Informationen zu möglichen Übermittlungen außerhalb des Europäischen Wirtschaftsraums und zu den dabei angewendeten
-      Garantien finden Sie in Abschnitt 13 dieser Datenschutzerklärung.
-    </p>
-
-    <p><strong>Speicherdauer und Sicherheitsprotokolle</strong></p>
-    <p>
-      Die Kontoverknüpfung und der pseudonymisierte Abgleichswert werden grundsätzlich so lange gespeichert, wie die
-      Verbindung für Ihr Konto aktiv ist. Wenn Sie ID Austria trennen oder Ihr Konto löschen, werden diese Datensätze
-      gelöscht, sofern keine konkret anwendbare gesetzliche Pflicht oder sonstige rechtlich begründete Aufbewahrungspflicht
-      entgegensteht.
-    </p>
-    <p>
-      Anmeldevorgänge verfallen nach {IDA_RETENTION.transactionMinutes} Minuten, Übergabecodes nach {IDA_RETENTION.handoffMinutes} Minuten.
-      Abgelaufene Anmeldedaten werden bei einer minütlichen Bereinigung aus dem Arbeitsspeicher gelöscht.
-      Eine begonnene Registrierung verfällt nach {IDA_RETENTION.registrationMinutes} Minuten, solange keine Bestätigungs-E-Mail angefordert wurde.
-      Nach dem Versand ist der Bestätigungslink {IDA_RETENTION.confirmationHours} Stunden gültig.
-      Abgelaufene Registrierungsdatensätze werden bei einer stündlichen Bereinigung gelöscht.
-    </p>
-    <p>
-      Sicherheitsprotokolle können Zeitpunkt und Ergebnis einer Aktion, Nutzer- oder Transaktionsreferenzen sowie die
-      erforderlichen technischen Informationen enthalten. Registrierungs- und Bestätigungsnachweise können zusätzlich die
-      IP-Adresse, Browserinformationen und die Versionen der zur Kenntnis genommenen rechtlichen Hinweise enthalten.
-    </p>
-    <p>
-      Sicherheitsprotokolle werden nach {IDA_RETENTION.auditDays} Tagen bei einer stündlichen Bereinigung gelöscht.
-      Dieselbe Frist gilt für die darin gespeicherten Nachweise zur Annahme der Nutzungsbedingungen und zur
-      Kenntnisnahme der Datenschutzerklärung.
-    </p>
-
-    <p><strong>Trennung von ID Austria und Ihre Rechte</strong></p>
-    <p>
-      Sie können ID Austria in Ihren Profileinstellungen trennen, sobald eine alternative Anmeldemethode eingerichtet ist.
-      Diese Voraussetzung verhindert, dass Sie den Zugang zu Ihrem Konto verlieren. Die Trennung von ID Austria in Docelix
-      deaktiviert Ihre ID-Austria-Identität nicht.
-    </p>
-    <p>
-      Ihre Datenschutzrechte – insbesondere auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und, soweit
-      anwendbar, Widerspruch – bleiben unberührt. Weitere Informationen und unsere Kontaktdaten finden Sie in Abschnitt 16
-      dieser Datenschutzerklärung.
-    </p>
-  </>;
-
-  return <>
-    <h3>Sign-in with ID Austria</h3>
-
-    <p><strong>Data processed</strong></p>
-    <p>When you use ID Austria, Docelix processes the following information, where provided during authentication:</p>
-    <ul>
-      <li>Your sector-specific personal identifier (bereichsspezifisches Personenkennzeichen, or bPK).</li>
-      <li>Your given name and family name.</li>
-      <li>Technical information about the identity provider, assurance level, and identity status, particularly to distinguish test identities from production identities.</li>
-      <li>Technical transaction, session, and security information necessary to complete the authentication process securely.</li>
-    </ul>
-    <p>
-      Your given name and family name are used particularly to prefill your user profile. Docelix collects your business
-      email address separately and verifies it through a confirmation link. Docelix does not request an email address, date
-      of birth, address, or additional register information through ID Austria.
-    </p>
-    <p>Your ID Austria login credentials are not transmitted to Docelix during authentication.</p>
-
-    <p><strong>Protection of your personal identifier</strong></p>
-    <p>
-      The bPK is processed during authentication but is not permanently stored in plain text or displayed in the user
-      interface. To recognise returning users, Docelix combines it with the identity-provider identifier and generates a
-      cryptographically protected matching value using a secret key.
-    </p>
-    <p>This matching value is linked to your Docelix account. It is pseudonymised personal data, not anonymous data.</p>
-    <p>
-      ID Austria identity tokens are verified on the Docelix backend and are not passed to the user interface. Sign-in with
-      an existing linked account creates a standard Docelix session. When registering, you must also confirm your business
-      email address before a session can be created.
-    </p>
-
-    <p><strong>Registration and account linking</strong></p>
-    <p>
-      When registering for the first time, you will be asked to provide and verify a business email address. Before
-      completing registration, you will receive the necessary information about the Terms of Use and the processing of your
-      personal data.
-    </p>
-    <p>
-      An existing Docelix account is not automatically linked to an ID Austria identity solely because names or email
-      addresses match. Linking takes place through a separate process initiated from an account to which you are already
-      signed in.
-    </p>
-
-    <p><strong>Legal bases</strong></p>
-    <p>
-      Processing necessary to carry out your requested registration, sign-in, and account linking is based on Article
-      6(1)(b) GDPR, insofar as it is necessary to provide the requested account access or take steps before entering into a
-      contract.
-    </p>
-    <p>
-      Processing to secure authentication, prevent misuse, and investigate security-related events is based on Article
-      6(1)(f) GDPR. Our legitimate interest is to protect user accounts, company data, and our technical infrastructure.
-    </p>
-    <p>
-      Your voluntary choice to use ID Austria does not mean that all associated processing is based on consent under data
-      protection law.
-    </p>
-
-    <p><strong>Recipients and services involved</strong></p>
-    <p>
-      Authentication involves the necessary communication between your device, the ID Austria system, and the Docelix
-      backend. Processing by the organisations involved in providing ID Austria is also subject to their respective privacy
-      information.
-    </p>
-    <p>
-      On the Docelix side, the hosting, database, authentication, and security providers described in this Privacy Policy
-      may be involved where necessary to provide the feature. This includes Supabase for managing your Docelix account and
-      standard application session.
-    </p>
-    <p>
-      Information about possible transfers outside the European Economic Area and the safeguards applied is available in
-      Section 13 of this Privacy Policy.
-    </p>
-
-    <p><strong>Retention and security logs</strong></p>
-    <p>
-      The account link and pseudonymised matching value are generally retained for as long as the connection remains active
-      for your account. When you disconnect ID Austria or delete your account, these records are deleted unless a
-      specifically applicable legal obligation or another legally justified retention requirement applies.
-    </p>
-    <p>
-      Sign-in transactions expire after {IDA_RETENTION.transactionMinutes} minutes and handoff codes after {IDA_RETENTION.handoffMinutes} minutes.
-      A cleanup runs every minute to remove expired sign-in data from memory.
-      An unfinished registration expires after {IDA_RETENTION.registrationMinutes} minutes if no confirmation email has been requested.
-      Once sent, the confirmation link is valid for {IDA_RETENTION.confirmationHours} hours.
-      An hourly cleanup removes expired registration records.
-    </p>
-    <p>
-      Security logs may include the time and outcome of an action, user or transaction references, and necessary technical
-      information. Registration and confirmation records may also include the IP address, browser information, and versions
-      of the legal notices acknowledged.
-    </p>
-    <p>
-      An hourly cleanup deletes security logs after {IDA_RETENTION.auditDays} days.
-      The same period applies to the evidence kept in those logs that you accepted the Terms of Use and acknowledged the Privacy Policy.
-    </p>
-
-    <p><strong>Disconnecting ID Austria and your rights</strong></p>
-    <p>
-      You may disconnect ID Austria through your profile settings once an alternative sign-in method has been configured.
-      This requirement helps prevent you from losing access to your account. Disconnecting ID Austria from Docelix does not
-      deactivate your ID Austria identity.
-    </p>
-    <p>
-      Your data protection rights—including access, rectification, erasure, restriction of processing, and objection where
-      applicable—remain unaffected. Further information and our contact details are available in Section 16 of this Privacy
-      Policy.
-    </p>
-  </>;
-}
-
 function PrivacyPolicy({ de }: { de: boolean }) {
   if (de) return <>
-    <p className="legal-updated">Zuletzt aktualisiert: 9. Dezember 2026</p>
+    <p className="legal-updated">Zuletzt aktualisiert: 15. Oktober 2026</p>
     <p>
       Diese Datenschutzerklärung erläutert, wie die Berrinex FlexKapG personenbezogene Daten bei der Nutzung der
       Docelix-Website und der Docelix-Anwendung verarbeitet. Personenbezogene Daten sind alle Informationen, die sich
@@ -458,7 +224,6 @@ function PrivacyPolicy({ de }: { de: boolean }) {
       gewünschten Anmeldung gemäß Art. 6 Abs. 1 lit. b DSGVO. Es gelten ergänzend die
       <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer"> Datenschutzbestimmungen von Google</a>.
     </p>
-    <IdAustriaPrivacy de/>
 
     <h2>6. Nutzung von Docelix und Geschäftsdokumente</h2>
     <p>
@@ -609,7 +374,7 @@ function PrivacyPolicy({ de }: { de: boolean }) {
   </>;
 
   return <>
-    <p className="legal-updated">Last updated: 9 December 2026</p>
+    <p className="legal-updated">Last updated: 15 October 2026</p>
     <p>
       This privacy policy explains how Berrinex FlexKapG processes personal data when you use the Docelix website and
       application. Personal data means any information relating to an identified or identifiable natural person.
@@ -675,7 +440,6 @@ function PrivacyPolicy({ de }: { de: boolean }) {
       perform the login you requested under Article 6(1)(b) GDPR. The
       <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer"> Google Privacy Policy</a> also applies.
     </p>
-    <IdAustriaPrivacy de={false}/>
 
     <h2>6. Use of Docelix and business documents</h2>
     <p>
