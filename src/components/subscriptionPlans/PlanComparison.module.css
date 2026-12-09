@@ -1,0 +1,12 @@
+.card { border:1px solid #e2e8f0; border-radius:12px; background:white; overflow:hidden; }
+.card header { padding:12px 16px; border-bottom:1px solid #e2e8f0; }
+.card h3 { margin:0; font-size:16px; font-weight:600; color:#0f172a; }
+.card p { margin:4px 0 0; font-size:14px; color:#475569; }
+.scroll { overflow-x:auto; }
+.card table { width:100%; min-width:640px; border-collapse:collapse; text-align:start; font-size:14px; }
+.card th, .card td { padding:12px 16px; border-bottom:1px solid #e2e8f0; text-align:start; color:#334155; }
+.card thead { background:#f8fafc; }
+.card th { font-weight:500; }
+.card thead th { font-weight:600; color:#0f172a; }
+.card small { display:block; font-size:12px; font-weight:400; margin-top:4px; color:#475569; }
+.card .check { color:#10b981; }

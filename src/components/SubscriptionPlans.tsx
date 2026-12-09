@@ -6,10 +6,10 @@ import { EXTRA_USER_MONTHLY_CENTS } from '@/lib/pricing';
 import { PUBLISHED_PRICING, getPublishedPricing } from '@/lib/publishedPricing';
 import type { Locale } from '@/lib/site';
 
-import { SubscriptionPlansView } from '../../../src/component/subscriptionPlans/SubscriptionPlansView';
-import type { BillingInterval } from '../../../src/component/subscriptionPlans/billingPlanTypes';
-import deTranslations from '../../../src/i18n/locales/de/common.json';
-import en from '../../../src/i18n/locales/en/common.json';
+import { SubscriptionPlansView } from './subscriptionPlans/SubscriptionPlansView';
+import type { BillingInterval } from './subscriptionPlans/billingPlanTypes';
+import deTranslations from './subscriptionPlans/i18n/de.json';
+import en from './subscriptionPlans/i18n/en.json';
 
 function translator(locale: Locale) {
   const resource = locale === 'de' ? deTranslations : en;

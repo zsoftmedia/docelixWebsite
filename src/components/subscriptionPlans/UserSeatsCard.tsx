@@ -1,0 +1,81 @@
+import type { ReactNode } from 'react';
+
+import { LuMinus, LuPlus, LuUsers } from 'react-icons/lu';
+
+import type { BillingInterval } from './billingPlanTypes';
+
+/** Original app seat selector; billing actions are supplied by the container. */
+export function UserSeatsCard({
+  text,
+  inputId,
+  included,
+  extra,
+  total,
+  minimum,
+  rate,
+  baseCents,
+  totalPeriod,
+  interval,
+  money,
+  onChange,
+  locked,
+  busy,
+  confirming,
+  note,
+  children,
+}: {
+  text: (key: string, values?: Record<string, unknown>) => string;
+  inputId: string;
+  included: number;
+  extra: number;
+  total: number;
+  minimum: number;
+  rate: number | null;
+  baseCents: number;
+  totalPeriod: number;
+  interval: BillingInterval;
+  money: (cents: number) => string;
+  onChange: (total: number) => void;
+  locked?: boolean;
+  busy?: boolean;
+  confirming?: boolean;
+  note: string;
+  children?: ReactNode;
+}) {
+  return (
+    <article className="billing-product billing-seats">
+      <div className="billing-product__icon">{LuUsers({ size: 21, strokeWidth: 1.6, 'aria-hidden': true })}</div>
+      <h4>{text('title')}</h4>
+      <p className="billing-product__description">{text('summary', { count: included })}</p>
+      <label className="billing-seat-label" htmlFor={inputId}>
+        {text('totalUsers')}
+      </label>
+      <div className="billing-seat-stepper">
+        <button type="button" aria-label={text('removeUser')} disabled={locked || total <= minimum || busy || confirming} onClick={() => onChange(total - 1)}>
+          {LuMinus({ size: 15 })}
+        </button>
+        <input
+          id={inputId}
+          type="number"
+          min={minimum}
+          max={100}
+          step={1}
+          value={total}
+          disabled={locked || confirming}
+          onChange={(event) => onChange(Number(event.target.value))}
+        />
+        <button type="button" aria-label={text('addUser')} disabled={locked || total >= 100 || busy || confirming} onClick={() => onChange(total + 1)}>
+          {LuPlus({ size: 15 })}
+        </button>
+      </div>
+      <p className="billing-seat-breakdown">{text('includedAndExtra', { included, extra })}</p>
+      <div className="billing-product__price">
+        <strong>{rate == null ? '—' : money(totalPeriod)}</strong>
+        <span>{text(interval === 'yearly' ? 'perYear' : 'perMonth')}</span>
+      </div>
+      <p className="billing-seat-breakdown">{text('calculation', { base: money(baseCents), extra, unit: money((rate ?? 0) * (interval === 'yearly' ? 12 : 1)) })}</p>
+      <p className="billing-seat-note">{note}</p>
+      {children}
+    </article>
+  );
+}

@@ -1,4 +1,4 @@
-import type { SubscriptionCatalogue } from '../../../src/component/subscriptionPlans/SubscriptionPlansView';
+import type { SubscriptionCatalogue } from '@/components/subscriptionPlans/SubscriptionPlansView';
 import snapshot from './published-pricing.json';
 
 /** Published app catalogue captured 2026-12-02. Update when app pricing changes. */
