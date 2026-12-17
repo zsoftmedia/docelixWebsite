@@ -1,21 +1,6 @@
 import Image from "next/image";
 import { Icon } from "./Icon";
 
-export function DashboardMockup({ locale }: { locale: "de" | "en" }) {
-  const de = locale === "de";
-  return <figure className="hero-product-image">
-    <Image
-      src="/images/product/docelix-finance-dashboard.png"
-      alt={de ? "Docelix Finanz-Dashboard auf Laptop und mobile Produktvorschau mit synthetischen Daten" : "Docelix finance dashboard on a laptop and mobile product preview with synthetic data"}
-      width={1672}
-      height={941}
-      priority
-      sizes="(max-width: 900px) 100vw, 58vw"
-    />
-    <figcaption>{de ? "Produktvorschau mit synthetischen Daten" : "Product preview with synthetic data"}</figcaption>
-  </figure>;
-}
-
 export function InvoiceReviewMockup({ locale }: { locale: "de" | "en" }) {
   const de = locale === "de";
   return <div className="invoice-mockup" aria-label={de ? "Beispiel einer Belegprüfung" : "Example of an invoice review"} role="img">

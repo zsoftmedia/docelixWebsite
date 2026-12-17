@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
-export const apiBase = (process.env.DOCELIX_API_URL || process.env.NEXT_PUBLIC_DOCELIX_API_URL || (process.env.NODE_ENV === "development" ? "http://127.0.0.1:3001/api" : "https://main.docelix.at/api")).replace(/\/$/, "");
+/** Server-side Docelix API base. Local development uses the Docelix API on port 3000. */
+export const apiBase = (process.env.DOCELIX_API_URL || process.env.NEXT_PUBLIC_DOCELIX_API_URL || (process.env.NODE_ENV === "development" ? "http://127.0.0.1:3000/api" : "https://main.docelix.at/api")).replace(/\/$/, "");
 
 export type BlogPost = {
   id: string;

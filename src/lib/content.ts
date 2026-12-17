@@ -56,7 +56,6 @@ const featureData: Record<Locale, Feature[]> = {
 
 export const getFeatures = (locale: Locale) => featureData[locale];
 export const getFeature = (locale: Locale, slug: string) => featureData[locale].find((item) => item.slug === slug);
-export const getHomepageFeatures = (locale: Locale) => ["e-invoicing", "cash-register", "banking-accounting", "incoming-invoices", "finance", "payment-management"].map((slug) => getFeature(locale, slug)!).filter(Boolean);
 
 export const availabilityLabels: Record<Locale, Record<Availability, string>> = {
   de: { available: "Verfügbar", beta: "Beta", "in-development": "In Entwicklung" },

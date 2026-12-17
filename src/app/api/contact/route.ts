@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
+import { apiBase } from "@/lib/marketingApi";
 
-const apiBase = (process.env.DOCELIX_API_URL || process.env.NEXT_PUBLIC_DOCELIX_API_URL || (process.env.NODE_ENV === "development" ? "http://127.0.0.1:3001/api" : "https://main.docelix.at/api")).replace(/\/$/, "");
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: response.ok, ...result }, { status: response.status });
   } catch {
     const error = process.env.NODE_ENV === "development"
-      ? `Cannot reach the local demo backend at ${apiBase}. Start the Express API on port 3001 or set DOCELIX_API_URL.`
+      ? `Cannot reach the local demo backend at ${apiBase}. Start the Docelix API (port 3000) or set DOCELIX_API_URL.`
       : "The demo service is temporarily unavailable.";
     return NextResponse.json({ ok: false, error }, { status: 502 });
   }
