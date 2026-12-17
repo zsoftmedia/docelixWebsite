@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 import { getFeatures } from "@/lib/content";
-import { getPublishedPosts } from "@/lib/marketingApi";
+import { getPublicAdvisers, getPublishedPosts } from "@/lib/marketingApi";
 import { locales, siteUrl } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticPaths = ["", "/features", "/integrations", "/pricing", "/guide", "/blog", "/demo", "/contact", "/legal/imprint", "/legal/privacy", "/legal/cookies", "/solutions", "/solutions/business-owners", "/solutions/finance-teams", "/solutions/quotations", "/solutions/freelancers", "/solutions/saas-online-sales", "/solutions/austrian-invoicing", "/solutions/tax-adviser-collaboration", "/solutions/accountants", "/solutions/consultants"];
-  const postsByLocale = await Promise.all(locales.map((locale) => getPublishedPosts(locale)));
+  const staticPaths = ["", "/features", "/integrations", "/pricing", "/guide", "/tax-advisors", "/blog", "/demo", "/contact", "/legal/imprint", "/legal/privacy", "/legal/cookies", "/solutions", "/solutions/business-owners", "/solutions/finance-teams", "/solutions/quotations", "/solutions/freelancers", "/solutions/saas-online-sales", "/solutions/austrian-invoicing", "/solutions/tax-adviser-collaboration", "/solutions/accountants", "/solutions/consultants"];
+  const [postsByLocale, advisers] = await Promise.all([Promise.all(locales.map((locale) => getPublishedPosts(locale))), getPublicAdvisers()]);
 
   return locales.flatMap((locale) => [
     ...staticPaths.map((path) => ({
@@ -23,6 +23,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: post.published_at ? new Date(post.published_at) : undefined,
       changeFrequency: "monthly" as const,
       priority: 0.75,
+    })),
+    ...(advisers?.data ?? []).map((adviser) => ({
+      url: `${siteUrl}/${locale}/tax-advisors/${adviser.id}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.5,
     })),
   ]);
 }

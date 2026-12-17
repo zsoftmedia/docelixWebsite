@@ -113,7 +113,7 @@ export const solutionData = {
 
 export const copy = {
   de: {
-    nav: { features: "Funktionen", integrations: "Integrationen", solutions: "Lösungen", pricing: "Preise", guide: "Leitfaden", blog: "Blog", signIn: "Anmelden", demo: "Demo anfragen" },
+    nav: { features: "Funktionen", integrations: "Integrationen", solutions: "Lösungen", pricing: "Preise", guide: "Leitfaden", taxAdvisors: "Für Steuerberater", blog: "Blog", signIn: "Anmelden", demo: "Demo anfragen" },
     hero: { badge: "Rechnungssoftware für KMU und Selbstständige in Österreich", title: "Ein smarter Weg in die Zukunft Ihres Unternehmens", text: "Automatisieren Sie Ihre Finanz- und Dokumentenprozesse mit Docelix – sparen Sie Zeit, reduzieren Sie Fehler und wachsen Sie mit voller Kontrolle über Ihre Finanzen.", primary: "Persönliche Demo anfragen", secondary: "Produkt entdecken" },
     showcase: { eyebrow: "Registrierkasse & Finanzen", title: "Kassieren und Finanzen gemeinsam im Blick.", text: "Die Docelix-Registrierkasse verbindet Kassenabläufe mit den Finanzworkflows. Für österreichische RKSV-Abläufe ist fiskaly SIGN AT integriert.", points: ["Verkäufe und Zahlungsarten am Point of Sale erfassen", "Belege signieren und Kassenstatus kontrollieren", "Kassenumsätze für Finanzabläufe in Docelix vorbereiten"], primary: "So funktioniert die Registrierkasse", secondary: "Persönliche Demo" },
     benefits: [["Schneller vorbereiten", "Wiederverwendbare Kunden- und Artikeldaten verkürzen den Weg zum Dokument."], ["Zahlungen im Blick", "Offene Forderungen und Verbindlichkeiten werden im Kontext sichtbar."], ["Kontrolliert zusammenarbeiten", "Rollen und Berechtigungen geben jeder Person den passenden Zugriff."]],
@@ -125,7 +125,7 @@ export const copy = {
     footer: { text: "Geschäftsdokumente und Finanzabläufe in einem strukturierten Workspace.", product: "Produkt", company: "Unternehmen", legal: "Rechtliches", contact: "Kontakt", privacy: "Datenschutz", imprint: "Impressum", cookies: "Cookies", rights: "Alle Rechte vorbehalten." }
   },
   en: {
-    nav: { features: "Features", integrations: "Integrations", solutions: "Solutions", pricing: "Pricing", guide: "Guide", blog: "Blog", signIn: "Sign in", demo: "Request a demo" },
+    nav: { features: "Features", integrations: "Integrations", solutions: "Solutions", pricing: "Pricing", guide: "Guide", taxAdvisors: "For tax advisors", blog: "Blog", signIn: "Sign in", demo: "Request a demo" },
     hero: { badge: "Invoicing software for Austrian SMEs and freelancers", title: "A Smarter Way Forward for Your Business", text: "Automate your financial and document workflows with Docelix—save time, reduce errors and grow with complete control over your finances.", primary: "Request a personal demo", secondary: "Explore the product" },
     showcase: { eyebrow: "Cash register & finance", title: "Keep checkout and finance connected.", text: "The Docelix cash register connects checkout workflows with Docelix finance and integrates fiskaly SIGN AT for Austrian RKSV signing.", points: ["Record sales and payment methods at checkout", "Sign receipts and monitor register status", "Prepare cash sales for Docelix finance workflows"], primary: "How the cash register works", secondary: "Personal demo" },
     benefits: [["Prepare faster", "Reusable client and item data shortens the path to a finished document."], ["See payment status", "Open receivables and payables stay visible in their full context."], ["Collaborate with control", "Roles and permissions give each person the access they need."]],

@@ -44,7 +44,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         <Link className={navClass("solutions")} aria-current={current === "solutions" ? "page" : undefined} href={`/${locale}/solutions`}>{whoFor}</Link>
         <Link className="nav-item" href={`/${locale}#how-it-works`}>{howItWorks}</Link>
         <Link className={navClass("pricing")} aria-current={current === "pricing" ? "page" : undefined} href={`/${locale}/pricing`}>{c.nav.pricing}</Link>
-        <Link className={navClass("guide")} aria-current={current === "guide" ? "page" : undefined} href={`/${locale}/guide`}>{c.nav.guide}</Link>
+        <Link className={navClass("tax-advisors")} aria-current={current === "tax-advisors" ? "page" : undefined} href={`/${locale}/tax-advisors`}>{c.nav.taxAdvisors}</Link>
       </nav>
       <div className="header-actions">
         <LanguageSwitcher locale={locale}/>
@@ -59,7 +59,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       <Link href={`/${locale}/solutions`} onClick={() => setOpen(false)}>{whoFor}</Link>
       <Link href={`/${locale}#how-it-works`} onClick={() => setOpen(false)}>{howItWorks}</Link>
       <Link href={`/${locale}/pricing`} onClick={() => setOpen(false)}>{c.nav.pricing}</Link>
-      <Link href={`/${locale}/guide`} onClick={() => setOpen(false)}>{c.nav.guide}</Link>
+      <Link href={`/${locale}/tax-advisors`} onClick={() => setOpen(false)}>{c.nav.taxAdvisors}</Link>
       <div className="mobile-nav-actions"><a href="https://main.docelix.at/login">{c.nav.signIn}</a><Link className="button header-demo" href={`/${locale}/demo`}>{bookDemo}<Icon name="arrow" size={18}/></Link></div>
     </nav>}
   </header>;

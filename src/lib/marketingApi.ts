@@ -39,6 +39,59 @@ export async function getPublishedPost(locale: string, slug: string): Promise<Bl
   }
 }
 
+/** A practice listed in the public adviser directory (opt-in; see docelix GET /api/public/advisers). */
+export type PublicAdviser = {
+  id: string;
+  role: "tax_adviser" | "accountant";
+  practice_name: string;
+  contact_name: string | null;
+  logo_url: string | null;
+  city: string;
+  postal_code: string | null;
+  country: string | null;
+  description: string | null;
+  services: string[];
+  website: string | null;
+  contact_email: string | null;
+  phone: string | null;
+  professional_body: "ksw" | "stbk" | "other" | null;
+};
+
+export type AdviserRole = PublicAdviser["role"];
+export type AdviserQuery = { role?: AdviserRole; city?: string; q?: string; page?: number; limit?: number };
+export type AdviserPage = { data: PublicAdviser[]; total: number; page: number; limit: number };
+
+/**
+ * One page of the directory from GET /api/public/advisers (filters run on the API). Without page/limit the API
+ * returns the whole filtered list. Null when the directory could not be reached, so the page can say so instead of "none".
+ */
+export async function getPublicAdvisers(query: AdviserQuery = {}): Promise<AdviserPage | null> {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(query)) if (value !== undefined && value !== "") params.set(key, String(value));
+  try {
+    const response = await fetch(`${apiBase}/public/advisers${params.size ? `?${params}` : ""}`, { next: { revalidate: 300 } });
+    if (!response.ok) return null;
+    const result = await response.json();
+    return Array.isArray(result.data) ? { data: result.data, total: Number(result.total) || 0, page: Number(result.page) || 1, limit: Number(result.limit) || result.data.length } : null;
+  } catch {
+    return null;
+  }
+}
+
+/** One practice from GET /api/public/advisers/{id}: "not_found" once it is no longer listed, null when unreachable. */
+export async function getPublicAdviser(id: string): Promise<PublicAdviser | "not_found" | null> {
+  if (!/^[a-f0-9]{16}$/.test(id)) return "not_found";
+  try {
+    const response = await fetch(`${apiBase}/public/advisers/${id}`, { next: { revalidate: 300 } });
+    if (response.status === 404 || response.status === 400) return "not_found";
+    if (!response.ok) return null;
+    const result = await response.json();
+    return result.data ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export async function proxyAdminRequest(request: Request, backendPath: string): Promise<Response> {
   const authorization = request.headers.get("authorization") || "";
   if (!authorization.startsWith("Bearer ")) {
