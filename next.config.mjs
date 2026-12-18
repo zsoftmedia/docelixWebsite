@@ -1,3 +1,18 @@
+/**
+ * Security headers for every page. No script CSP yet: Next's inline bootstrap scripts need nonces first; framing is
+ * still locked down through frame-ancestors.
+ */
+const securityHeaders = [
+  { key: "Strict-Transport-Security", value: "max-age=31536000" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" },
+  // allow-popups keeps links that open checkout or sign-in in a new window working.
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -6,12 +21,19 @@ const nextConfig = {
   // active `next dev` process from reading chunks replaced by `next build`.
   distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
   images: {
+    // WebP only: AVIF was smaller but its decoding blocked the main thread for 2–5 s on throttled phones (Lighthouse,
+    // 2026-12-18), while WebP kept the home page at 82–88.
+    formats: ["image/webp"],
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
     ],
   },
   async headers() {
-    return [{
+    return [{ source: "/:path*", headers: securityHeaders }, {
+      // Fonts change only with a new release of the site; let browsers keep them.
+      source: "/fonts/:path*",
+      headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
+    }, {
       source: "/downloads/Docelix-Product-Guide.pdf",
       headers: [
         { key: "Content-Type", value: "application/pdf" },

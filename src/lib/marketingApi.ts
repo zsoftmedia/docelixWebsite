@@ -14,6 +14,8 @@ export type BlogPost = {
   author_name: string;
   status?: "draft" | "published";
   published_at: string | null;
+  /** Published versions of this article in other languages (single-post endpoint only). */
+  translations?: { locale: "de" | "en"; slug: string }[];
   created_at?: string;
   updated_at?: string;
 };
@@ -106,6 +108,8 @@ export async function proxyAdminRequest(request: Request, backendPath: string): 
       method,
       headers: {
         authorization,
+        // Lets the API answer errors in the admin's language.
+        ...(request.headers.get("x-app-language") ? { "x-app-language": request.headers.get("x-app-language")! } : {}),
         ...(body ? { "content-type": "application/json" } : {}),
       },
       ...(body ? { body } : {}),

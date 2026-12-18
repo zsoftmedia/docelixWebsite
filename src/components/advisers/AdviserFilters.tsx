@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { LuSearch } from "react-icons/lu";
+import { getAdviserCopy } from "@/lib/adviserCopy";
 import { ADVISER_ROLES, roleLabel } from "@/lib/advisers";
 import type { AdviserRole } from "@/lib/marketingApi";
 import type { Locale } from "@/lib/site";
@@ -17,7 +18,7 @@ type Filters = { role?: AdviserRole; city?: string; q?: string };
  * shareable and indexable. A plain GET form underneath keeps it working without JavaScript.
  */
 export function AdviserFilters({ locale, cities, initial }: { locale: Locale; cities: string[]; initial: Filters }) {
-  const de = locale === "de";
+  const t = getAdviserCopy(locale).filters;
   const router = useRouter();
   const pathname = usePathname();
   const [pending, startTransition] = useTransition();
@@ -64,26 +65,26 @@ export function AdviserFilters({ locale, cities, initial }: { locale: Locale; ci
     onSubmit={(e) => { e.preventDefault(); apply({ q, role, city }); }}
   >
     <label className={`${LABEL} flex-1`}>
-      {de ? "Suchen" : "Search"}
+      {t.search}
       <span className="relative block">
         <LuSearch aria-hidden className="pointer-events-none absolute bottom-0 left-3 top-0 my-auto text-[var(--muted)]" size={18}/>
-        <input ref={searchInput} type="search" name="q" maxLength={100} className={`${FIELD} box-border w-full pl-10`} value={q} onChange={(e) => setQ(e.target.value)} placeholder={de ? "Name, Ort oder Leistung" : "Name, city or service"}/>
+        <input ref={searchInput} type="search" name="q" maxLength={100} className={`${FIELD} box-border w-full pl-10`} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.searchPlaceholder}/>
       </span>
     </label>
     <label className={`${LABEL} md:w-52`}>
-      {de ? "Fachrichtung" : "Profession"}
+      {t.role}
       <select name="role" className={FIELD} value={role} onChange={(e) => { setRole(e.target.value); apply({ q, role: e.target.value, city }); }}>
-        <option value="">{de ? "Alle" : "All"}</option>
+        <option value="">{t.allRoles}</option>
         {ADVISER_ROLES.map((r) => <option key={r} value={r}>{roleLabel(locale, r)}</option>)}
       </select>
     </label>
     <label className={`${LABEL} md:w-52`}>
-      {de ? "Ort" : "City"}
+      {t.city}
       <select name="city" className={FIELD} value={city} onChange={(e) => { setCity(e.target.value); apply({ q, role, city: e.target.value }); }}>
-        <option value="">{de ? "Alle Orte" : "All cities"}</option>
+        <option value="">{t.allCities}</option>
         {cities.map((c) => <option key={c} value={c}>{c}</option>)}
       </select>
     </label>
-    <noscript><button type="submit" className="button button--small">{de ? "Suchen" : "Search"}</button></noscript>
+    <noscript><button type="submit" className="button button--small">{t.search}</button></noscript>
   </form>;
 }

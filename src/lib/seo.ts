@@ -14,24 +14,36 @@ type PageMetadataInput = {
   path?: string;
   title: string;
   description: string;
+  /**
+   * Path of this page in each language it exists in. Defaults to the same path in every language; content written per
+   * language (blog articles) passes only the versions that exist, each with its own slug.
+   */
+  alternates?: Partial<Record<Locale, string>>;
 };
 
 /** Creates consistent canonical, language, and social metadata for public pages. */
-export function pageMetadata({ locale, path = "", title, description }: PageMetadataInput): Metadata {
-  const normalizedPath = path ? (path.startsWith("/") ? path : `/${path}`) : "";
+const normalise = (path: string) => (path ? (path.startsWith("/") ? path : `/${path}`) : "");
+
+export function pageMetadata({ locale, path = "", title, description, alternates }: PageMetadataInput): Metadata {
+  const normalizedPath = normalise(path);
   const canonical = `/${locale}${normalizedPath}`;
-  const alternateLocale = locale === "de" ? "en_US" : "de_AT";
+  const paths: Partial<Record<Locale, string>> = alternates
+    ? { ...Object.fromEntries(Object.entries(alternates).map(([lang, p]) => [lang, normalise(p ?? "")])), [locale]: normalizedPath }
+    : { de: normalizedPath, en: normalizedPath };
+  const languages = Object.keys(paths) as Locale[];
+  const xDefault: Locale = paths.en !== undefined ? "en" : locale;
+  const other: Locale = locale === "de" ? "en" : "de";
+  const alternateLocale = paths[other] !== undefined ? (other === "en" ? "en_US" : "de_AT") : undefined;
 
   return {
     title,
     description,
     alternates: {
       canonical,
-      languages: {
-        de: `/de${normalizedPath}`,
-        en: `/en${normalizedPath}`,
-        "x-default": `/en${normalizedPath}`,
-      },
+      languages: Object.fromEntries([
+        ...languages.map((lang) => [lang, `/${lang}${paths[lang]}`]),
+        ["x-default", `/${xDefault}${paths[xDefault]}`],
+      ]),
     },
     openGraph: {
       type: "website",

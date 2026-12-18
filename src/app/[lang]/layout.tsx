@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { preload } from "react-dom";
 import { CookieConsent } from "@/components/CookieConsent";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -38,5 +39,7 @@ export function generateStaticParams() { return locales.map((lang) => ({ lang })
 
 export default function LocaleLayout({ children, params }: { children: React.ReactNode; params: { lang: string } }) {
   if (!isLocale(params.lang)) notFound();
-  return <html lang={params.lang}><body><a className="skip-link" href="#main">Skip to content</a><SiteHeader locale={params.lang}/><div id="main">{children}</div><SiteFooter locale={params.lang}/><CookieConsent locale={params.lang}/></body></html>;
+  // The only web font; preloading it lets text render in Figtree without waiting for the stylesheet to request it.
+  preload("/fonts/figtree/Figtree-Variable.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  return <html lang={params.lang}><body><a className="skip-link" href="#main">{params.lang === "de" ? "Zum Inhalt springen" : "Skip to content"}</a><SiteHeader locale={params.lang}/><div id="main">{children}</div><SiteFooter locale={params.lang}/><CookieConsent locale={params.lang}/></body></html>;
 }

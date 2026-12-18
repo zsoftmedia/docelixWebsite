@@ -4,7 +4,7 @@
   color: #142d43;
 }
 .heading > span {
-  color: #f05d23;
+  color: #cf450e;
   font-size: 12px;
   font-weight: 650;
 }
@@ -19,7 +19,7 @@
   margin: 0;
   font-size: 16px;
   line-height: 1.5;
-  color: #64748b;
+  color: #617087;
 }
 .grid {
   margin-top: 48px;
@@ -68,7 +68,7 @@
 }
 .section :global(.availability--available) {
   background: #dff5e9;
-  color: #11835a;
+  color: #107a54;
 }
 .section :global(.availability--beta) {
   background: #dbe7f4;
@@ -86,7 +86,7 @@
   margin: 8px 0 0;
   font-size: 15px;
   line-height: 1.5;
-  color: #5d6b80;
+  color: #59667a;
 }
 .quotes {
   grid-column: span 2;
@@ -200,7 +200,7 @@
 }
 .quoteLine > span,
 .quoteTotal > span {
-  color: #64748b;
+  color: #617087;
 }
 .quoteLine strong {
   white-space: nowrap;
@@ -293,11 +293,11 @@
   flex-shrink: 0;
 }
 .green {
-  color: #11835a;
+  color: #107a54;
   background: #dff5e9;
 }
 .orange {
-  color: #e85b21;
+  color: #b44213;
   background: #ffe5d9;
 }
 .blue {
@@ -305,7 +305,7 @@
   background: #dbe7f4;
 }
 .review {
-  color: #ec6126;
+  color: #bf4511;
   background: #fff0e9;
   padding: 8px 12px;
 }
@@ -327,7 +327,7 @@
   font-size: 11px;
 }
 .paymentRows li > span:nth-child(2) {
-  color: #64748b;
+  color: #617087;
 }
 .paymentRows .pill {
   margin-left: auto;
@@ -463,11 +463,11 @@
 }
 .avatars > span:nth-child(2) {
   background: #fff0e9;
-  color: #ec6126;
+  color: #bf4511;
 }
 .avatars > span:nth-child(3) {
   background: #dff5e9;
-  color: #11835a;
+  color: #107a54;
 }
 .teamPreview > .pill {
   white-space: normal;

@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Figtree";
-  src: url("/fonts/figtree/Figtree-Variable.ttf") format("truetype");
+  src: url("/fonts/figtree/Figtree-Variable.woff2") format("woff2"), url("/fonts/figtree/Figtree-Variable.ttf") format("truetype");
   font-style: normal;
   font-weight: 300 900;
   font-display: swap;
@@ -12,6 +12,8 @@
   --blue: #175dcc;
   --blue-soft: #eaf2ff;
   --orange: #f06431;
+  /* Brand orange darkened to 4.6:1 on white, for small text. */
+  --orange-text: #d2430f;
   --ink: #10253b;
   --muted: #5f7082;
   --line: #dce4ea;
@@ -68,6 +70,10 @@ h3 { font-size: 1.25rem; }
 .mega-links strong { color: var(--ink); font-size: .76rem; line-height: 1.25; letter-spacing: -.01em; }
 .header-actions { display: flex; align-items: center; gap: 20px; }
 .language { padding: 6px 7px; font-size: .75rem; font-weight: 800; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; }
+.language[data-pending] { opacity: .55; cursor: progress; }
+/* While the language switch loads the other page, dim the current one so it does not look stuck. */
+html[data-navigating] main { opacity: .55; pointer-events: none; transition: opacity .15s ease .15s; }
+@media (prefers-reduced-motion: reduce) { html[data-navigating] main { transition: none; } }
 .text-link { font-size: .88rem; font-weight: 650; }
 .button { min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 9px; color: #fff; background: var(--blue); box-shadow: 0 8px 20px rgba(23,93,204,.18); font-size: .9rem; font-weight: 750; cursor: pointer; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
 .button:hover { transform: translateY(-2px); background: #104fad; box-shadow: 0 12px 26px rgba(23,93,204,.24); }
@@ -108,7 +114,7 @@ h3 { font-size: 1.25rem; }
 .benefit-strip { padding: 32px 0; display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .benefit-strip > div { padding: 0 32px; display: flex; gap: 18px; border-right: 1px solid var(--line); }
 .benefit-strip > div:first-child { padding-left: 0; }.benefit-strip > div:last-child { border-right: 0; }
-.benefit-number { color: var(--orange); font-size: .7rem; font-weight: 850; letter-spacing: .1em; }
+.benefit-number { color: var(--orange-text); font-size: .7rem; font-weight: 850; letter-spacing: .1em; }
 .benefit-strip h2 { margin-bottom: 6px; font-size: 1rem; letter-spacing: -.01em; }
 .benefit-strip p { margin: 0; font-size: .79rem; line-height: 1.5; }
 .business-showcase { width: min(1440px, calc(100% - 48px)); min-height: 620px; margin: 112px auto 0; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); overflow: hidden; background: #f7f8f5; border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 28px 80px rgba(17,49,75,.12); }
@@ -170,12 +176,12 @@ h3 { font-size: 1.25rem; }
 .invoice-mockup { min-height: 520px; display: grid; grid-template-columns: 1.12fr .88fr; overflow: hidden; color: var(--ink); background: #edf2f6; border: 1px solid rgba(255,255,255,.16); border-radius: 15px; box-shadow: 0 30px 80px rgba(0,0,0,.25); }
 .invoice-source { padding: 17px; border-right: 1px solid #d8e0e6; }
 .source-toolbar { padding-bottom: 12px; display: flex; justify-content: space-between; color: #526777; font-size: .58rem; font-weight: 700; }
-.source-toolbar small { color: #8a99a5; font-weight: 500; }
+.source-toolbar small { color: #5e6e7a; font-weight: 500; }
 .paper { width: 90%; height: 440px; margin: 0 auto; padding: 36px 32px; position: relative; background: #fff; box-shadow: 0 8px 25px rgba(32,53,72,.1); }
 .paper-brand { color: #193b56; font-size: .63rem; letter-spacing: .13em; line-height: 1.3; }.paper-brand b { color: var(--blue); }
 .paper-title { position: absolute; right: 30px; top: 36px; font-size: 1rem; letter-spacing: .18em; font-weight: 300; }
 .paper-meta { margin-top: 55px; display: flex; gap: 35px; }
-.paper-meta span { color: #8a98a3; font-size: .48rem; }.paper-meta b { margin-top: 4px; display: block; color: #31495d; }
+.paper-meta span { color: #677783; font-size: .48rem; }.paper-meta b { margin-top: 4px; display: block; color: #31495d; }
 .paper-lines { margin-top: 40px; border-top: 1px solid #ccd6dd; }
 .paper-lines i { height: 38px; display: block; border-bottom: 1px solid #e7ecef; }
 .paper-lines i::before { content:""; width: 55%; height: 5px; margin-top: 14px; display: block; background: #e6ebee; border-radius: 3px; }
@@ -186,7 +192,7 @@ h3 { font-size: 1.25rem; }
 .extract-head strong, .extract-head small { display: block; }.extract-head strong { font-size: .7rem; }.extract-head small { margin-top: 4px; color: var(--muted); font-size: .51rem; }
 .extract-head em { padding: 4px 7px; color: var(--green); background: #e4f4ef; border-radius: 99px; font-size: .51rem; font-style: normal; font-weight: 750; }
 .extract-panel label { margin-top: 15px; display: block; }
-.extract-panel label > span, .assign-box > span { margin-bottom: 6px; display: block; color: #6c7e8d; font-size: .52rem; font-weight: 650; }
+.extract-panel label > span, .assign-box > span { margin-bottom: 6px; display: block; color: #627280; font-size: .52rem; font-weight: 650; }
 .extract-panel label > div { height: 34px; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; border: 1px solid #dce4e9; border-radius: 6px; color: #31495d; font-size: .58rem; }
 .extract-panel label svg { color: var(--green); }
 .assign-box { margin-top: 16px; padding: 11px; background: #f5f8fa; border-radius: 7px; }.assign-box strong { font-size: .56rem; }
@@ -259,7 +265,7 @@ h3 { font-size: 1.25rem; }
 .footer-grid > div:not(:first-child) a { width: fit-content; margin: 13px 0; display: block; color: #c4d0d9; font-size: .78rem; }.footer-grid a:hover { color: #fff; }
 .footer-cookie-settings { width: fit-content; margin: 13px 0; padding: 0; display: block; color: #c4d0d9; background: none; border: 0; font: inherit; font-size: .78rem; cursor: pointer; }
 .footer-cookie-settings:hover { color: #fff; }
-.footer-bottom { margin-top: 55px; padding-top: 22px; display: flex; justify-content: space-between; color: #6f8799; border-top: 1px solid rgba(255,255,255,.1); font-size: .68rem; }
+.footer-bottom { margin-top: 55px; padding-top: 22px; display: flex; justify-content: space-between; color: #738b9c; border-top: 1px solid rgba(255,255,255,.1); font-size: .68rem; }
 
 .cookie-banner { width: min(1180px, calc(100% - 32px)); padding: 22px; position: fixed; z-index: 500; left: 50%; bottom: 18px; display: grid; grid-template-columns: 48px minmax(0,1fr) auto; align-items: center; gap: 18px; color: var(--ink); background: rgba(255,255,255,.98); border: 1px solid #ccd8e1; border-radius: 16px; box-shadow: 0 24px 70px rgba(7,31,54,.24); transform: translateX(-50%); backdrop-filter: blur(18px); }
 .cookie-banner__icon { width: 48px; height: 48px; display: grid; place-items: center; color: var(--blue); background: var(--blue-soft); border-radius: 12px; }
@@ -488,7 +494,7 @@ h3 { font-size: 1.25rem; }
 .vat-calculator__choice { margin-bottom: 19px; display: flex; flex-wrap: wrap; gap: 8px; }
 .vat-calculator__choice button { border-color: #e3eaf0; }
 .vat-field--amount { margin-bottom: 18px; }
-.vat-field small { color: #778a9a; font-size: .72rem; font-weight: 500; line-height: 1.5; }
+.vat-field small { color: #647787; font-size: .72rem; font-weight: 500; line-height: 1.5; }
 .vat-calculator__result { margin-top: 25px; display: grid; grid-template-columns: .85fr 1.15fr; overflow: hidden; color: #fff; background: var(--navy); border-radius: 14px; }
 .vat-calculator__result-main { min-height: 170px; padding: 26px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 7px; background: linear-gradient(135deg, #0d2f52, #174c79); }
 .vat-calculator__result-main span { color: #d4e4f2; font-size: .78rem; font-weight: 700; }
@@ -498,7 +504,7 @@ h3 { font-size: 1.25rem; }
 .vat-calculator__breakdown div { min-width: 0; }
 .vat-calculator__breakdown dt { margin-bottom: 7px; color: #b9cadd; font-size: .69rem; }
 .vat-calculator__breakdown dd { margin: 0; color: #fff; font-size: .94rem; font-weight: 750; overflow-wrap: anywhere; }
-.vat-calculator__disclaimer { margin: 17px 2px 0; color: #687d8f; font-size: .72rem; line-height: 1.65; }
+.vat-calculator__disclaimer { margin: 17px 2px 0; color: #637788; font-size: .72rem; line-height: 1.65; }
 .vat-calculator__disclaimer a { margin-left: 4px; color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 700px) {
   .vat-calculator-section { padding-block: 60px; }
@@ -658,8 +664,14 @@ h3 { font-size: 1.25rem; }
 
 .hero .hero-visual--clean { width:min(1280px, calc(100% - 64px)); margin-bottom:32px; }
 .hero-visual--clean > img { border-radius:14px; box-shadow:0 24px 64px rgba(20,45,67,.14); }
-.hero-client-avatars { position:absolute; right:7%; bottom:18px; width:194px; height:48px; border-radius:999px; background-image:url('/images/home/docelix-hero-dashboard.png'); background-size:1456px 530px; background-position:-1106px -387px; background-repeat:no-repeat; box-shadow:0 8px 24px rgba(20,45,67,.1); }
 @media(max-width:680px) { .hero .hero-visual--clean { width:calc(100% - 32px); margin-bottom:24px; } .hero-client-avatars { right:12px; bottom:8px; transform:scale(.75); transform-origin:bottom right; } }
 
 /* Tailwind utilities only (no base reset, no components layer): see tailwind.config.js. */
 @tailwind utilities;
+
+/*
+ * Home page: sections after "How it works" are only styled and laid out when they come near the viewport, which removes
+ * much of the first-load style/layout work on phones. Sections above #how-it-works stay fully rendered so the header's
+ * #how-it-works link lands exactly; "auto" remembers each deferred section's real height once it has rendered.
+ */
+#how-it-works ~ * { content-visibility: auto; contain-intrinsic-size: auto 800px; }

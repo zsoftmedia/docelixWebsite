@@ -19,9 +19,16 @@ type Post = {
   id: string; locale: "de" | "en"; slug: string; title: string; excerpt: string;
   content: string; cover_image_url: string | null; status: "draft" | "published";
   published_at: string | null; updated_at: string;
+  /** Posts sharing a group are the same article in different languages. */
+  translation_group: string | null;
 };
-type PostForm = { locale: "de" | "en"; slug: string; title: string; excerpt: string; content: string; cover_image_url: string; status: "draft" | "published" };
-const blankPost = (): PostForm => ({ locale: "de", slug: "", title: "", excerpt: "", content: "", cover_image_url: "", status: "draft" });
+/** translation_of: id of the post in the other language this one translates; "" for none. */
+type PostForm = { locale: "de" | "en"; slug: string; title: string; excerpt: string; content: string; cover_image_url: string; status: "draft" | "published"; translation_of: string };
+const blankPost = (): PostForm => ({ locale: "de", slug: "", title: "", excerpt: "", content: "", cover_image_url: "", status: "draft", translation_of: "" });
+
+/** The linked post in another language, if any. */
+const translationOf = (post: Pick<Post, "id" | "locale" | "translation_group">, posts: Post[]) =>
+  post.translation_group ? posts.find((other) => other.id !== post.id && other.locale !== post.locale && other.translation_group === post.translation_group) : undefined;
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
 
@@ -59,13 +66,13 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
     if (!session?.access_token) throw new Error(de ? "Bitte melden Sie sich erneut an." : "Please sign in again.");
     const response = await fetch(path, {
       ...init,
-      headers: { "content-type": "application/json", authorization: `Bearer ${session.access_token}`, ...(init.headers || {}) },
+      headers: { "content-type": "application/json", authorization: `Bearer ${session.access_token}`, "x-app-language": locale, ...(init.headers || {}) },
       cache: "no-store",
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.error || (de ? "Die Anfrage ist fehlgeschlagen." : "The request failed."));
     return result;
-  }, [de, session?.access_token]);
+  }, [de, locale, session?.access_token]);
 
   const loadDashboard = useCallback(async () => {
     setLoading(true);
@@ -113,10 +120,17 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
 
   function editPost(post: Post) {
     setEditingId(post.id);
-    setForm({ locale: post.locale, slug: post.slug, title: post.title, excerpt: post.excerpt, content: post.content, cover_image_url: post.cover_image_url || "", status: post.status });
+    setForm({ locale: post.locale, slug: post.slug, title: post.title, excerpt: post.excerpt, content: post.content, cover_image_url: post.cover_image_url || "", status: post.status, translation_of: translationOf(post, posts)?.id ?? "" });
     setNotice("");
     setTab("blog");
   }
+
+  // Posts in the other language that this one can translate. A post whose group already has a post in this language
+  // (other than the one being edited) is taken.
+  const translationCandidates = posts.filter((post) => post.locale !== form.locale && post.id !== editingId).map((post) => ({
+    post,
+    taken: !!post.translation_group && posts.some((other) => other.id !== editingId && other.locale === form.locale && other.translation_group === post.translation_group),
+  }));
 
   function resetEditor() { setEditingId(null); setForm(blankPost()); setNotice(""); }
 
@@ -125,10 +139,12 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
     setSaving(true); setError(""); setNotice("");
     try {
       const path = editingId ? `/api/admin/blog-posts/${encodeURIComponent(editingId)}` : "/api/admin/blog-posts";
-      await adminFetch(path, { method: editingId ? "PATCH" : "POST", body: JSON.stringify({ ...form, cover_image_url: form.cover_image_url || null }) });
+      const result = await adminFetch(path, { method: editingId ? "PATCH" : "POST", body: JSON.stringify({ ...form, cover_image_url: form.cover_image_url || null, translation_of: form.translation_of || null }) });
       await loadDashboard();
       resetEditor();
       setNotice(de ? (form.status === "published" ? "Beitrag veröffentlicht." : "Entwurf gespeichert.") : (form.status === "published" ? "Article published." : "Draft saved."));
+      // A new post is saved even when linking its translation fails; the API then reports why next to the post.
+      if (result.error) setError(result.error);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : (de ? "Beitrag konnte nicht gespeichert werden." : "Could not save article."));
     } finally {
@@ -179,8 +195,12 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
       <section className="admin-editor">
         <div className="admin-section-heading"><div><span className="eyebrow">{editingId ? (de ? "Beitrag bearbeiten" : "Edit article") : (de ? "Neuer Beitrag" : "New article")}</span><h2>{de ? "Blogbeitrag erstellen" : "Create a blog article"}</h2></div>{editingId && <button className="admin-text-button" type="button" onClick={resetEditor}>{de ? "Abbrechen" : "Cancel"}</button>}</div>
         <form onSubmit={savePost}>
-          <div className="admin-form-grid"><label>{de ? "Sprache" : "Language"}<select value={form.locale} onChange={(event) => setForm((current) => ({ ...current, locale: event.target.value as "de" | "en" }))}><option value="de">Deutsch</option><option value="en">English</option></select></label>
+          <div className="admin-form-grid"><label>{de ? "Sprache" : "Language"}<select value={form.locale} onChange={(event) => setForm((current) => ({ ...current, locale: event.target.value as "de" | "en", translation_of: "" }))}><option value="de">Deutsch</option><option value="en">English</option></select></label>
             <label>{de ? "Status" : "Status"}<select value={form.status} onChange={(event) => setForm((current) => ({ ...current, status: event.target.value as "draft" | "published" }))}><option value="draft">{de ? "Entwurf" : "Draft"}</option><option value="published">{de ? "Veröffentlicht" : "Published"}</option></select></label></div>
+          <label>{de ? "Übersetzung von (optional)" : "Translation of (optional)"}<select value={form.translation_of} onChange={(event) => setForm((current) => ({ ...current, translation_of: event.target.value }))}>
+            <option value="">{de ? "Keine – eigenständiger Beitrag" : "None – standalone article"}</option>
+            {translationCandidates.map(({ post, taken }) => <option key={post.id} value={post.id} disabled={taken}>{post.locale.toUpperCase()} · {post.title}{taken ? (de ? " (bereits übersetzt)" : " (already translated)") : ""}</option>)}
+          </select><small>{de ? "Verknüpft den Beitrag mit seiner Fassung in der anderen Sprache. Der Sprachwechsel auf der Website führt dann direkt dorthin." : "Links the article to its version in the other language, so the website's language switch goes straight to it."}</small></label>
           <label>{de ? "Titel" : "Title"}<input value={form.title} maxLength={180} onChange={(event) => setForm((current) => ({ ...current, title: event.target.value, slug: editingId ? current.slug : slugify(event.target.value) }))} required/></label>
           <label>URL slug<input value={form.slug} maxLength={180} pattern="[a-z0-9]+(-[a-z0-9]+)*" onChange={(event) => setForm((current) => ({ ...current, slug: slugify(event.target.value) }))} required/><small>/{form.locale}/blog/{form.slug || "artikel-titel"}</small></label>
           <label>{de ? "Kurzbeschreibung" : "Excerpt"}<textarea value={form.excerpt} maxLength={500} rows={3} onChange={(event) => setForm((current) => ({ ...current, excerpt: event.target.value }))} required/></label>
@@ -191,7 +211,7 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
       </section>
       <aside className="admin-posts"><div className="admin-section-heading"><div><span className="eyebrow">{de ? "Bibliothek" : "Library"}</span><h2>{de ? "Beiträge" : "Articles"}</h2></div></div>
         {posts.length === 0 && <p className="admin-muted">{de ? "Noch keine Beiträge angelegt." : "No articles yet."}</p>}
-        {posts.map((post) => <article className="admin-post" key={post.id}><div><span className={`admin-post__status admin-post__status--${post.status}`}>{post.status === "published" ? (de ? "Veröffentlicht" : "Published") : (de ? "Entwurf" : "Draft")}</span><strong>{post.title}</strong><small>{post.locale.toUpperCase()} · /{post.slug}</small></div><button type="button" onClick={() => editPost(post)}>{de ? "Bearbeiten" : "Edit"}</button></article>)}
+        {posts.map((post) => { const linked = translationOf(post, posts); return <article className="admin-post" key={post.id}><div><span className={`admin-post__status admin-post__status--${post.status}`}>{post.status === "published" ? (de ? "Veröffentlicht" : "Published") : (de ? "Entwurf" : "Draft")}</span><strong>{post.title}</strong><small>{post.locale.toUpperCase()} · /{post.slug}{linked ? ` · ↔ ${linked.locale.toUpperCase()}` : ""}</small></div><button type="button" onClick={() => editPost(post)}>{de ? "Bearbeiten" : "Edit"}</button></article>; })}
       </aside>
     </div>}
   </section>;

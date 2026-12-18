@@ -73,7 +73,7 @@
 }
 .stepNumber {
   padding-top: 9px;
-  color: #bcc4ca;
+  color: #86949f;
   font-size: 30px;
   line-height: 1;
   font-weight: 700;
@@ -130,7 +130,7 @@
 .customer > span {
   font-size: 13px;
   line-height: 1.4;
-  color: #64748b;
+  color: #617087;
 }
 .invoiceStatus {
   margin-left: auto;
@@ -151,7 +151,7 @@
   text-transform: uppercase;
 }
 .paid {
-  color: #059c6b;
+  color: #047953;
   background: #e0f4eb;
 }
 .open {
@@ -159,7 +159,7 @@
   background: #dce7f5;
 }
 .overdue {
-  color: #e95016;
+  color: #ba4012;
   background: #ffe7dc;
 }
 .note {
