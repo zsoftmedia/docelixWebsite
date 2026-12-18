@@ -69,8 +69,13 @@ h3 { font-size: 1.25rem; }
 .mega-links .icon-box { width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center; color: var(--blue); background: var(--blue-soft); border-radius: 8px; }
 .mega-links strong { color: var(--ink); font-size: .76rem; line-height: 1.25; letter-spacing: -.01em; }
 .header-actions { display: flex; align-items: center; gap: 20px; }
-.language { padding: 6px 7px; font-size: .75rem; font-weight: 800; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; }
-.language[data-pending] { opacity: .55; cursor: progress; }
+/* Language switch: both languages shown, the current one filled, so it always matches the URL. */
+.language-switch { display: inline-flex; padding: 2px; gap: 2px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.language-switch__item { min-width: 30px; padding: 4px 7px; border-radius: 6px; font-size: .72rem; font-weight: 800; line-height: 1.2; letter-spacing: .04em; text-align: center; color: var(--muted); text-decoration: none; }
+a.language-switch__item:hover { color: var(--navy); background: var(--blue-soft); }
+a.language-switch__item:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.language-switch__item.is-active { color: #fff; background: var(--navy); }
+.language-switch[data-pending] { opacity: .55; cursor: progress; }
 /* While the language switch loads the other page, dim the current one so it does not look stuck. */
 html[data-navigating] main { opacity: .55; pointer-events: none; transition: opacity .15s ease .15s; }
 @media (prefers-reduced-motion: reduce) { html[data-navigating] main { transition: none; } }
@@ -628,7 +633,7 @@ html[data-navigating] main { opacity: .55; pointer-events: none; transition: opa
 .site-header--pill .text-link { color: #1c3e5e; font-size: 16px; font-weight: 650; }
 .site-header--pill .header-demo { min-height: 52px; padding-inline: 25px; border-radius: 999px; color: #fff; background: #ef5b20; font-size: 16px; font-weight: 650; box-shadow: none; }
 .site-header--pill .header-demo:hover { background: #d94b13; box-shadow: none; }
-.site-header--pill .language { border: 0; padding: 6px 0; color: #52677b; font-size: 11px; }
+.site-header--pill .language-switch { border-color: transparent; background: rgba(255,255,255,.7); }
 #how-it-works { scroll-margin-top: 130px; }
 @media (min-width: 1251px) and (max-width: 1450px) {
   .site-header--pill .header-inner { width: min(1280px, calc(100% - 160px)); gap: 18px; }
