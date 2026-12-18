@@ -127,6 +127,6 @@ const adviserCopy = {
   },
 } as const;
 
-export type AdviserCopy = (typeof adviserCopy)[Locale];
+type AdviserCopy = (typeof adviserCopy)[Locale];
 
 export const getAdviserCopy = (locale: Locale): AdviserCopy => adviserCopy[locale];

@@ -2,7 +2,7 @@ import type { Locale } from "./site";
 
 export type Availability = "available" | "beta" | "in-development";
 
-export type Feature = {
+type Feature = {
   slug: string;
   icon: string;
   group: string;

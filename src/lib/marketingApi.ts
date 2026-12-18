@@ -62,7 +62,7 @@ export type PublicAdviser = {
 
 export type AdviserRole = PublicAdviser["role"];
 export type AdviserQuery = { role?: AdviserRole; city?: string; q?: string; page?: number; limit?: number };
-export type AdviserPage = { data: PublicAdviser[]; total: number; page: number; limit: number };
+type AdviserPage = { data: PublicAdviser[]; total: number; page: number; limit: number };
 
 /**
  * One page of the directory from GET /api/public/advisers (filters run on the API). Without page/limit the API

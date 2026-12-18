@@ -64,7 +64,7 @@ function countryCodeByName(name: string) {
  * Practices store the country as an ISO code ("AT") or as a name in their own language ("Österreich");
  * both are shown as the country name in the page language. Unknown values are shown as entered.
  */
-export function countryLabel(locale: Locale, country: string | null) {
+function countryLabel(locale: Locale, country: string | null) {
   if (!country?.trim()) return null;
   const code = /^[A-Za-z]{2}$/.test(country.trim()) ? country.trim().toUpperCase() : countryCodeByName(country);
   if (!code) return country;

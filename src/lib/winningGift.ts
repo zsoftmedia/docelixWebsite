@@ -13,7 +13,7 @@ export type GiftPlatform = "docelix" | "gosocio";
 export type GiftField = "full_name" | "email" | "company_name" | "platform" | "winning_discount";
 export type GiftFieldErrors = Partial<Record<GiftField, string>>;
 
-export type WinningGiftPayload = {
+type WinningGiftPayload = {
   /** One id per form fill: Docelix stores and emails a repeated submit only once. */
   submission_id: string;
   full_name: string;

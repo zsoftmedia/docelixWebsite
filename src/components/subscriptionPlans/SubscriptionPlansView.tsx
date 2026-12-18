@@ -23,7 +23,7 @@ export type SubscriptionCatalogue = {
   freeStartup?: { active: boolean; endsAt: string | null; planId: string };
   kassaAddon?: { currency: string; registerCents: { monthly: number }; setupCents: number };
 };
-export type SubscriptionCardState = {
+type SubscriptionCardState = {
   action?: ReactNode;
   current?: boolean;
   focused?: boolean;
