@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { LuArrowLeft, LuGlobe, LuMail, LuPhone } from "react-icons/lu";
 import {
   AdviserFacts,
@@ -129,12 +130,7 @@ export default async function AdviserPage({ params }: PageProps) {
 
   return (
     <main className="section-shell p-10 md:p-16">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
       {back}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px] lg:items-start">

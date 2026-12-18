@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import Image from "next/image";
 import { copy, operationalFeatures } from "@/lib/content";
 import { siteUrl, type Locale } from "@/lib/site";
@@ -40,7 +41,7 @@ export function HomePage({ locale }: { locale: Locale }) {
     ]
   };
   return <main>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}/>
+    <JsonLd data={structuredData}/>
     <section className="home-hero"><div className="hero section-shell">
       <div className="hero-copy">
         <h1>{c.hero.title}</h1>

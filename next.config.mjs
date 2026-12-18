@@ -1,13 +1,9 @@
-/**
- * Security headers for every page. No script CSP yet: Next's inline bootstrap scripts need nonces first; framing is
- * still locked down through frame-ancestors.
- */
+/** Security headers for every response. The Content Security Policy is set per request in src/middleware.ts (nonce). */
 const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=31536000" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" },
   // allow-popups keeps links that open checkout or sign-in in a new window working.
   { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },

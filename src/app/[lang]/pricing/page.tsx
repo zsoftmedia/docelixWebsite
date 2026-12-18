@@ -5,7 +5,8 @@ import { SubscriptionPlans } from '@/components/SubscriptionPlans';
 import { pageMetadata } from '@/lib/seo';
 import { isLocale } from '@/lib/site';
 
-export const dynamic = 'force-static';
+// Rendered per request like every page, so its scripts carry the CSP nonce (src/middleware.ts). Do not force-static:
+// a cached page keeps an old nonce (or none) and the browser blocks all of its scripts.
 
 export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
   if (!isLocale(params.lang)) return {};
