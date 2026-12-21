@@ -36,7 +36,7 @@ const CONSENT_VERSION = 2;
 const CONSENT_MAX_AGE = 60 * 60 * 24 * 180;
 const OPEN_SETTINGS_EVENT = "docelix:open-cookie-settings";
 
-export type Preferences = {
+type Preferences = {
   necessary: true;
   analytics: boolean;
   marketing: boolean;
@@ -64,12 +64,6 @@ function readConsent(): StoredConsent | null {
   } catch {
     return null;
   }
-}
-
-/** The visitor's saved choice for this consent version, or null while they have not chosen (or must choose again). */
-export function readCookiePreferences(): Preferences | null {
-  const saved = readConsent();
-  return saved ? { necessary: true, analytics: saved.analytics, marketing: saved.marketing } : null;
 }
 
 function publishPreferences(preferences: Preferences) {
