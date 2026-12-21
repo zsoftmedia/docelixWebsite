@@ -1,13 +1,15 @@
+import { documentClasses } from "@/styles/document";
+import { twSkipLink } from "@/styles/shared";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { preload } from "react-dom";
 import { CookieConsent } from "@/components/CookieConsent";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SignupTracking } from "@/components/SignupTracking";
 import { SiteHeader } from "@/components/SiteHeader";
+import { plausibleDomain, plausibleScriptSrc } from "@/lib/analytics";
 import { isLocale, locales } from "@/lib/site";
 import { getNonce } from "@/lib/nonce";
 import "../globals.css";
-import "@/components/subscriptionPlans/billingExtras.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://docelix.at"),
@@ -41,8 +43,6 @@ export function generateStaticParams() { return locales.map((lang) => ({ lang })
 export default function LocaleLayout({ children, params }: { children: React.ReactNode; params: { lang: string } }) {
   if (!isLocale(params.lang)) notFound();
   // Every page renders per request so it can carry the CSP nonce (src/middleware.ts); Next adds it to its scripts.
-  getNonce();
-  // The only web font; preloading it lets text render in Figtree without waiting for the stylesheet to request it.
-  preload("/fonts/figtree/Figtree-Variable.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
-  return <html lang={params.lang}><body><a className="skip-link" href="#main">{params.lang === "de" ? "Zum Inhalt springen" : "Skip to content"}</a><SiteHeader locale={params.lang}/><div id="main">{children}</div><SiteFooter locale={params.lang}/><CookieConsent locale={params.lang}/></body></html>;
+  const nonce = getNonce();
+  return <html className={documentClasses} lang={params.lang}><body className="m-0 bg-white text-brand-ink antialiased"><a className={twSkipLink} href="#main">{params.lang === "de" ? "Zum Inhalt springen" : "Skip to content"}</a><SiteHeader locale={params.lang}/><div id="main">{children}</div><SiteFooter locale={params.lang}/><CookieConsent locale={params.lang}/>{plausibleDomain && <><script defer data-domain={plausibleDomain} src={plausibleScriptSrc} nonce={nonce}/><SignupTracking/></>}</body></html>;
 }

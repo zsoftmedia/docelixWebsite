@@ -1,5 +1,6 @@
 "use client";
 
+import { twLanguageSwitch, twLanguageSwitchPartItem } from "@/styles/LanguageSwitcher";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useTransition, type MouseEvent } from "react";
@@ -19,15 +20,15 @@ type SwitchProps = { locale: Locale; query?: string; pending?: boolean; onSelect
  */
 function LanguageOptions({ locale, query = "", pending = false, onSelect }: SwitchProps) {
   const pathname = usePathname();
-  return <div className="language-switch" role="group" aria-label={groupLabel[locale]} aria-busy={pending || undefined} data-pending={pending || undefined}>
+  return <div className={twLanguageSwitch} role="group" aria-label={groupLabel[locale]} aria-busy={pending || undefined} data-pending={pending || undefined}>
     {locales.map((lang) => {
       const code = lang.toUpperCase();
       if (lang === locale) {
-        return <span key={lang} className="language-switch__item is-active" aria-current="true" lang={lang} title={languageNames[lang]}>{code}</span>;
+        return <span key={lang} className={`${twLanguageSwitchPartItem} is-active`} aria-current="true" lang={lang} title={languageNames[lang]}>{code}</span>;
       }
       const href = `${localisedPath(pathname, lang)}${query ? `?${query}` : ""}`;
       // The accessible name starts with the visible code, so voice control ("click EN") and screen readers agree.
-      return <Link key={lang} className="language-switch__item" href={href} hrefLang={lang} lang={lang} title={languageNames[lang]} aria-label={`${code} – ${languageNames[lang]}`}
+      return <Link key={lang} className={twLanguageSwitchPartItem} href={href} hrefLang={lang} lang={lang} title={languageNames[lang]} aria-label={`${code} – ${languageNames[lang]}`}
         // Not prefetched: few visitors switch language, and prefetching would load the other language on every page view.
         prefetch={false} onClick={onSelect ? (event) => onSelect(event, href) : undefined}>{code}</Link>;
     })}

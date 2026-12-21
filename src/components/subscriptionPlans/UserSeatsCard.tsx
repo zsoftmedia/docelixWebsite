@@ -1,3 +1,5 @@
+import { twBillingProduct, twBillingProductPartIcon, twBillingProductPartPrice } from "@/styles/shared";
+import { twBillingSeatLabel, twBillingSeatStepper, twBillingSeats } from "@/styles/UserSeatsCard";
 import type { ReactNode } from 'react';
 
 import { LuMinus, LuPlus, LuUsers } from 'react-icons/lu';
@@ -43,14 +45,14 @@ export function UserSeatsCard({
   children?: ReactNode;
 }) {
   return (
-    <article className="billing-product billing-seats">
-      <div className="billing-product__icon">{LuUsers({ size: 21, strokeWidth: 1.6, 'aria-hidden': true })}</div>
+    <article className={`${twBillingProduct} ${twBillingSeats}`}>
+      <div className={twBillingProductPartIcon}>{LuUsers({ size: 21, strokeWidth: 1.6, 'aria-hidden': true })}</div>
       <h4>{text('title')}</h4>
-      <p className="billing-product__description">{text('summary', { count: included })}</p>
-      <label className="billing-seat-label" htmlFor={inputId}>
+      <p className="billing-product-part-description">{text('summary', { count: included })}</p>
+      <label className={twBillingSeatLabel} htmlFor={inputId}>
         {text('totalUsers')}
       </label>
-      <div className="billing-seat-stepper">
+      <div className={twBillingSeatStepper}>
         <button type="button" aria-label={text('removeUser')} disabled={locked || total <= minimum || busy || confirming} onClick={() => onChange(total - 1)}>
           {LuMinus({ size: 15 })}
         </button>
@@ -69,7 +71,7 @@ export function UserSeatsCard({
         </button>
       </div>
       <p className="billing-seat-breakdown">{text('includedAndExtra', { included, extra })}</p>
-      <div className="billing-product__price">
+      <div className={twBillingProductPartPrice}>
         <strong>{rate == null ? '—' : money(totalPeriod)}</strong>
         <span>{text(interval === 'yearly' ? 'perYear' : 'perMonth')}</span>
       </div>

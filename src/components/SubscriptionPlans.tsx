@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { EXTRA_USER_MONTHLY_CENTS } from '@/lib/pricing';
 import { PUBLISHED_PRICING, getPublishedPricing } from '@/lib/publishedPricing';
-import type { Locale } from '@/lib/site';
+import { appRegisterUrl, type Locale } from '@/lib/site';
 
 import { SubscriptionPlansView } from './subscriptionPlans/SubscriptionPlansView';
 import type { BillingInterval } from './subscriptionPlans/billingPlanTypes';
@@ -41,7 +41,8 @@ export function SubscriptionPlans({ locale }: { locale: Locale }) {
     refreshPromotion();
     return () => window.clearTimeout(timer);
   }, []);
-  const planHref = () => 'https://main.docelix.at/login';
+  // New visitors pick a plan to sign up, so the plan buttons open the sign-up form, not sign-in.
+  const planHref = () => appRegisterUrl;
   return (
     <SubscriptionPlansView
       catalogue={catalogue}

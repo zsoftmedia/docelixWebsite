@@ -1,16 +1,28 @@
+import {
+  twBillingOverview,
+  twBillingProduct,
+  twBillingProductPartAction,
+  twBillingProductPartIcon,
+  twBillingProductPartPrice,
+} from "@/styles/shared";
+import {
+  twBillingProductPartDetails,
+  twBillingProducts,
+  twBillingSectionHeading,
+} from "@/styles/SubscriptionAddons";
 import type { ReactNode } from 'react';
 
 export function SubscriptionAddons({ title, subtitle, note, children }: { title: string; subtitle: string; note: string; children: ReactNode }) {
   return (
-    <section className="billing-overview" aria-label={title}>
-      <div className="billing-section-heading">
+    <section className={twBillingOverview} aria-label={title}>
+      <div className={twBillingSectionHeading}>
         <div>
           <h3>{title}</h3>
           <p>{subtitle}</p>
         </div>
         <span>{note}</span>
       </div>
-      <div className="billing-products">{children}</div>
+      <div className={twBillingProducts}>{children}</div>
     </section>
   );
 }
@@ -34,19 +46,19 @@ export function SubscriptionAddonCard({
   action: ReactNode;
 }) {
   return (
-    <article className="billing-product">
-      <div className="billing-product__icon">{icon}</div>
+    <article className={twBillingProduct}>
+      <div className={twBillingProductPartIcon}>{icon}</div>
       <h4>{title}</h4>
-      <p className="billing-product__description">{description}</p>
-      <div className="billing-product__price">
+      <p className="billing-product-part-description">{description}</p>
+      <div className={twBillingProductPartPrice}>
         <strong>{price}</strong>
         <span>{unit}</span>
       </div>
-      <details className="billing-product__details">
+      <details className={twBillingProductPartDetails}>
         <summary>{detailsLabel}</summary>
         <p>{details}</p>
       </details>
-      <div className="billing-product__action">{action}</div>
+      <div className={twBillingProductPartAction}>{action}</div>
     </article>
   );
 }

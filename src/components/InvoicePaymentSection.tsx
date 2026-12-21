@@ -1,7 +1,7 @@
 import type { Locale } from '@/lib/site';
 
 import { Icon, type IconName } from './Icon';
-import s from './InvoicePaymentSection.module.css';
+import s from './InvoicePaymentSection.styles';
 
 const content = {
   en: {

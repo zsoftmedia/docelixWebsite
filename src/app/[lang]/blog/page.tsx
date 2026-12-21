@@ -1,3 +1,18 @@
+import { twButton, twEyebrow, twSectionShell } from "@/styles/shared";
+import {
+  twBlogCard,
+  twBlogCardPartBody,
+  twBlogCardPartDate,
+  twBlogCardPartImage,
+  twBlogCardPartImageVariantPlaceholder,
+  twBlogCardPartLink,
+  twBlogCardPartRead,
+  twBlogCta,
+  twBlogEmpty,
+  twBlogGrid,
+  twBlogIntro,
+  twBlogPage,
+} from "@/styles/blog";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,24 +35,24 @@ export default async function BlogIndexPage({ params }: { params: { lang: string
   if (!isLocale(params.lang)) notFound();
   const de = params.lang === "de";
   const posts = await getPublishedPosts(params.lang);
-  return <main className="blog-page">
-    <section className="blog-intro section-shell">
-      <span className="eyebrow">{de ? "Der Docelix Blog" : "The Docelix blog"}</span>
+  return <main className={twBlogPage}>
+    <section className={`${twBlogIntro} ${twSectionShell}`}>
+      <span className={twEyebrow}>{de ? "Der Docelix Blog" : "The Docelix blog"}</span>
       <h1>{de ? "Klarheit für Ihren Finanzalltag." : "Clarity for everyday finance."}</h1>
       <p>{de ? "Wissen, Ideen und praktische Anleitungen rund um Rechnungen, Buchhaltung und moderne Finanzabläufe." : "Ideas and practical guidance for invoicing, accounting, and modern finance workflows."}</p>
     </section>
-    <section className="blog-grid section-shell" aria-label={de ? "Blogartikel" : "Blog articles"}>
-      {posts.length ? posts.map((post) => <article className="blog-card" key={post.id}>
-        <Link className="blog-card__link" href={`/${params.lang}/blog/${post.slug}`}>
-          {post.cover_image_url ? <div className="blog-card__image"><img src={post.cover_image_url} alt="" loading="lazy"/></div> : <div className="blog-card__image blog-card__image--placeholder"><span>Docelix Journal</span></div>}
-          <div className="blog-card__body">
-            <span className="blog-card__date">{post.published_at ? new Intl.DateTimeFormat(de ? "de-AT" : "en-AT", { dateStyle: "long" }).format(new Date(post.published_at)) : ""}</span>
+    <section className={`${twBlogGrid} ${twSectionShell}`} aria-label={de ? "Blogartikel" : "Blog articles"}>
+      {posts.length ? posts.map((post) => <article className={twBlogCard} key={post.id}>
+        <Link className={twBlogCardPartLink} href={`/${params.lang}/blog/${post.slug}`}>
+          {post.cover_image_url ? <div className={twBlogCardPartImage}><img src={post.cover_image_url} alt="" loading="lazy"/></div> : <div className={`${twBlogCardPartImage} ${twBlogCardPartImageVariantPlaceholder}`}><span>Docelix Journal</span></div>}
+          <div className={twBlogCardPartBody}>
+            <span className={twBlogCardPartDate}>{post.published_at ? new Intl.DateTimeFormat(de ? "de-AT" : "en-AT", { dateStyle: "long" }).format(new Date(post.published_at)) : ""}</span>
             <h2>{post.title}</h2><p>{post.excerpt}</p>
-            <span className="blog-card__read">{de ? "Artikel lesen" : "Read article"} <span aria-hidden="true">→</span></span>
+            <span className={twBlogCardPartRead}>{de ? "Artikel lesen" : "Read article"} <span aria-hidden="true">→</span></span>
           </div>
         </Link>
-      </article>) : <div className="blog-empty"><span className="eyebrow">{de ? "Neuigkeiten" : "Updates"}</span><h2>{de ? "Neue Beiträge sind in Vorbereitung." : "New articles are on the way."}</h2><p>{de ? "Schauen Sie bald wieder vorbei." : "Please check back soon."}</p></div>}
+      </article>) : <div className={twBlogEmpty}><span className={twEyebrow}>{de ? "Neuigkeiten" : "Updates"}</span><h2>{de ? "Neue Beiträge sind in Vorbereitung." : "New articles are on the way."}</h2><p>{de ? "Schauen Sie bald wieder vorbei." : "Please check back soon."}</p></div>}
     </section>
-    <section className="blog-cta section-shell"><div><span className="eyebrow">{de ? "Docelix kennenlernen" : "Discover Docelix"}</span><h2>{de ? "Weniger Aufwand. Mehr Überblick." : "Less admin. More clarity."}</h2></div><Link className="button" href={`/${params.lang}/demo`}>{de ? "Persönliche Demo anfragen" : "Request a personal demo"} <span aria-hidden="true">→</span></Link></section>
+    <section className={`${twBlogCta} ${twSectionShell}`}><div><span className={twEyebrow}>{de ? "Docelix kennenlernen" : "Discover Docelix"}</span><h2>{de ? "Weniger Aufwand. Mehr Überblick." : "Less admin. More clarity."}</h2></div><Link className={twButton} href={`/${params.lang}/demo`}>{de ? "Persönliche Demo anfragen" : "Request a personal demo"} <span aria-hidden="true">→</span></Link></section>
   </main>;
 }

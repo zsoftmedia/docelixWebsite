@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import type { Locale } from '@/lib/site';
 import dashboard from '../../public/images/home/docelix-invoices-demo.png';
-import s from './HeroDashboardVisual.module.css';
+import s from './HeroDashboardVisual.styles';
 
 // Match the year summary in the invoice screenshot. Store cents to keep totals exact.
 const invoiceSummary = { totalCents: 2482055, paidCents: 1965176 };

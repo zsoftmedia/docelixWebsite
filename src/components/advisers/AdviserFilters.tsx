@@ -1,5 +1,6 @@
 "use client";
 
+import { twButton, twButtonVariantSmall } from "@/styles/shared";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { LuSearch } from "react-icons/lu";
@@ -8,8 +9,8 @@ import { ADVISER_ROLES, roleLabel } from "@/lib/advisers";
 import type { AdviserRole } from "@/lib/marketingApi";
 import type { Locale } from "@/lib/site";
 
-const FIELD = "h-11 rounded-[9px] border border-solid border-[var(--line)] bg-white px-3 text-[0.95rem] text-[var(--ink)] outline-none focus:border-[var(--blue)] focus:shadow-[0_0_0_3px_var(--blue-soft)]";
-const LABEL = "flex flex-col gap-1.5 text-sm font-semibold text-[var(--navy)]";
+const FIELD = "h-11 rounded-[9px] border border-solid border-brand-line bg-white px-3 text-[0.95rem] text-brand-ink outline-none focus:border-brand-blue focus:shadow-[0_0_0_3px_theme(colors.brand.blue-soft)]";
+const LABEL = "flex flex-col gap-1.5 text-sm font-semibold text-brand-navy";
 
 type Filters = { role?: AdviserRole; city?: string; q?: string };
 
@@ -67,7 +68,7 @@ export function AdviserFilters({ locale, cities, initial }: { locale: Locale; ci
     <label className={`${LABEL} flex-1`}>
       {t.search}
       <span className="relative block">
-        <LuSearch aria-hidden className="pointer-events-none absolute bottom-0 left-3 top-0 my-auto text-[var(--muted)]" size={18}/>
+        <LuSearch aria-hidden className="pointer-events-none absolute bottom-0 left-3 top-0 my-auto text-brand-muted" size={18}/>
         <input ref={searchInput} type="search" name="q" maxLength={100} className={`${FIELD} box-border w-full pl-10`} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.searchPlaceholder}/>
       </span>
     </label>
@@ -85,6 +86,6 @@ export function AdviserFilters({ locale, cities, initial }: { locale: Locale; ci
         {cities.map((c) => <option key={c} value={c}>{c}</option>)}
       </select>
     </label>
-    <noscript><button type="submit" className="button button--small">{t.search}</button></noscript>
+    <noscript><button type="submit" className={`${twButton} ${twButtonVariantSmall}`}>{t.search}</button></noscript>
   </form>;
 }

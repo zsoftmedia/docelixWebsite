@@ -1,3 +1,4 @@
+import { twAdminPage } from "@/styles/admin";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AdminDashboard } from "@/components/AdminDashboard";
@@ -7,5 +8,5 @@ export const metadata: Metadata = { title: "Website admin", robots: { index: fal
 
 export default function AdminPage({ params }: { params: { lang: string } }) {
   if (!isLocale(params.lang)) notFound();
-  return <main className="admin-page"><AdminDashboard locale={params.lang}/></main>;
+  return <main className={twAdminPage}><AdminDashboard locale={params.lang}/></main>;
 }

@@ -1,3 +1,4 @@
+import { twSectionShell } from "@/styles/shared";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -56,7 +57,7 @@ export default async function AdviserPage({ params }: PageProps) {
   const back = (
     <Link
       href={advisersHref(locale, {})}
-      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--blue)] no-underline hover:underline"
+      className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue no-underline hover:underline"
     >
       <LuArrowLeft aria-hidden size={16} />
       {t.practice.back}
@@ -65,7 +66,7 @@ export default async function AdviserPage({ params }: PageProps) {
 
   if (!adviser) {
     return (
-      <main className="section-shell p-8 md:p-16">
+      <main className={`${twSectionShell} p-8 md:p-16`}>
         {back}
         <div className="mt-6">
           <DirectoryNotice
@@ -129,7 +130,7 @@ export default async function AdviserPage({ params }: PageProps) {
   };
 
   return (
-    <main className="section-shell p-10 md:p-16">
+    <main className={`${twSectionShell} p-10 md:p-16`}>
       <JsonLd data={jsonLd} />
       {back}
 
@@ -139,7 +140,7 @@ export default async function AdviserPage({ params }: PageProps) {
             <AdviserLogo adviser={adviser} size="lg" />
             <div className="min-w-0">
               <AdviserRole locale={locale} role={adviser.role} />
-              <h1 className="m-0 mt-1 break-words text-[clamp(1.6rem,3vw,2.3rem)] leading-tight text-[var(--navy)]">
+              <h1 className="m-0 mt-1 break-words text-[clamp(1.6rem,3vw,2.3rem)] leading-tight text-brand-navy">
                 {adviser.practice_name}
               </h1>
               {adviser.contact_name ? (
@@ -151,7 +152,7 @@ export default async function AdviserPage({ params }: PageProps) {
 
           {adviser.description ? (
             <section className="mt-8">
-              <h2 className="m-0 text-base text-[var(--navy)]">
+              <h2 className="m-0 text-base text-brand-navy">
                 {t.practice.about}
               </h2>
               <p className="mb-0 mt-2 whitespace-pre-line">
@@ -162,7 +163,7 @@ export default async function AdviserPage({ params }: PageProps) {
 
           {adviser.services.length ? (
             <section className="mt-8">
-              <h2 className="m-0 text-base text-[var(--navy)]">
+              <h2 className="m-0 text-base text-brand-navy">
                 {t.practice.services}
               </h2>
               <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
@@ -177,14 +178,14 @@ export default async function AdviserPage({ params }: PageProps) {
         </article>
 
         <aside className={`${CARD} p-6`} aria-labelledby="adviser-contact">
-          <h2 id="adviser-contact" className="m-0 text-base text-[var(--navy)]">
+          <h2 id="adviser-contact" className="m-0 text-base text-brand-navy">
             {t.practice.contact}
           </h2>
           <ul className="m-0 mt-4 flex list-none flex-col gap-3 p-0">
             {contacts.map((c) => (
               <li key={c.href}>
                 <a
-                  className="inline-flex items-center gap-2.5 break-all text-[var(--ink)] no-underline hover:text-[var(--blue)]"
+                  className="inline-flex items-center gap-2.5 break-all text-brand-ink no-underline hover:text-brand-blue"
                   href={c.href}
                   aria-label={`${c.kind}: ${c.label}`}
                   {...(c.external
@@ -194,13 +195,13 @@ export default async function AdviserPage({ params }: PageProps) {
                       }
                     : {})}
                 >
-                  <span className="text-[var(--blue)]">{c.icon}</span>
+                  <span className="text-brand-blue">{c.icon}</span>
                   {c.label}
                 </a>
               </li>
             ))}
           </ul>
-          <p className="mb-0 mt-6 border-0 border-t border-solid border-[var(--line)] pt-4 text-xs">
+          <p className="mb-0 mt-6 border-0 border-t border-solid border-brand-line pt-4 text-xs">
             {t.practice.disclaimer}
           </p>
         </aside>

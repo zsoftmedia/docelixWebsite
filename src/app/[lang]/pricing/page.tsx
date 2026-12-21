@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import s from '@/components/PricingPage.module.css';
+import s from '@/components/PricingPage.styles';
 import { SubscriptionPlans } from '@/components/SubscriptionPlans';
 import { pageMetadata } from '@/lib/seo';
 import { isLocale } from '@/lib/site';

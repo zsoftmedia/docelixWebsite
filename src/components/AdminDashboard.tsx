@@ -1,5 +1,34 @@
 "use client";
 
+import {
+  twAdminAlert,
+  twAdminBlogLayout,
+  twAdminEditor,
+  twAdminEditorPartActions,
+  twAdminEmpty,
+  twAdminError,
+  twAdminFormGrid,
+  twAdminLoading,
+  twAdminLogin,
+  twAdminMuted,
+  twAdminNotice,
+  twAdminPost,
+  twAdminPostPartStatus,
+  twAdminPosts,
+  twAdminRequest,
+  twAdminRequestPartCompany,
+  twAdminRequestPartHeading,
+  twAdminRequestPartMain,
+  twAdminRequestPartMessage,
+  twAdminRequests,
+  twAdminSectionHeading,
+  twAdminShell,
+  twAdminStatus,
+  twAdminTabs,
+  twAdminTextButton,
+  twAdminTopbar,
+} from "@/styles/AdminDashboard";
+import { twButton, twButtonVariantSecondary, twEyebrow } from "@/styles/shared";
 import { createClient, type Session, type SupabaseClient } from "@supabase/supabase-js";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import type { Locale } from "@/lib/site";
@@ -152,50 +181,50 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
     }
   }
 
-  if (!client) return <section className="admin-login"><span className="eyebrow">Docelix CMS</span><h1>{de ? "Admin-Konfiguration fehlt" : "Admin configuration missing"}</h1><p>{de ? "Für die Admin-Anmeldung müssen NEXT_PUBLIC_SUPABASE_URL und NEXT_PUBLIC_SUPABASE_ANON_KEY in der Website-Umgebung gesetzt sein." : "Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in the website environment to enable admin sign-in."}</p></section>;
+  if (!client) return <section className={twAdminLogin}><span className={twEyebrow}>Docelix CMS</span><h1>{de ? "Admin-Konfiguration fehlt" : "Admin configuration missing"}</h1><p>{de ? "Für die Admin-Anmeldung müssen NEXT_PUBLIC_SUPABASE_URL und NEXT_PUBLIC_SUPABASE_ANON_KEY in der Website-Umgebung gesetzt sein." : "Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in the website environment to enable admin sign-in."}</p></section>;
 
-  if (!session) return <section className="admin-login">
-    <span className="eyebrow">Docelix CMS</span>
+  if (!session) return <section className={twAdminLogin}>
+    <span className={twEyebrow}>Docelix CMS</span>
     <h1>{de ? "Admin-Anmeldung" : "Admin sign in"}</h1>
     <p>{de ? "Melden Sie sich mit Ihrem Docelix-Administratorkonto an." : "Sign in with your Docelix administrator account."}</p>
     <form onSubmit={signIn}>
       <label>{de ? "E-Mail" : "Email"}<input type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} required/></label>
       <label>{de ? "Passwort" : "Password"}<input type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required/></label>
-      {error && <p className="admin-error" role="alert">{error}</p>}
-      <button className="button" type="submit" disabled={loading}>{loading ? (de ? "Wird angemeldet …" : "Signing in …") : (de ? "Anmelden" : "Sign in")} →</button>
+      {error && <p className={twAdminError} role="alert">{error}</p>}
+      <button className={twButton} type="submit" disabled={loading}>{loading ? (de ? "Wird angemeldet …" : "Signing in …") : (de ? "Anmelden" : "Sign in")} →</button>
     </form>
   </section>;
 
-  return <section className="admin-shell">
-    <header className="admin-topbar"><div><span className="eyebrow">Docelix CMS</span><h1>{de ? "Inhalte & Anfragen" : "Content & requests"}</h1><p>{session.user.email}</p></div><button type="button" className="button button--secondary" onClick={signOut}>{de ? "Abmelden" : "Sign out"}</button></header>
-    <div className="admin-tabs" role="tablist">
+  return <section className={twAdminShell}>
+    <header className={twAdminTopbar}><div><span className={twEyebrow}>Docelix CMS</span><h1>{de ? "Inhalte & Anfragen" : "Content & requests"}</h1><p>{session.user.email}</p></div><button type="button" className={`${twButton} ${twButtonVariantSecondary}`} onClick={signOut}>{de ? "Abmelden" : "Sign out"}</button></header>
+    <div className={twAdminTabs} role="tablist">
       <button type="button" role="tab" aria-selected={tab === "requests"} className={tab === "requests" ? "is-active" : ""} onClick={() => setTab("requests")}>{de ? "Demo-Anfragen" : "Demo requests"} <span>{requests.length}</span></button>
       <button type="button" role="tab" aria-selected={tab === "blog"} className={tab === "blog" ? "is-active" : ""} onClick={() => setTab("blog")}>{de ? "Blog" : "Blog"} <span>{posts.length}</span></button>
       <button type="button" className="admin-refresh" onClick={() => void loadDashboard()} disabled={loading}>{de ? "Aktualisieren" : "Refresh"} ↻</button>
     </div>
-    {error && <p className="admin-error admin-alert" role="alert">{error}</p>}
-    {notice && <p className="admin-notice" role="status">{notice}</p>}
-    {loading && <p className="admin-loading">{de ? "Wird geladen …" : "Loading …"}</p>}
+    {error && <p className={`${twAdminError} ${twAdminAlert}`} role="alert">{error}</p>}
+    {notice && <p className={twAdminNotice} role="status">{notice}</p>}
+    {loading && <p className={twAdminLoading}>{de ? "Wird geladen …" : "Loading …"}</p>}
 
-    {tab === "requests" && <div className="admin-requests">
-      {requests.length === 0 && !loading && <div className="admin-empty"><h2>{de ? "Noch keine Anfragen" : "No demo requests yet"}</h2><p>{de ? "Neue Anfragen aus dem Website-Formular erscheinen hier." : "New website requests will appear here."}</p></div>}
-      {requests.map((request) => <article className="admin-request" key={request.id}>
-        <div className="admin-request__main"><div className="admin-request__heading"><h2>{request.first_name} {request.last_name}</h2><time dateTime={request.created_at}>{new Intl.DateTimeFormat(de ? "de-AT" : "en-AT", { dateStyle: "medium", timeStyle: "short" }).format(new Date(request.created_at))}</time></div>
-          <p className="admin-request__company">{request.company}{request.team_size ? <span> · {de ? "Team" : "Team"} {request.team_size}</span> : null}</p>
+    {tab === "requests" && <div className={twAdminRequests}>
+      {requests.length === 0 && !loading && <div className={twAdminEmpty}><h2>{de ? "Noch keine Anfragen" : "No demo requests yet"}</h2><p>{de ? "Neue Anfragen aus dem Website-Formular erscheinen hier." : "New website requests will appear here."}</p></div>}
+      {requests.map((request) => <article className={twAdminRequest} key={request.id}>
+        <div className={twAdminRequestPartMain}><div className={twAdminRequestPartHeading}><h2>{request.first_name} {request.last_name}</h2><time dateTime={request.created_at}>{new Intl.DateTimeFormat(de ? "de-AT" : "en-AT", { dateStyle: "medium", timeStyle: "short" }).format(new Date(request.created_at))}</time></div>
+          <p className={twAdminRequestPartCompany}>{request.company}{request.team_size ? <span> · {de ? "Team" : "Team"} {request.team_size}</span> : null}</p>
           <a href={`mailto:${encodeURIComponent(request.email)}`}>{request.email}</a>
-          {request.message && <p className="admin-request__message">{request.message}</p>}
+          {request.message && <p className={twAdminRequestPartMessage}>{request.message}</p>}
         </div>
-        <label className="admin-status">{de ? "Status" : "Status"}<select value={request.status} onChange={(event) => void updateStatus(request.id, event.target.value as DemoRequest["status"])}>
+        <label className={twAdminStatus}>{de ? "Status" : "Status"}<select value={request.status} onChange={(event) => void updateStatus(request.id, event.target.value as DemoRequest["status"])}>
           <option value="new">{de ? "Neu" : "New"}</option><option value="contacted">{de ? "Kontaktiert" : "Contacted"}</option><option value="closed">{de ? "Abgeschlossen" : "Closed"}</option>
         </select></label>
       </article>)}
     </div>}
 
-    {tab === "blog" && <div className="admin-blog-layout">
-      <section className="admin-editor">
-        <div className="admin-section-heading"><div><span className="eyebrow">{editingId ? (de ? "Beitrag bearbeiten" : "Edit article") : (de ? "Neuer Beitrag" : "New article")}</span><h2>{de ? "Blogbeitrag erstellen" : "Create a blog article"}</h2></div>{editingId && <button className="admin-text-button" type="button" onClick={resetEditor}>{de ? "Abbrechen" : "Cancel"}</button>}</div>
+    {tab === "blog" && <div className={twAdminBlogLayout}>
+      <section className={twAdminEditor}>
+        <div className={twAdminSectionHeading}><div><span className={twEyebrow}>{editingId ? (de ? "Beitrag bearbeiten" : "Edit article") : (de ? "Neuer Beitrag" : "New article")}</span><h2>{de ? "Blogbeitrag erstellen" : "Create a blog article"}</h2></div>{editingId && <button className={twAdminTextButton} type="button" onClick={resetEditor}>{de ? "Abbrechen" : "Cancel"}</button>}</div>
         <form onSubmit={savePost}>
-          <div className="admin-form-grid"><label>{de ? "Sprache" : "Language"}<select value={form.locale} onChange={(event) => setForm((current) => ({ ...current, locale: event.target.value as "de" | "en", translation_of: "" }))}><option value="de">Deutsch</option><option value="en">English</option></select></label>
+          <div className={twAdminFormGrid}><label>{de ? "Sprache" : "Language"}<select value={form.locale} onChange={(event) => setForm((current) => ({ ...current, locale: event.target.value as "de" | "en", translation_of: "" }))}><option value="de">Deutsch</option><option value="en">English</option></select></label>
             <label>{de ? "Status" : "Status"}<select value={form.status} onChange={(event) => setForm((current) => ({ ...current, status: event.target.value as "draft" | "published" }))}><option value="draft">{de ? "Entwurf" : "Draft"}</option><option value="published">{de ? "Veröffentlicht" : "Published"}</option></select></label></div>
           <label>{de ? "Übersetzung von (optional)" : "Translation of (optional)"}<select value={form.translation_of} onChange={(event) => setForm((current) => ({ ...current, translation_of: event.target.value }))}>
             <option value="">{de ? "Keine – eigenständiger Beitrag" : "None – standalone article"}</option>
@@ -206,12 +235,12 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
           <label>{de ? "Kurzbeschreibung" : "Excerpt"}<textarea value={form.excerpt} maxLength={500} rows={3} onChange={(event) => setForm((current) => ({ ...current, excerpt: event.target.value }))} required/></label>
           <label>{de ? "Titelbild-URL (optional)" : "Cover image URL (optional)"}<input type="url" value={form.cover_image_url} onChange={(event) => setForm((current) => ({ ...current, cover_image_url: event.target.value }))} placeholder="https://…"/></label>
           <label>{de ? "Artikeltext (Markdown)" : "Article body (Markdown)"}<textarea className="admin-content-input" value={form.content} maxLength={100000} rows={14} onChange={(event) => setForm((current) => ({ ...current, content: event.target.value }))} placeholder={de ? "# Zwischenüberschrift\n\nAbsatztext …" : "# Section heading\n\nParagraph text …"} required/></label>
-          <div className="admin-editor__actions"><button className="button" type="submit" disabled={saving}>{saving ? (de ? "Wird gespeichert …" : "Saving …") : (form.status === "published" ? (de ? "Veröffentlichen" : "Publish") : (de ? "Entwurf speichern" : "Save draft"))}</button></div>
+          <div className={twAdminEditorPartActions}><button className={twButton} type="submit" disabled={saving}>{saving ? (de ? "Wird gespeichert …" : "Saving …") : (form.status === "published" ? (de ? "Veröffentlichen" : "Publish") : (de ? "Entwurf speichern" : "Save draft"))}</button></div>
         </form>
       </section>
-      <aside className="admin-posts"><div className="admin-section-heading"><div><span className="eyebrow">{de ? "Bibliothek" : "Library"}</span><h2>{de ? "Beiträge" : "Articles"}</h2></div></div>
-        {posts.length === 0 && <p className="admin-muted">{de ? "Noch keine Beiträge angelegt." : "No articles yet."}</p>}
-        {posts.map((post) => { const linked = translationOf(post, posts); return <article className="admin-post" key={post.id}><div><span className={`admin-post__status admin-post__status--${post.status}`}>{post.status === "published" ? (de ? "Veröffentlicht" : "Published") : (de ? "Entwurf" : "Draft")}</span><strong>{post.title}</strong><small>{post.locale.toUpperCase()} · /{post.slug}{linked ? ` · ↔ ${linked.locale.toUpperCase()}` : ""}</small></div><button type="button" onClick={() => editPost(post)}>{de ? "Bearbeiten" : "Edit"}</button></article>; })}
+      <aside className={twAdminPosts}><div className={twAdminSectionHeading}><div><span className={twEyebrow}>{de ? "Bibliothek" : "Library"}</span><h2>{de ? "Beiträge" : "Articles"}</h2></div></div>
+        {posts.length === 0 && <p className={twAdminMuted}>{de ? "Noch keine Beiträge angelegt." : "No articles yet."}</p>}
+        {posts.map((post) => { const linked = translationOf(post, posts); return <article className={twAdminPost} key={post.id}><div><span className={`${twAdminPostPartStatus} admin-post-part-status--${post.status}`}>{post.status === "published" ? (de ? "Veröffentlicht" : "Published") : (de ? "Entwurf" : "Draft")}</span><strong>{post.title}</strong><small>{post.locale.toUpperCase()} · /{post.slug}{linked ? ` · ↔ ${linked.locale.toUpperCase()}` : ""}</small></div><button type="button" onClick={() => editPost(post)}>{de ? "Bearbeiten" : "Edit"}</button></article>; })}
       </aside>
     </div>}
   </section>;

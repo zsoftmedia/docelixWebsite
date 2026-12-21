@@ -1,8 +1,31 @@
 "use client";
 
+import { twEyebrow } from "@/styles/shared";
+import {
+  twCookieAction,
+  twCookieActionVariantPrimary,
+  twCookieActionVariantSecondary,
+  twCookieBanner,
+  twCookieBannerPartActions,
+  twCookieBannerPartCopy,
+  twCookieBannerPartIcon,
+  twCookieCurrentStatus,
+  twCookieModal,
+  twCookieModalBackdrop,
+  twCookieModalPartActions,
+  twCookieModalPartClose,
+  twCookieModalPartLinks,
+  twCookiePreference,
+  twCookiePreferenceVariantLocked,
+  twCookiePreferences,
+  twCookieSettingsLink,
+  twCookieSwitch,
+  twFooterCookieSettings,
+} from "@/styles/CookieConsent";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import { analyticsProvider } from "@/lib/analytics";
 import type { Locale } from "@/lib/site";
 import { Icon } from "./Icon";
 
@@ -61,7 +84,7 @@ function writeConsent(preferences: Preferences) {
 
 export function CookieSettingsButton({ locale }: { locale: Locale }) {
   return <button
-    className="footer-cookie-settings"
+    className={twFooterCookieSettings}
     type="button"
     onClick={() => window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT))}
   >
@@ -112,53 +135,55 @@ export function CookieConsent({ locale }: { locale: Locale }) {
   if (!ready) return null;
 
   return <>
-    {!hasChoice && !settingsOpen && <section className="cookie-banner" role="dialog" aria-labelledby="cookie-banner-title" aria-describedby="cookie-banner-description">
-      <div className="cookie-banner__icon"><Icon name="shield" size={24}/></div>
-      <div className="cookie-banner__copy">
+    {!hasChoice && !settingsOpen && <section className={twCookieBanner} role="dialog" aria-labelledby="cookie-banner-title" aria-describedby="cookie-banner-description">
+      <div className={twCookieBannerPartIcon}><Icon name="shield" size={24}/></div>
+      <div className={twCookieBannerPartCopy}>
         <h2 id="cookie-banner-title">{de ? "Ihre Privatsphäre, Ihre Entscheidung" : "Your privacy, your choice"}</h2>
         <p id="cookie-banner-description">{de
-          ? "Docelix verwendet notwendige Speicherung für Sicherheit und Einstellungen. Optionale Analyse- oder Marketingtechnologien werden nur mit Ihrer Einwilligung aktiviert; derzeit sind keine solchen Tracker eingebunden."
-          : "Docelix uses necessary storage for security and preferences. Optional analytics or marketing technologies activate only with your consent; no such trackers are currently integrated."
+          ? `Docelix verwendet notwendige Speicherung für Sicherheit und Einstellungen. Optionale Analyse- oder Marketingtechnologien werden nur mit Ihrer Einwilligung aktiviert; ${analyticsProvider ? `Reichweiten misst ${analyticsProvider} ohne Cookies und ohne Profile.` : "derzeit sind keine solchen Tracker eingebunden."}`
+          : `Docelix uses necessary storage for security and preferences. Optional analytics or marketing technologies activate only with your consent; ${analyticsProvider ? `${analyticsProvider} measures reach without cookies or profiles.` : "no such trackers are currently integrated."}`
         } <Link href={`/${locale}/legal/cookies`}>{de ? "Cookie-Richtlinie" : "Cookie policy"}</Link></p>
       </div>
-      <div className="cookie-banner__actions">
-        <button className="cookie-action cookie-action--secondary" type="button" onClick={() => save(necessaryOnly)}>{de ? "Nur notwendige" : "Necessary only"}</button>
-        <button className="cookie-action cookie-action--primary" type="button" onClick={() => save({ necessary: true, analytics: true, marketing: true })}>{de ? "Alle akzeptieren" : "Accept all"}</button>
-        <button className="cookie-settings-link" type="button" onClick={() => setSettingsOpen(true)}>{de ? "Einstellungen" : "Settings"}</button>
+      <div className={twCookieBannerPartActions}>
+        <button className={`${twCookieAction} ${twCookieActionVariantSecondary}`} type="button" onClick={() => save(necessaryOnly)}>{de ? "Nur notwendige" : "Necessary only"}</button>
+        <button className={`${twCookieAction} ${twCookieActionVariantPrimary}`} type="button" onClick={() => save({ necessary: true, analytics: true, marketing: true })}>{de ? "Alle akzeptieren" : "Accept all"}</button>
+        <button className={twCookieSettingsLink} type="button" onClick={() => setSettingsOpen(true)}>{de ? "Einstellungen" : "Settings"}</button>
       </div>
     </section>}
 
-    {settingsOpen && <div className="cookie-modal-backdrop" role="presentation">
-      <section className="cookie-modal" role="dialog" aria-modal="true" aria-labelledby="cookie-settings-title">
-        <button className="cookie-modal__close" type="button" onClick={() => setSettingsOpen(false)} aria-label={de ? "Cookie-Einstellungen schließen" : "Close cookie settings"}><Icon name="close" size={20}/></button>
-        <span className="eyebrow">{de ? "Datenschutz" : "Privacy"}</span>
+    {settingsOpen && <div className={twCookieModalBackdrop} role="presentation">
+      <section className={twCookieModal} role="dialog" aria-modal="true" aria-labelledby="cookie-settings-title">
+        <button className={twCookieModalPartClose} type="button" onClick={() => setSettingsOpen(false)} aria-label={de ? "Cookie-Einstellungen schließen" : "Close cookie settings"}><Icon name="close" size={20}/></button>
+        <span className={twEyebrow}>{de ? "Datenschutz" : "Privacy"}</span>
         <h2 id="cookie-settings-title" ref={headingRef} tabIndex={-1}>{de ? "Cookie-Einstellungen" : "Cookie settings"}</h2>
         <p>{de
           ? "Wählen Sie, welche optionalen Kategorien Docelix verwenden darf. Sie können diese Entscheidung jederzeit über den Link im Footer ändern."
           : "Choose which optional categories Docelix may use. You can change this decision at any time through the footer link."
         }</p>
 
-        <div className="cookie-current-status"><Icon name="check" size={18}/><span>{de ? "Derzeit sind keine Analyse- oder Marketinganbieter auf der Website aktiv." : "No analytics or marketing providers are currently active on the website."}</span></div>
+        <div className={twCookieCurrentStatus}><Icon name="check" size={18}/><span>{analyticsProvider
+          ? (de ? `Aktiv ohne Einwilligung: ${analyticsProvider}, cookielos und ohne Profile. Keine Marketinganbieter aktiv.` : `Active without consent: ${analyticsProvider}, cookieless and without profiles. No marketing providers active.`)
+          : (de ? "Derzeit sind keine Analyse- oder Marketinganbieter auf der Website aktiv." : "No analytics or marketing providers are currently active on the website.")}</span></div>
 
-        <div className="cookie-preferences">
-          <label className="cookie-preference cookie-preference--locked">
+        <div className={twCookiePreferences}>
+          <label className={`${twCookiePreference} ${twCookiePreferenceVariantLocked}`}>
             <span><strong>{de ? "Notwendig" : "Necessary"}</strong><small>{de ? "Sicherheit, Einwilligungsstatus und angeforderte Grundfunktionen." : "Security, consent status, and requested core functions."}</small></span>
-            <span className="cookie-switch"><input type="checkbox" checked disabled/><i/></span>
+            <span className={twCookieSwitch}><input type="checkbox" checked disabled/><i/></span>
           </label>
-          <label className="cookie-preference">
-            <span><strong>{de ? "Analyse" : "Analytics"}</strong><small>{de ? "Hilft zu verstehen, wie die Website genutzt wird. Derzeit kein Anbieter aktiv." : "Helps us understand how the website is used. No provider is currently active."}</small></span>
-            <span className="cookie-switch"><input type="checkbox" checked={preferences.analytics} onChange={(event) => setPreferences({ ...preferences, analytics: event.target.checked })}/><i/></span>
+          <label className={twCookiePreference}>
+            <span><strong>{de ? "Analyse" : "Analytics"}</strong><small>{de ? "Hilft zu verstehen, wie die Website genutzt wird. Derzeit kein einwilligungspflichtiger Anbieter aktiv." : "Helps us understand how the website is used. No provider requiring consent is currently active."}</small></span>
+            <span className={twCookieSwitch}><input type="checkbox" checked={preferences.analytics} onChange={(event) => setPreferences({ ...preferences, analytics: event.target.checked })}/><i/></span>
           </label>
-          <label className="cookie-preference">
+          <label className={twCookiePreference}>
             <span><strong>{de ? "Marketing" : "Marketing"}</strong><small>{de ? "Ermöglicht Kampagnenmessung oder personalisierte Werbung. Derzeit kein Anbieter aktiv." : "Supports campaign measurement or personalised advertising. No provider is currently active."}</small></span>
-            <span className="cookie-switch"><input type="checkbox" checked={preferences.marketing} onChange={(event) => setPreferences({ ...preferences, marketing: event.target.checked })}/><i/></span>
+            <span className={twCookieSwitch}><input type="checkbox" checked={preferences.marketing} onChange={(event) => setPreferences({ ...preferences, marketing: event.target.checked })}/><i/></span>
           </label>
         </div>
 
-        <div className="cookie-modal__links"><Link href={`/${locale}/legal/cookies`}>{de ? "Cookie-Richtlinie" : "Cookie policy"}</Link><Link href={`/${locale}/legal/privacy`}>{de ? "Datenschutzerklärung" : "Privacy policy"}</Link></div>
-        <div className="cookie-modal__actions">
-          <button className="cookie-action cookie-action--secondary" type="button" onClick={() => save(necessaryOnly)}>{de ? "Nur notwendige" : "Necessary only"}</button>
-          <button className="cookie-action cookie-action--primary" type="button" onClick={() => save(preferences)}>{de ? "Auswahl speichern" : "Save selection"}</button>
+        <div className={twCookieModalPartLinks}><Link href={`/${locale}/legal/cookies`}>{de ? "Cookie-Richtlinie" : "Cookie policy"}</Link><Link href={`/${locale}/legal/privacy`}>{de ? "Datenschutzerklärung" : "Privacy policy"}</Link></div>
+        <div className={twCookieModalPartActions}>
+          <button className={`${twCookieAction} ${twCookieActionVariantSecondary}`} type="button" onClick={() => save(necessaryOnly)}>{de ? "Nur notwendige" : "Necessary only"}</button>
+          <button className={`${twCookieAction} ${twCookieActionVariantPrimary}`} type="button" onClick={() => save(preferences)}>{de ? "Auswahl speichern" : "Save selection"}</button>
         </div>
       </section>
     </div>}

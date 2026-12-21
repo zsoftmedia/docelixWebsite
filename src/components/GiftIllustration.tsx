@@ -1,6 +1,7 @@
+import { twGiftIllustration } from "@/styles/GiftIllustration";
 export function GiftIllustration() {
   return (
-    <svg className="gift-illustration" viewBox="0 0 160 160" role="img" aria-label="Gift box">
+    <svg className={twGiftIllustration} viewBox="0 0 160 160" role="img" aria-label="Gift box">
       <circle cx="80" cy="84" r="68" fill="#EAF2FF" />
       <g fill="#D4AF37" opacity="0.9">
         <path d="M26 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" />

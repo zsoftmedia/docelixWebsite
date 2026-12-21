@@ -1,5 +1,39 @@
 "use client";
 
+import { twButton, twButtonVariantSecondary } from "@/styles/shared";
+import {
+  twGiftActions,
+  twGiftActionsVariantEnd,
+  twGiftBadge,
+  twGiftCard,
+  twGiftChip,
+  twGiftDone,
+  twGiftExample,
+  twGiftField,
+  twGiftFieldError,
+  twGiftFieldVariantDiscount,
+  twGiftFieldVariantWide,
+  twGiftForm,
+  twGiftFormError,
+  twGiftGrid,
+  twGiftHero,
+  twGiftHeroPartInner,
+  twGiftHint,
+  twGiftHoneypot,
+  twGiftLink,
+  twGiftLogo,
+  twGiftMuted,
+  twGiftPage,
+  twGiftPlatform,
+  twGiftPlatforms,
+  twGiftPrivacy,
+  twGiftRadio,
+  twGiftShell,
+  twGiftStep,
+  twGiftSteps,
+  twGiftSubmit,
+  twGiftSummary,
+} from "@/styles/WinningGiftForm";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/site";
 import { type GiftField, type GiftFieldErrors, type GiftPlatform, newSubmissionId, submitWinningGift, WinningGiftError } from "@/lib/winningGift";
@@ -187,13 +221,13 @@ export function WinningGiftForm({ locale }: { locale: Locale }) {
 
   const error = (field: GiftField) =>
     errors[field] ? (
-      <p id={`err-${field}`} className="gift-field-error">
+      <p id={`err-${field}`} className={twGiftFieldError}>
         {errors[field]}
       </p>
     ) : null;
 
   const input = (field: "full_name" | "email" | "company_name", label: string, props: React.InputHTMLAttributes<HTMLInputElement>) => (
-    <label className={field === "full_name" ? "gift-field gift-field--wide" : "gift-field"}>
+    <label className={field === "full_name" ? `${twGiftField} ${twGiftFieldVariantWide}` : twGiftField}>
       <span>{label}</span>
       <input
         id={`gift-${field}`}
@@ -209,16 +243,16 @@ export function WinningGiftForm({ locale }: { locale: Locale }) {
   );
 
   return (
-    <main className="gift-page">
-      <header className="gift-hero">
-        <div className="gift-hero__inner">
-          <span className="gift-logo">
+    <main className={twGiftPage}>
+      <header className={twGiftHero}>
+        <div className={twGiftHeroPartInner}>
+          <span className={twGiftLogo}>
             {/* eslint-disable-next-line @next/next/no-img-element -- small static logo, no optimisation needed */}
             <img src="/images/berrinex-logo.png" alt="BerriNex" width={360} height={243} />
           </span>
           {step === "done" ? null : (
             <>
-              <span className="gift-badge">{t.badge}</span>
+              <span className={twGiftBadge}>{t.badge}</span>
               <h1>{t.title}</h1>
               <p>{t.subtitle}</p>
             </>
@@ -226,25 +260,25 @@ export function WinningGiftForm({ locale }: { locale: Locale }) {
         </div>
       </header>
 
-      <div className="gift-shell">
-        <div className="gift-card">
+      <div className={twGiftShell}>
+        <div className={twGiftCard}>
           {step === "done" ? (
-            <section className="gift-done" aria-live="polite">
+            <section className={twGiftDone} aria-live="polite">
               <GiftIllustration />
               <h2 ref={headingRef} tabIndex={-1}>
                 {t.doneTitle}
               </h2>
               <p>{t.doneBody(platformName(details.platform))}</p>
-              <p className="gift-muted">{t.doneNext}</p>
+              <p className={twGiftMuted}>{t.doneNext}</p>
             </section>
           ) : (
             <>
-              <ol className="gift-steps" aria-label={t.progress}>
+              <ol className={twGiftSteps} aria-label={t.progress}>
                 {t.steps.map((label, i) => {
                   const n = i + 1;
                   const state = n < step ? "done" : n === step ? "current" : "todo";
                   return (
-                    <li key={label} className={`gift-step gift-step--${state}`} aria-current={state === "current" ? "step" : undefined}>
+                    <li key={label} className={`${twGiftStep} gift-step--${state}`} aria-current={state === "current" ? "step" : undefined}>
                       <b aria-hidden="true">{state === "done" ? "✓" : n}</b>
                       <span>
                         <span className="sr-only">{t.stepOf(n)}</span>
@@ -256,24 +290,24 @@ export function WinningGiftForm({ locale }: { locale: Locale }) {
               </ol>
 
               {step === 1 ? (
-                <form className="gift-form" onSubmit={next} noValidate>
+                <form className={twGiftForm} onSubmit={next} noValidate>
                   <h2 ref={headingRef} tabIndex={-1}>
                     {t.detailsHeading}
                   </h2>
-                  <div className="gift-grid">
+                  <div className={twGiftGrid}>
                     {input("full_name", t.fullName, { autoComplete: "name", maxLength: 120 })}
                     {input("email", t.email, { type: "email", inputMode: "email", autoComplete: "email", maxLength: 254 })}
                     {input("company_name", t.company, { autoComplete: "organization", maxLength: 160 })}
                   </div>
 
-                  <fieldset className="gift-platforms" aria-describedby={errors.platform ? "err-platform" : undefined}>
+                  <fieldset className={twGiftPlatforms} aria-describedby={errors.platform ? "err-platform" : undefined}>
                     <legend>{t.platform}</legend>
                     <div>
                       {PLATFORMS.map((p) => (
                         <label
                           key={p.id}
                           htmlFor={`platform-${p.id}`}
-                          className={`gift-platform${details.platform === p.id ? " is-selected" : ""}${errors.platform ? " has-error" : ""}`}
+                          className={`${twGiftPlatform}${details.platform === p.id ? " is-selected" : ""}${errors.platform ? " has-error" : ""}`}
                         >
                           <input
                             id={`platform-${p.id}`}
@@ -285,25 +319,25 @@ export function WinningGiftForm({ locale }: { locale: Locale }) {
                           />
                           <i aria-hidden="true">{p.name.charAt(0)}</i>
                           <strong>{p.name}</strong>
-                          <span className="gift-radio" aria-hidden="true" />
+                          <span className={twGiftRadio} aria-hidden="true" />
                         </label>
                       ))}
                     </div>
                     {error("platform")}
                   </fieldset>
 
-                  <div className="gift-actions gift-actions--end">
-                    <button className="button" type="submit">
+                  <div className={`${twGiftActions} ${twGiftActionsVariantEnd}`}>
+                    <button className={twButton} type="submit">
                       {t.next} <span aria-hidden="true">→</span>
                     </button>
                   </div>
                 </form>
               ) : (
-                <form className="gift-form" onSubmit={send} noValidate>
-                  <div className="gift-summary">
+                <form className={twGiftForm} onSubmit={send} noValidate>
+                  <div className={twGiftSummary}>
                     <div>
-                      <span className="gift-chip">{platformName(details.platform)}</span>
-                      <button type="button" className="gift-link" onClick={() => setStep(1)} disabled={submitting}>
+                      <span className={twGiftChip}>{platformName(details.platform)}</span>
+                      <button type="button" className={twGiftLink} onClick={() => setStep(1)} disabled={submitting}>
                         {t.edit}
                       </button>
                     </div>
@@ -324,7 +358,7 @@ export function WinningGiftForm({ locale }: { locale: Locale }) {
                   <h2 ref={headingRef} tabIndex={-1}>
                     {t.discountHeading}
                   </h2>
-                  <label className="gift-field gift-field--discount">
+                  <label className={`${twGiftField} ${twGiftFieldVariantDiscount}`}>
                     <span>{t.discount}</span>
                     <input
                       id="gift-winning_discount"
@@ -342,13 +376,13 @@ export function WinningGiftForm({ locale }: { locale: Locale }) {
                     />
                     {error("winning_discount")}
                   </label>
-                  <div id="discount-hint" className="gift-hint">
+                  <div id="discount-hint" className={twGiftHint}>
                     <span>{t.discountHint}</span>
                     {DISCOUNT_EXAMPLES.map((v) => (
                       <button
                         key={v}
                         type="button"
-                        className="gift-example"
+                        className={twGiftExample}
                         onClick={() => {
                           setDiscount(v);
                           setErrors((x) => ({ ...x, winning_discount: undefined }));
@@ -360,22 +394,22 @@ export function WinningGiftForm({ locale }: { locale: Locale }) {
                   </div>
 
                   {/* Honeypot: hidden from people and assistive tech; Docelix ignores submissions that fill it. */}
-                  <div className="gift-honeypot" aria-hidden="true">
+                  <div className={twGiftHoneypot} aria-hidden="true">
                     <label htmlFor="gift-website">Website</label>
                     <input id="gift-website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
                   </div>
 
                   {formError ? (
-                    <p className="gift-form-error" role="alert">
+                    <p className={twGiftFormError} role="alert">
                       {formError}
                     </p>
                   ) : null}
 
-                  <div className="gift-actions">
-                    <button type="button" className="button button--secondary" onClick={() => setStep(1)} disabled={submitting}>
+                  <div className={twGiftActions}>
+                    <button type="button" className={`${twButton} ${twButtonVariantSecondary}`} onClick={() => setStep(1)} disabled={submitting}>
                       <span aria-hidden="true">←</span> {t.back}
                     </button>
-                    <button type="submit" className="button gift-submit" disabled={submitting} aria-busy={submitting || undefined}>
+                    <button type="submit" className={`${twButton} ${twGiftSubmit}`} disabled={submitting} aria-busy={submitting || undefined}>
                       {submitting ? t.submitting : <>🎁 {t.submit}</>}
                     </button>
                   </div>
@@ -384,7 +418,7 @@ export function WinningGiftForm({ locale }: { locale: Locale }) {
             </>
           )}
         </div>
-        <p className="gift-privacy">
+        <p className={twGiftPrivacy}>
           {t.privacy} <a href={`/${locale}/legal/privacy`}>{t.privacyLink}</a>
         </p>
       </div>

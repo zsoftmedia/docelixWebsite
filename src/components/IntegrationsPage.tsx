@@ -1,3 +1,26 @@
+import {
+  twEyebrow,
+  twIntegrationStatusNote,
+  twSectionBlock,
+  twSectionHeading,
+  twSectionHeadingVariantSplit,
+  twSectionShell,
+  twTextArrow,
+} from "@/styles/shared";
+import {
+  twIntegrationCard,
+  twIntegrationCardGrid,
+  twIntegrationCardTop,
+  twIntegrationCategory,
+  twIntegrationHeadingCopy,
+  twIntegrationMark,
+  twIntegrationMiniCard,
+  twIntegrationPreview,
+  twIntegrationPreviewGrid,
+  twIntegrationSecurity,
+  twIntegrationTrademarkNote,
+  twIntegrationsSection,
+} from "@/styles/IntegrationsPage";
 import Link from "next/link";
 
 import type { Availability } from "@/lib/content";
@@ -178,21 +201,21 @@ export function IntegrationPreview({ locale }: { locale: Locale }) {
   const de = locale === "de";
   const featured = integrations[locale].slice(0, 5);
 
-  return <section className="integration-preview section-block">
-    <div className="section-shell">
-      <div className="section-heading section-heading--split">
+  return <section className={`${twIntegrationPreview} ${twSectionBlock}`}>
+    <div className={twSectionShell}>
+      <div className={`${twSectionHeading} ${twSectionHeadingVariantSplit}`}>
         <div>
-          <span className="eyebrow">{de ? "Integrationen" : "Integrations"}</span>
+          <span className={twEyebrow}>{de ? "Integrationen" : "Integrations"}</span>
           <h2>{de ? "Verbinden Sie Docelix mit Ihren bestehenden Tools." : "Connect Docelix with the tools you already use."}</h2>
         </div>
-        <div className="integration-heading-copy">
+        <div className={twIntegrationHeadingCopy}>
           <p>{de ? "Bringen Sie Zahlungen, E-Mails, Rechnungen und Finanzabläufe in einem strukturierten Workspace zusammen." : "Bring payments, email, invoices, and finance workflows together in one structured workspace."}</p>
-          <Link className="text-arrow" href={`/${locale}/integrations`}>{de ? "Alle Integrationen ansehen" : "Explore all integrations"}<Icon name="arrow" size={18}/></Link>
+          <Link className={twTextArrow} href={`/${locale}/integrations`}>{de ? "Alle Integrationen ansehen" : "Explore all integrations"}<Icon name="arrow" size={18}/></Link>
         </div>
       </div>
-      <div className="integration-preview-grid">
-        {featured.map((integration) => <article className="integration-mini-card" key={integration.name}>
-          <span className={`integration-mark integration-mark--${integration.accent}`}><Icon name={integration.icon} size={21}/></span>
+      <div className={twIntegrationPreviewGrid}>
+        {featured.map((integration) => <article className={twIntegrationMiniCard} key={integration.name}>
+          <span className={`${twIntegrationMark} integration-mark--${integration.accent}`}><Icon name={integration.icon} size={21}/></span>
           <div><strong>{integration.name}</strong><small>{integration.category}</small></div>
           <AvailabilityBadge locale={locale} status={integration.status}/>
         </article>)}
@@ -212,8 +235,8 @@ export function IntegrationsPage({ locale }: { locale: Locale }) {
       text={de ? "Verbinden Sie Docelix mit Zahlungs-, E-Mail-, Finanz- und Fiskalsystemen. Der Status jeder Verbindung zeigt transparent, was verfügbar, in Beta oder noch in Entwicklung ist." : "Connect Docelix with payment, email, financial, and fiscal systems. Each connection has a clear status showing what is available, in beta, or still in development."}
     />
 
-    <section className="integrations-section section-shell section-block">
-      <div className="integration-status-note">
+    <section className={`${twIntegrationsSection} ${twSectionShell} ${twSectionBlock}`}>
+      <div className={twIntegrationStatusNote}>
         <Icon name="shield" size={24}/>
         <div>
           <strong>{de ? "Transparente Verfügbarkeit" : "Transparent availability"}</strong>
@@ -221,30 +244,30 @@ export function IntegrationsPage({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="integration-card-grid">
-        {integrations[locale].map((integration) => <article className="integration-card" key={integration.name}>
-          <div className="integration-card-top">
-            <span className={`integration-mark integration-mark--${integration.accent}`}><Icon name={integration.icon} size={24}/></span>
+      <div className={twIntegrationCardGrid}>
+        {integrations[locale].map((integration) => <article className={twIntegrationCard} key={integration.name}>
+          <div className={twIntegrationCardTop}>
+            <span className={`${twIntegrationMark} integration-mark--${integration.accent}`}><Icon name={integration.icon} size={24}/></span>
             <AvailabilityBadge locale={locale} status={integration.status}/>
           </div>
-          <span className="integration-category">{integration.category}</span>
+          <span className={twIntegrationCategory}>{integration.category}</span>
           <h2>{integration.name}</h2>
           <p>{integration.description}</p>
           <ul>{integration.capabilities.map((capability) => <li key={capability}><Icon name="check" size={15}/>{capability}</li>)}</ul>
-          {integration.availabilityNote && <p className="integration-trademark-note">{integration.availabilityNote}</p>}
-          {integration.solutionHref && <Link className="text-arrow" href={`/${locale}${integration.solutionHref}`}>{de ? "SaaS & Online-Verkauf ansehen" : "Explore SaaS & online sales"}<Icon name="arrow" size={18}/></Link>}
+          {integration.availabilityNote && <p className={twIntegrationTrademarkNote}>{integration.availabilityNote}</p>}
+          {integration.solutionHref && <Link className={twTextArrow} href={`/${locale}${integration.solutionHref}`}>{de ? "SaaS & Online-Verkauf ansehen" : "Explore SaaS & online sales"}<Icon name="arrow" size={18}/></Link>}
         </article>)}
       </div>
 
-      <div className="integration-security">
-        <div><span className="eyebrow">{de ? "Kontrollierte Verbindungen" : "Controlled connections"}</span><h2>{de ? "Sie entscheiden, was verbunden wird." : "You decide what gets connected."}</h2></div>
+      <div className={twIntegrationSecurity}>
+        <div><span className={twEyebrow}>{de ? "Kontrollierte Verbindungen" : "Controlled connections"}</span><h2>{de ? "Sie entscheiden, was verbunden wird." : "You decide what gets connected."}</h2></div>
         <div>
           <p>{de ? "Optionale Anbieter werden erst nach Ihrer Autorisierung verbunden. Berechtigungen können vom jeweiligen Anbieter abhängen und Verbindungen können wieder getrennt werden." : "Optional providers connect only after your authorisation. Permissions may depend on the provider, and connections can be disconnected again."}</p>
-          <Link className="text-arrow" href={`/${locale}/legal/privacy`}>{de ? "Mehr zum Datenschutz" : "Read about privacy"}<Icon name="arrow" size={18}/></Link>
+          <Link className={twTextArrow} href={`/${locale}/legal/privacy`}>{de ? "Mehr zum Datenschutz" : "Read about privacy"}<Icon name="arrow" size={18}/></Link>
         </div>
       </div>
 
-      <p className="integration-trademark-note">{de ? "Die genannten Produkt- und Unternehmensnamen sind Marken ihrer jeweiligen Inhaber. Ihre Nennung beschreibt ausschließlich eine technische Kompatibilität oder geplante Verbindung und bedeutet keine Partnerschaft oder Empfehlung, sofern nicht ausdrücklich angegeben." : "The product and company names shown are trademarks of their respective owners. Their use describes technical compatibility or a planned connection only and does not imply a partnership or endorsement unless expressly stated."}</p>
+      <p className={twIntegrationTrademarkNote}>{de ? "Die genannten Produkt- und Unternehmensnamen sind Marken ihrer jeweiligen Inhaber. Ihre Nennung beschreibt ausschließlich eine technische Kompatibilität oder geplante Verbindung und bedeutet keine Partnerschaft oder Empfehlung, sofern nicht ausdrücklich angegeben." : "The product and company names shown are trademarks of their respective owners. Their use describes technical compatibility or a planned connection only and does not imply a partnership or endorsement unless expressly stated."}</p>
     </section>
     <FinalCTA locale={locale}/>
   </main>;

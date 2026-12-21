@@ -1,3 +1,15 @@
+import { twButton, twButtonVariantSecondary, twEyebrow, twSectionShell } from "@/styles/shared";
+import {
+  twBlogArticle,
+  twBlogArticlePage,
+  twBlogArticlePartByline,
+  twBlogArticlePartContent,
+  twBlogArticlePartCover,
+  twBlogArticlePartExcerpt,
+  twBlogArticlePartFooter,
+  twBlogArticlePartHeader,
+  twBlogBack,
+} from "@/styles/blog";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -78,35 +90,35 @@ export default async function BlogArticlePage({ params }: PageParams) {
   const { post, translated } = found;
 
   if (!translated) {
-    return <main className="blog-article-page">
-      <section className="blog-article section-shell">
-        <Link className="blog-back" href={`/${locale}/blog`}>← {t.allArticles}</Link>
-        <div role="status" className="mt-6 rounded-[var(--radius)] border border-solid border-[var(--line)] bg-[var(--warm)] p-8 text-center">
-          <h1 className="m-0 text-[clamp(1.4rem,2.5vw,1.9rem)] text-[var(--navy)]">{t.onlyInTitle}</h1>
+    return <main className={twBlogArticlePage}>
+      <section className={`${twBlogArticle} ${twSectionShell}`}>
+        <Link className={twBlogBack} href={`/${locale}/blog`}>← {t.allArticles}</Link>
+        <div role="status" className="mt-6 rounded-[var(--radius)] border border-solid border-brand-line bg-brand-warm p-8 text-center">
+          <h1 className="m-0 text-[clamp(1.4rem,2.5vw,1.9rem)] text-brand-navy">{t.onlyInTitle}</h1>
           <p className="mx-auto mb-6 mt-3 max-w-xl">{t.onlyInText}</p>
-          <p className="m-0 mb-6 font-semibold text-[var(--navy)]" lang={post.locale}>{post.title}</p>
+          <p className="m-0 mb-6 font-semibold text-brand-navy" lang={post.locale}>{post.title}</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link className="button" href={`/${post.locale}/blog/${post.slug}`} hrefLang={post.locale}>{t.readOriginal}</Link>
-            <Link className="button button--secondary" href={`/${locale}/blog`}>{t.browse}</Link>
+            <Link className={twButton} href={`/${post.locale}/blog/${post.slug}`} hrefLang={post.locale}>{t.readOriginal}</Link>
+            <Link className={`${twButton} ${twButtonVariantSecondary}`} href={`/${locale}/blog`}>{t.browse}</Link>
           </div>
         </div>
       </section>
     </main>;
   }
 
-  return <main className="blog-article-page">
-    <article className="blog-article section-shell">
-      <Link className="blog-back" href={`/${locale}/blog`}>← {t.allArticles}</Link>
-      <header className="blog-article__header">
-        <span className="eyebrow">{t.eyebrow}</span>
+  return <main className={twBlogArticlePage}>
+    <article className={`${twBlogArticle} ${twSectionShell}`}>
+      <Link className={twBlogBack} href={`/${locale}/blog`}>← {t.allArticles}</Link>
+      <header className={twBlogArticlePartHeader}>
+        <span className={twEyebrow}>{t.eyebrow}</span>
         <h1>{post.title}</h1>
-        <p className="blog-article__excerpt">{post.excerpt}</p>
-        <div className="blog-article__byline"><span>{post.author_name || "Docelix"}</span>{post.published_at && <><span aria-hidden="true">·</span><time dateTime={post.published_at}>{new Intl.DateTimeFormat(locale === "de" ? "de-AT" : "en-AT", { dateStyle: "long" }).format(new Date(post.published_at))}</time></>}</div>
+        <p className={twBlogArticlePartExcerpt}>{post.excerpt}</p>
+        <div className={twBlogArticlePartByline}><span>{post.author_name || "Docelix"}</span>{post.published_at && <><span aria-hidden="true">·</span><time dateTime={post.published_at}>{new Intl.DateTimeFormat(locale === "de" ? "de-AT" : "en-AT", { dateStyle: "long" }).format(new Date(post.published_at))}</time></>}</div>
       </header>
       {/* eslint-disable-next-line @next/next/no-img-element -- cover images are on arbitrary hosts */}
-      {post.cover_image_url && <img className="blog-article__cover" src={post.cover_image_url} alt="" fetchPriority="high"/>}
-      <div className="blog-article__content">{renderMarkdown(post.content || "")}</div>
-      <footer className="blog-article__footer"><p>{t.cta}</p><Link className="button" href={`/${locale}/demo`}>{t.demo} <span aria-hidden="true">→</span></Link></footer>
+      {post.cover_image_url && <img className={twBlogArticlePartCover} src={post.cover_image_url} alt="" fetchPriority="high"/>}
+      <div className={twBlogArticlePartContent}>{renderMarkdown(post.content || "")}</div>
+      <footer className={twBlogArticlePartFooter}><p>{t.cta}</p><Link className={twButton} href={`/${locale}/demo`}>{t.demo} <span aria-hidden="true">→</span></Link></footer>
     </article>
   </main>;
 }

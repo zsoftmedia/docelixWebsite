@@ -41,6 +41,15 @@ const nextConfig = {
     return [
       { source: "/guide", destination: "/downloads/Docelix-Product-Guide.pdf", permanent: false },
       { source: "/einsatzbereiche", destination: "/de/solutions", permanent: true },
+      // The home page is German and does not depend on the visitor's language, so the redirect is permanent (308).
+      // As a temporary one (the page's redirect(), 307) Google kept "https://docelix.at/" as a separate "Page with redirect".
+      { source: "/", destination: "/de", permanent: true },
+      // Section links without a language (old links, shared URLs, typed addresses) were 404s in Search Console.
+      {
+        source: "/:section(features|integrations|pricing|tax-advisors|blog|demo|contact|legal|solutions)/:rest*",
+        destination: "/de/:section/:rest*",
+        permanent: true,
+      },
     ];
   },
 };

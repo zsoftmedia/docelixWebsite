@@ -6,7 +6,7 @@ import { toolkitContent } from '@/lib/toolkitContent';
 
 import { AvailabilityBadge } from './AvailabilityBadge';
 import { Icon, type IconName } from './Icon';
-import s from './ToolkitSection.module.css';
+import s from './ToolkitSection.styles';
 
 const exampleQuote = { consulting: 780, workshop: 260, total: 1248 };
 const examplePayments = [

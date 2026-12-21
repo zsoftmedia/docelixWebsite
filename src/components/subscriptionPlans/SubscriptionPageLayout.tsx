@@ -1,6 +1,17 @@
+import { twBillingOverview } from "@/styles/shared";
+import {
+  twBillingCurrent,
+  twBillingCurrentPartFooter,
+  twBillingCurrentPartMain,
+  twBillingCurrentPartName,
+  twBillingCurrentPartPrice,
+  twBillingCurrentPartSetup,
+  twBillingEyebrow,
+  twBillingSetupLink,
+} from "@/styles/SubscriptionPageLayout";
 import type { ReactNode } from 'react';
 
-import s from './SubscriptionPageLayout.module.css';
+import s from './SubscriptionPageLayout.styles';
 import type { BillingInterval } from './billingPlanTypes';
 
 export function SubscriptionPageLayout({ title, subtitle, label, children }: { title: string; subtitle: string; label: string; children: ReactNode }) {
@@ -84,31 +95,31 @@ export function SubscriptionOffer({
   footer: string;
 }) {
   return (
-    <section className="billing-overview" aria-label={name}>
-      <div className="billing-current">
-        <div className="billing-current__main">
-          <span className="billing-eyebrow">{eyebrow}</span>
-          <div className="billing-current__name">
+    <section className={twBillingOverview} aria-label={name}>
+      <div className={twBillingCurrent}>
+        <div className={twBillingCurrentPartMain}>
+          <span className={twBillingEyebrow}>{eyebrow}</span>
+          <div className={twBillingCurrentPartName}>
             <h3>{name}</h3>
           </div>
-          <p className="billing-current__until">{until}</p>
+          <p className="billing-current-part-until">{until}</p>
           <p className="billing-muted">{summary}</p>
         </div>
-        <div className="billing-current__price">
+        <div className={twBillingCurrentPartPrice}>
           <strong>{price}</strong>
           <span>{priceLabel}</span>
         </div>
-        <div className="billing-current__setup">
+        <div className={twBillingCurrentPartSetup}>
           <div>
             <h4>{setupTitle}</h4>
             <p>{setupBody}</p>
             <small>{setupNote}</small>
           </div>
-          <a className="billing-setup-link" href={contactHref}>
+          <a className={twBillingSetupLink} href={contactHref}>
             {setupAction} ↗
           </a>
         </div>
-        <div className="billing-current__footer">
+        <div className={twBillingCurrentPartFooter}>
           ✓ <span>{footer}</span>
         </div>
       </div>

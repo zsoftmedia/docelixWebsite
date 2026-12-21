@@ -1,3 +1,16 @@
+import {
+  twAudienceSymbol,
+  twEyebrow,
+  twSectionBlock,
+  twSectionShell,
+  twSolutionValue,
+} from "@/styles/shared";
+import {
+  twSolutionShowcaseCard,
+  twSolutionShowcaseCopy,
+  twSolutionShowcaseImage,
+  twSolutionsShowcase,
+} from "@/styles/solutions";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -27,12 +40,12 @@ export default function SolutionsPage({ params }: { params: { lang: string } }) 
 
   return <main>
     <PageHero locale={locale} eyebrow={de ? "Lösungen" : "Solutions"} title={de ? "Finanzabläufe, die Zeit für Ihr Geschäft schaffen." : "Finance workflows that make more time for your business."} text={de ? "Für Freelancer:innen, wachsende Unternehmen und Finanzteams: vom Angebot über Zahlungserinnerungen bis zur Zusammenarbeit mit der Steuerberatung." : "For freelancers, growing businesses, and finance teams: from the first quote and payment reminders to collaboration with a tax adviser."}/>
-    <section className="solution-value section-shell section-block">
-      <div><span className="eyebrow">{de ? "Passend zu Ihrem Geschäft" : "Built around your business"}</span><h2>{de ? "Wählen Sie den Ablauf, der heute am meisten Arbeit spart." : "Choose the workflow that saves you the most work today."}</h2></div>
-      <div className="solutions-showcase">{solutionSlugs.map((slug, index) => {
+    <section className={`${twSolutionValue} ${twSectionShell} ${twSectionBlock}`}>
+      <div><span className={twEyebrow}>{de ? "Passend zu Ihrem Geschäft" : "Built around your business"}</span><h2>{de ? "Wählen Sie den Ablauf, der heute am meisten Arbeit spart." : "Choose the workflow that saves you the most work today."}</h2></div>
+      <div className={twSolutionsShowcase}>{solutionSlugs.map((slug, index) => {
         const [eyebrow, title, text] = solutionData[locale][slug];
         const imageAlt = de ? `${title}: Menschen bei der Arbeit` : `${title}: people at work`;
-        return <Link className="solution-showcase-card" href={`/${locale}/solutions/${slug}`} key={slug}><div className="solution-showcase-image"><Image src={solutionImages[slug]} alt={imageAlt} fill sizes="(max-width: 760px) 100vw, 50vw" priority={index < 2}/><span className="audience-symbol">{["↗", "⌁", "◉", "◎", "◇", "◌", "◍"][index]}</span></div><div className="solution-showcase-copy"><small className="eyebrow">{eyebrow}</small><h3>{title}</h3><p>{text}</p><span>{de ? "Lösung ansehen" : "Explore solution"}<Icon name="arrow" size={16}/></span></div></Link>;
+        return <Link className={twSolutionShowcaseCard} href={`/${locale}/solutions/${slug}`} key={slug}><div className={twSolutionShowcaseImage}><Image src={solutionImages[slug]} alt={imageAlt} fill sizes="(max-width: 760px) 100vw, 50vw" priority={index < 2}/><span className={twAudienceSymbol}>{["↗", "⌁", "◉", "◎", "◇", "◌", "◍"][index]}</span></div><div className={twSolutionShowcaseCopy}><small className={twEyebrow}>{eyebrow}</small><h3>{title}</h3><p>{text}</p><span>{de ? "Lösung ansehen" : "Explore solution"}<Icon name="arrow" size={16}/></span></div></Link>;
       })}</div>
     </section>
     <FinalCTA locale={locale}/>

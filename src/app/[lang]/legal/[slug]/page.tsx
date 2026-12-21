@@ -1,7 +1,10 @@
+import { twEyebrow, twSectionShell } from "@/styles/shared";
+import { twLegalPage, twLegalUpdated } from "@/styles/legal";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { analyticsNotice, analyticsProvider } from "@/lib/analytics";
 import { isLocale, locales } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -33,7 +36,7 @@ export function generateMetadata({ params }: { params: { lang: string; slug: str
 
 function Imprint({ de }: { de: boolean }) {
   return <>
-    <p className="legal-updated">{de ? "Zuletzt aktualisiert: 15. Oktober 2026" : "Last updated: 15 October 2026"}</p>
+    <p className={twLegalUpdated}>{de ? "Zuletzt aktualisiert: 15. Oktober 2026" : "Last updated: 15 October 2026"}</p>
 
     <h2>{de ? "Diensteanbieter und Medieninhaber" : "Service provider and media owner"}</h2>
     <p>
@@ -153,7 +156,7 @@ function Imprint({ de }: { de: boolean }) {
 
 function PrivacyPolicy({ de }: { de: boolean }) {
   if (de) return <>
-    <p className="legal-updated">Zuletzt aktualisiert: 15. Oktober 2026</p>
+    <p className={twLegalUpdated}>Zuletzt aktualisiert: 15. Oktober 2026</p>
     <p>
       Diese Datenschutzerklärung erläutert, wie die Berrinex FlexKapG personenbezogene Daten bei der Nutzung der
       Docelix-Website und der Docelix-Anwendung verarbeitet. Personenbezogene Daten sind alle Informationen, die sich
@@ -404,13 +407,14 @@ function PrivacyPolicy({ de }: { de: boolean }) {
     </p>
 
     <h2>11. Lokale Speicherung, Cookies und ähnliche Technologien</h2>
+    {analyticsProvider && <p>{analyticsNotice.de}</p>}
     <p>
-      Die Marketing-Website setzt derzeit keine optionalen Analyse- oder Werbetracker ein. Technisch notwendige Cookies,
+      {analyticsProvider ? "Werbetracker setzt die Marketing-Website nicht ein." : "Die Marketing-Website setzt derzeit keine optionalen Analyse- oder Werbetracker ein."} Technisch notwendige Cookies,
       Local Storage oder Session Storage können auf der Website und insbesondere in der Anwendung verwendet werden, um
       Sitzungen und Anmeldungen aufrechtzuerhalten, Sicherheitsabläufe durchzuführen, die Sprache und Einstellungen zu
       speichern sowie die von Ihnen angeforderten Funktionen bereitzustellen. Rechtsgrundlagen sind § 165 Abs. 3 TKG 2021
-      und Art. 6 Abs. 1 lit. b beziehungsweise f DSGVO. Optionale Analyse- oder Marketingtechnologien werden nur nach Ihrer
-      Einwilligung eingesetzt. Weitere Informationen finden Sie in der <Link href="/de/legal/cookies">Cookie-Richtlinie</Link>.
+      und Art. 6 Abs. 1 lit. b beziehungsweise f DSGVO. Analyse- oder Marketingtechnologien, die Cookies setzen oder auf Ihr
+      Endgerät zugreifen, werden nur nach Ihrer Einwilligung eingesetzt. Weitere Informationen finden Sie in der <Link href="/de/legal/cookies">Cookie-Richtlinie</Link>.
     </p>
 
     <h2>12. Empfänger:innen und Auftragsverarbeiter</h2>
@@ -487,7 +491,7 @@ function PrivacyPolicy({ de }: { de: boolean }) {
   </>;
 
   return <>
-    <p className="legal-updated">Last updated: 15 October 2026</p>
+    <p className={twLegalUpdated}>Last updated: 15 October 2026</p>
     <p>
       This privacy policy explains how Berrinex FlexKapG processes personal data when you use the Docelix website and
       application. Personal data means any information relating to an identified or identifiable natural person.
@@ -722,12 +726,13 @@ function PrivacyPolicy({ de }: { de: boolean }) {
     </p>
 
     <h2>11. Local storage, cookies, and similar technologies</h2>
+    {analyticsProvider && <p>{analyticsNotice.en}</p>}
     <p>
-      The marketing website currently does not use optional analytics or advertising trackers. Technically necessary
+      {analyticsProvider ? "The marketing website does not use advertising trackers." : "The marketing website currently does not use optional analytics or advertising trackers."} Technically necessary
       cookies, local storage, or session storage may be used on the website and especially in the application to maintain
       sessions and logins, complete security flows, remember language and settings, and provide requested functions. The
-      legal bases are section 165(3) of the Austrian Telecommunications Act 2021 and Article 6(1)(b) or (f) GDPR. Optional
-      analytics or marketing technologies will be used only with consent. See our <Link href="/en/legal/cookies">cookie policy</Link> for more information.
+      legal bases are section 165(3) of the Austrian Telecommunications Act 2021 and Article 6(1)(b) or (f) GDPR. Analytics
+      or marketing technologies that set cookies or access your device will be used only with consent. See our <Link href="/en/legal/cookies">cookie policy</Link> for more information.
     </p>
 
     <h2>12. Recipients and processors</h2>
@@ -802,7 +807,7 @@ function PrivacyPolicy({ de }: { de: boolean }) {
 
 function CookiePolicy({ de }: { de: boolean }) {
   return <>
-    <p className="legal-updated">{de ? "Zuletzt aktualisiert: 15. Oktober 2026" : "Last updated: 15 October 2026"}</p>
+    <p className={twLegalUpdated}>{de ? "Zuletzt aktualisiert: 15. Oktober 2026" : "Last updated: 15 October 2026"}</p>
     <h2>{de ? "Technisch notwendige Speicherung" : "Technically necessary storage"}</h2>
     <p>{de
       ? "Docelix verwendet Cookies sowie Local Storage und Session Storage nur, soweit dies für Anmeldung, Sicherheit, Spracheinstellungen, Benutzereinstellungen und die von Ihnen angeforderten Anwendungsfunktionen erforderlich ist. Session-Daten werden beim Ende der Sitzung entfernt; dauerhaft gespeicherte Einstellungen bleiben bis zur Löschung im Browser oder bis zur Abmeldung beziehungsweise Kontolöschung erhalten."
@@ -813,7 +818,11 @@ function CookiePolicy({ de }: { de: boolean }) {
       ? <>Wir speichern Ihre Auswahl im technisch notwendigen First-Party-Cookie <strong>docelix_cookie_consent</strong>. Es enthält die Einwilligungsversion, Ihre Auswahl für notwendige, Analyse- und Marketingkategorien sowie den Zeitpunkt der Speicherung. Das Cookie wird nach 180 Tagen gelöscht, sofern Sie es nicht vorher über den Browser entfernen oder Ihre Auswahl ändern. Ihre Einstellungen können Sie jederzeit über „Cookie-Einstellungen“ im Footer erneut öffnen und mit Wirkung für die Zukunft ändern.</>
       : <>We store your selection in the technically necessary first-party cookie <strong>docelix_cookie_consent</strong>. It contains the consent version, your choices for necessary, analytics, and marketing categories, and the time the choice was saved. The cookie expires after 180 days unless you remove it through your browser or change your selection earlier. You can reopen “Cookie settings” in the footer at any time and change your preferences with future effect.</>
     }</p>
-    <h2>{de ? "Keine optionalen Tracker auf der Marketing-Website" : "No optional trackers on the marketing website"}</h2>
+    {analyticsProvider && <>
+      <h2>{de ? "Cookielose Reichweitenmessung" : "Cookieless reach measurement"}</h2>
+      <p>{de ? analyticsNotice.de : analyticsNotice.en}</p>
+    </>}
+    <h2>{de ? "Keine optionalen Cookies auf der Marketing-Website" : "No optional cookies on the marketing website"}</h2>
     <p>{de
       ? "Die Docelix-Marketing-Website setzt derzeit keine optionalen Analyse-, Marketing- oder Werbecookies ein. Sollten wir künftig solche Technologien einführen, werden sie erst nach Ihrer Einwilligung geladen und hier mit Anbieter, Zweck und Speicherdauer beschrieben."
       : "The Docelix marketing website currently does not use optional analytics, marketing, or advertising cookies. If we introduce such technologies in the future, they will load only after your consent and will be described here with their provider, purpose, and duration."
@@ -837,8 +846,8 @@ export default function Page({ params }: { params: { lang: string; slug: string 
   };
 
   return <main>
-    <article className="legal-page section-shell">
-      <span className="eyebrow">{de ? "Rechtliches" : "Legal"}</span>
+    <article className={`${twLegalPage} ${twSectionShell}`}>
+      <span className={twEyebrow}>{de ? "Rechtliches" : "Legal"}</span>
       <h1>{titles[params.slug]}</h1>
       {params.slug === "imprint" ? <Imprint de={de}/> : params.slug === "privacy" ? <PrivacyPolicy de={de}/> : <CookiePolicy de={de}/>}
     </article>

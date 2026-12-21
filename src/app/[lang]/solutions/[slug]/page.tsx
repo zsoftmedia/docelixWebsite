@@ -1,3 +1,12 @@
+import {
+  twEyebrow,
+  twIntegrationStatusNote,
+  twSectionBlock,
+  twSectionShell,
+  twSolutionValue,
+  twTextArrow,
+} from "@/styles/shared";
+import { twSolutionDetailImage, twSolutionDetailVisual, twValueCards } from "@/styles/solutions";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -110,12 +119,12 @@ export default function Page({ params }: { params: { lang: string; slug: string 
 
   return <main>
     <PageHero locale={locale} eyebrow={data[0]} title={data[1]} text={data[2]}/>
-    {image && <section className="solution-detail-visual section-shell"><div className="solution-detail-image"><Image src={image} alt={imageAlt} fill sizes="100vw" priority/><div><span className="eyebrow">{data[0]}</span><strong>{de ? "Ein klarer Ablauf für den Arbeitsalltag." : "A clear workflow for everyday work."}</strong></div></div></section>}
-    <section className="solution-value section-shell section-block">
-      <div><span className="eyebrow">{de ? "Im Alltag" : "In daily work"}</span><h2>{detail?.heading ?? (de ? "Weniger Reibung zwischen Aufgabe, Daten und Entscheidung." : "Less friction between the task, the data, and the decision.")}</h2></div>
-      <div className="value-cards">{cards.map((card, index) => <article key={card.title}><span>0{index + 1}</span>{card.status && <AvailabilityBadge locale={locale} status={card.status}/>}<h3>{card.title}</h3><p>{card.text}</p><Icon name="arrow"/></article>)}</div>
+    {image && <section className={`${twSolutionDetailVisual} ${twSectionShell}`}><div className={twSolutionDetailImage}><Image src={image} alt={imageAlt} fill sizes="100vw" priority/><div><span className={twEyebrow}>{data[0]}</span><strong>{de ? "Ein klarer Ablauf für den Arbeitsalltag." : "A clear workflow for everyday work."}</strong></div></div></section>}
+    <section className={`${twSolutionValue} ${twSectionShell} ${twSectionBlock}`}>
+      <div><span className={twEyebrow}>{de ? "Im Alltag" : "In daily work"}</span><h2>{detail?.heading ?? (de ? "Weniger Reibung zwischen Aufgabe, Daten und Entscheidung." : "Less friction between the task, the data, and the decision.")}</h2></div>
+      <div className={twValueCards}>{cards.map((card, index) => <article key={card.title}><span>0{index + 1}</span>{card.status && <AvailabilityBadge locale={locale} status={card.status}/>}<h3>{card.title}</h3><p>{card.text}</p><Icon name="arrow"/></article>)}</div>
     </section>
-    {detail?.note && <section className="solution-value section-shell section-block"><div className="integration-status-note"><Icon name="shield" size={24}/><div><strong>{detail.note.title}</strong><p>{detail.note.text}</p><Link className="text-arrow" href={`/${locale}${detail.note.href}`}>{detail.note.link}<Icon name="arrow" size={18}/></Link></div></div></section>}
+    {detail?.note && <section className={`${twSolutionValue} ${twSectionShell} ${twSectionBlock}`}><div className={twIntegrationStatusNote}><Icon name="shield" size={24}/><div><strong>{detail.note.title}</strong><p>{detail.note.text}</p><Link className={twTextArrow} href={`/${locale}${detail.note.href}`}>{detail.note.link}<Icon name="arrow" size={18}/></Link></div></div></section>}
     <FinalCTA locale={locale}/>
   </main>;
 }

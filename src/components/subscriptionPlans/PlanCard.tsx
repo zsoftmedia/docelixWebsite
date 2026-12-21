@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import s from './PlanCard.module.css';
+import s from './PlanCard.styles';
 import { SubscriptionIcon } from './SubscriptionIcon';
 
 /** Shared presentation for app billing and the public pricing catalogue. */

@@ -1,3 +1,4 @@
+import { documentClasses } from "@/styles/document";
 import type { Metadata } from "next";
 import "../globals.css";
 import { getNonce } from "@/lib/nonce";
@@ -17,5 +18,5 @@ export const metadata: Metadata = {
 export default function RedirectLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   // Every page renders per request so it can carry the CSP nonce (src/middleware.ts).
   getNonce();
-  return <html lang="de"><body>{children}</body></html>;
+  return <html className={documentClasses} lang="de"><body className="m-0 bg-white text-brand-ink antialiased">{children}</body></html>;
 }

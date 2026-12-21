@@ -1,11 +1,15 @@
+import { twBillingProductPartAction } from "@/styles/shared";
+import { twBillingButton } from "@/styles/SubscriptionPlansView";
 import { type ReactNode, useState } from 'react';
+
+import { offerLastDay } from '@/lib/freeStartupOffer';
 
 import { PlanCard } from './PlanCard';
 import { PlanComparison } from './PlanComparison';
 import { SubscriptionAddonCard, SubscriptionAddons } from './SubscriptionAddons';
 import { SubscriptionIcon } from './SubscriptionIcon';
 import { SubscriptionOffer, SubscriptionPageLayout, SubscriptionPlanSection } from './SubscriptionPageLayout';
-import s from './SubscriptionPlansView.module.css';
+import s from './SubscriptionPlansView.styles';
 import { UserSeatsCard } from './UserSeatsCard';
 import type { BillingInterval, BillingPlan } from './billingPlanTypes';
 import {
@@ -142,7 +146,7 @@ export function SubscriptionPlansView({
   );
   const startup = catalogue.freeStartup?.active ? catalogue.plans.find((plan) => plan.id === catalogue.freeStartup?.planId) : undefined;
   const end = catalogue.freeStartup?.endsAt;
-  const freeEnd = end ? new Date(Date.parse(end) - 1).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Vienna' }) : '';
+  const freeEnd = end ? offerLastDay(end, locale) : '';
   const publicBilling = (
     <>
       {startup && (
@@ -189,8 +193,8 @@ export function SubscriptionPlansView({
                 onChange={setUsers}
                 note={text('freeExpiry')}
               >
-                <div className="billing-product__action">
-                  <a className="billing-button" aria-disabled={!valid} href={valid ? planHref?.(startup, 'monthly', total) || contactHref : undefined}>
+                <div className={twBillingProductPartAction}>
+                  <a className={twBillingButton} aria-disabled={!valid} href={valid ? planHref?.(startup, 'monthly', total) || contactHref : undefined}>
                     {t('subscriptionPlans.choose_plan', { plan: translatePlanName(startup, t) })}
                   </a>
                 </div>

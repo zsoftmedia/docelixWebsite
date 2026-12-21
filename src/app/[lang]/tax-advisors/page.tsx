@@ -1,3 +1,11 @@
+import {
+  twButton,
+  twButtonVariantGhostLight,
+  twButtonVariantLight,
+  twEyebrow,
+  twEyebrowVariantLight,
+  twSectionShell,
+} from "@/styles/shared";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -69,15 +77,15 @@ export default async function TaxAdvisorsPage({
 
   return (
     <main>
-      <section className="section-shell pb-8 pt-16 md:pt-24">
-        <span className="eyebrow">{t.hero.eyebrow}</span>
-        <h1 className="mb-4 mt-3 max-w-3xl text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] text-[var(--navy)]">
+      <section className={`${twSectionShell} pb-8 pt-16 md:pt-24`}>
+        <span className={twEyebrow}>{t.hero.eyebrow}</span>
+        <h1 className="mb-4 mt-3 max-w-3xl text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] text-brand-navy">
           {t.hero.title}
         </h1>
         <p className="m-0 max-w-2xl text-lg">{t.hero.lead}</p>
       </section>
 
-      <section className="section-shell pb-16" aria-label={t.directory.label}>
+      <section className={`${twSectionShell} pb-16`} aria-label={t.directory.label}>
         {!results ? (
           <DirectoryNotice
             title={t.directory.unavailableTitle}
@@ -103,7 +111,7 @@ export default async function TaxAdvisorsPage({
                   {" "}
                   ·{" "}
                   <Link
-                    className="font-semibold text-[var(--blue)] hover:underline"
+                    className="font-semibold text-brand-blue hover:underline"
                     href={advisersHref(locale, {})}
                     scroll={false}
                   >
@@ -134,10 +142,10 @@ export default async function TaxAdvisorsPage({
         )}
       </section>
 
-      <section className="section-shell pb-24">
-        <div className="grid gap-6 rounded-[var(--radius)] bg-[var(--navy)] p-8 md:grid-cols-[1fr_auto] md:items-center md:p-16">
+      <section className={`${twSectionShell} pb-24`}>
+        <div className="grid gap-6 rounded-[var(--radius)] bg-brand-navy p-8 md:grid-cols-[1fr_auto] md:items-center md:p-16">
           <div>
-            <span className="eyebrow eyebrow--light">{t.join.eyebrow}</span>
+            <span className={`${twEyebrow} ${twEyebrowVariantLight}`}>{t.join.eyebrow}</span>
             <h2 className="mb-3 mt-3 text-[clamp(1.5rem,2.5vw,2.1rem)] text-white">
               {t.join.title}
             </h2>
@@ -145,13 +153,13 @@ export default async function TaxAdvisorsPage({
           </div>
           <div className="flex flex-col gap-2.5">
             <Link
-              className="button button--light"
+              className={`${twButton} ${twButtonVariantLight}`}
               href={`/${locale}/solutions/tax-adviser-collaboration`}
             >
               {t.join.forPractices}
             </Link>
             <Link
-              className="button button--ghost-light"
+              className={`${twButton} ${twButtonVariantGhostLight}`}
               href={`/${locale}/demo`}
             >
               {t.join.demo}

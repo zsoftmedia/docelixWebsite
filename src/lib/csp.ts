@@ -8,6 +8,8 @@
  * cover; style injection cannot run code.
  */
 
+import { plausibleDomain, plausibleHost } from "./analytics";
+
 const origin = (url: string | undefined) => {
   if (!url) return null;
   try {
@@ -17,11 +19,14 @@ const origin = (url: string | undefined) => {
   }
 };
 
-/** Origins the browser itself talks to: the Docelix API (public forms) and Supabase (blog admin sign-in). */
+/** Plausible, while a site is configured (src/lib/analytics.ts): its script and the events it sends. */
+const analyticsOrigin = plausibleDomain ? origin(plausibleHost) : null;
+
+/** Origins the browser itself talks to: the Docelix API (public forms), Supabase (blog admin sign-in), analytics. */
 function connectOrigins(isDev: boolean) {
   const api = origin(process.env.NEXT_PUBLIC_DOCELIX_API_URL) ?? (isDev ? "http://localhost:3000" : "https://docelix.onrender.com");
   const supabase = origin(process.env.NEXT_PUBLIC_SUPABASE_URL);
-  return [api, supabase].filter((value): value is string => !!value);
+  return [api, supabase, analyticsOrigin].filter((value): value is string => !!value);
 }
 
 export function buildContentSecurityPolicy(nonce: string, isDev = process.env.NODE_ENV === "development") {
