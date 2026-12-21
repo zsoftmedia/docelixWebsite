@@ -4,7 +4,7 @@ export type Locale = (typeof locales)[number];
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://docelix.at";
 
 /** The web app. New visitors sign up at /register; existing customers sign in at /login. */
-export const appUrl = "https://main.docelix.at";
+const appUrl = "https://main.docelix.at";
 export const appRegisterUrl = `${appUrl}/register`;
 export const appLoginUrl = `${appUrl}/login`;
 

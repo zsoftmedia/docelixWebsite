@@ -29,17 +29,12 @@ const nextConfig = {
       // Fonts change only with a new release of the site; let browsers keep them.
       source: "/fonts/:path*",
       headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
-    }, {
-      source: "/downloads/Docelix-Product-Guide.pdf",
-      headers: [
-        { key: "Content-Type", value: "application/pdf" },
-        { key: "Content-Disposition", value: 'attachment; filename="Docelix-Product-Guide.pdf"' },
-      ],
     }];
   },
   async redirects() {
     return [
-      { source: "/guide", destination: "/downloads/Docelix-Product-Guide.pdf", permanent: false },
+      // The product guide PDF was retired; old /guide links land on the features overview.
+      { source: "/guide", destination: "/de/features", permanent: false },
       { source: "/einsatzbereiche", destination: "/de/solutions", permanent: true },
       // The home page is German and does not depend on the visitor's language, so the redirect is permanent (308).
       // As a temporary one (the page's redirect(), 307) Google kept "https://docelix.at/" as a separate "Page with redirect".

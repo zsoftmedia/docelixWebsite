@@ -26,7 +26,7 @@ export const config = {
   matcher: [
     {
       // Pages only: API routes, build assets, optimised images and public files carry no HTML.
-      source: "/((?!api|_next/static|_next/image|images|fonts|downloads|favicon.ico|favicon.png|apple-touch-icon.png|robots.txt|sitemap.xml).*)",
+      source: "/((?!api|_next/static|_next/image|images|fonts|favicon.ico|favicon.png|apple-touch-icon.png|robots.txt|sitemap.xml).*)",
       // Router prefetches reuse the page's nonce; giving them a new one would only cost work.
       missing: [
         { type: "header", key: "next-router-prefetch" },

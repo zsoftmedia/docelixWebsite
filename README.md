@@ -39,13 +39,12 @@ development server. Restart the dev server after changing `next.config.mjs`.
 
 - Set `NEXT_PUBLIC_SITE_URL=https://docelix.at` for canonical URLs and the sitemap.
 - Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` for administrator sign-in. Admin API access is still verified by the backend `ADMIN_EMAILS` allowlist.
-- Set `NEXT_PUBLIC_APP_URL` to the Docelix application origin used for signup links. It defaults to `https://main.docelix.at`.
+- Sign-up and login links point to the web app at `https://main.docelix.at` (`/register`, `/login`), set in `src/lib/site.ts`.
 - Set server-only `DOCELIX_API_URL` to the backend API base URL when needed. In local development it defaults to `http://127.0.0.1:3001/api`; run the Express backend on port 3001 (for example, `PORT=3001 npm run dev`). In production it defaults to the hosted Docelix API. Demo submissions use this API base URL.
 - Published blog posts are served from the backend and managed at `/[lang]/admin`.
-- Base subscription prices and included users are fetched without caching from the backend `/stripe/plans` endpoint (`https://docelix.onrender.com/api` in production; override with `DOCELIX_API_URL`). Both monthly and annual amounts are net prices; VAT is calculated at checkout.
 - Replace legal placeholders only after commercial and legal approval.
 - The product mockups use synthetic data and are built as accessible HTML/CSS.
 
 ## Published pricing
 
-Cards and calculators use live base prices and included seat allowances through `/api/subscription-plans`. Missing prices show a contact option, never a hardcoded base-price fallback. Older API versions without `limits.seats` use the approved included-user allowances; API seat limits take precedence when supplied. Additional-user and optional add-on rates remain published rates in `src/lib/pricing.ts`; the current backend plans response does not supply them. Checkout and purchase eligibility remain in the authenticated app. Run `npm run pricing:check` after changing rates or allowances.
+Plan cards render from a snapshot of the app's plan catalogue in `src/lib/published-pricing.json`, read through `src/lib/publishedPricing.ts`; update the snapshot whenever app pricing changes. Amounts are net prices; VAT is calculated at checkout. The additional-user rate is in `src/lib/pricing.ts`. Checkout and purchase eligibility remain in the authenticated app.
