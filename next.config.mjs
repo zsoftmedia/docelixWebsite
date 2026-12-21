@@ -33,8 +33,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      // The product guide PDF was retired; old /guide links land on the features overview.
-      { source: "/guide", destination: "/de/features", permanent: false },
+      // The product guide PDF was retired; old /guide links land on the guide page that replaces it.
+      { source: "/guide", destination: "/de/guide", permanent: false },
       { source: "/einsatzbereiche", destination: "/de/solutions", permanent: true },
       // The home page is German and does not depend on the visitor's language, so the redirect is permanent (308).
       // As a temporary one (the page's redirect(), 307) Google kept "https://docelix.at/" as a separate "Page with redirect".

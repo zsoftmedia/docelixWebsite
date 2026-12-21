@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { analyticsNotice, analyticsProvider } from "@/lib/analytics";
+import { analyticsNotice, analyticsProvider, gtmId, gtmNotice } from "@/lib/analytics";
 import { isLocale, locales } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -156,7 +156,7 @@ function Imprint({ de }: { de: boolean }) {
 
 function PrivacyPolicy({ de }: { de: boolean }) {
   if (de) return <>
-    <p className={twLegalUpdated}>Zuletzt aktualisiert: 15. Oktober 2026</p>
+    <p className={twLegalUpdated}>Zuletzt aktualisiert: 21. Dezember 2026</p>
     <p>
       Diese Datenschutzerklärung erläutert, wie die Berrinex FlexKapG personenbezogene Daten bei der Nutzung der
       Docelix-Website und der Docelix-Anwendung verarbeitet. Personenbezogene Daten sind alle Informationen, die sich
@@ -408,8 +408,9 @@ function PrivacyPolicy({ de }: { de: boolean }) {
 
     <h2>11. Lokale Speicherung, Cookies und ähnliche Technologien</h2>
     {analyticsProvider && <p>{analyticsNotice.de}</p>}
+    {gtmId && <p>{gtmNotice.de}</p>}
     <p>
-      {analyticsProvider ? "Werbetracker setzt die Marketing-Website nicht ein." : "Die Marketing-Website setzt derzeit keine optionalen Analyse- oder Werbetracker ein."} Technisch notwendige Cookies,
+      {gtmId ? "" : analyticsProvider ? "Werbetracker setzt die Marketing-Website nicht ein. " : "Die Marketing-Website setzt derzeit keine optionalen Analyse- oder Werbetracker ein. "}Technisch notwendige Cookies,
       Local Storage oder Session Storage können auf der Website und insbesondere in der Anwendung verwendet werden, um
       Sitzungen und Anmeldungen aufrechtzuerhalten, Sicherheitsabläufe durchzuführen, die Sprache und Einstellungen zu
       speichern sowie die von Ihnen angeforderten Funktionen bereitzustellen. Rechtsgrundlagen sind § 165 Abs. 3 TKG 2021
@@ -424,6 +425,7 @@ function PrivacyPolicy({ de }: { de: boolean }) {
       <li>Zahlungs- und Abrechnungsdienstleister;</li>
       <li>von Ihnen aktivierte E-Mail-, Cloud-, OCR-, KI-, Buchhaltungs- und andere Integrationsanbieter;</li>
       <li>fiskaly und zuständige Behörden bei Nutzung gesetzlicher Registrierkassenfunktionen;</li>
+      {gtmId && <li>Google (Google Tag Manager und darüber geladene Dienste) auf der Website, nur mit Ihrer Einwilligung;</li>}
       <li>Steuer-, Rechts- und sonstige professionelle Berater:innen; sowie</li>
       <li>Gerichte, Behörden und sonstige Stellen, soweit eine gesetzliche Pflicht besteht.</li>
     </ul>
@@ -491,7 +493,7 @@ function PrivacyPolicy({ de }: { de: boolean }) {
   </>;
 
   return <>
-    <p className={twLegalUpdated}>Last updated: 15 October 2026</p>
+    <p className={twLegalUpdated}>Last updated: 21 December 2026</p>
     <p>
       This privacy policy explains how Berrinex FlexKapG processes personal data when you use the Docelix website and
       application. Personal data means any information relating to an identified or identifiable natural person.
@@ -727,8 +729,9 @@ function PrivacyPolicy({ de }: { de: boolean }) {
 
     <h2>11. Local storage, cookies, and similar technologies</h2>
     {analyticsProvider && <p>{analyticsNotice.en}</p>}
+    {gtmId && <p>{gtmNotice.en}</p>}
     <p>
-      {analyticsProvider ? "The marketing website does not use advertising trackers." : "The marketing website currently does not use optional analytics or advertising trackers."} Technically necessary
+      {gtmId ? "" : analyticsProvider ? "The marketing website does not use advertising trackers. " : "The marketing website currently does not use optional analytics or advertising trackers. "}Technically necessary
       cookies, local storage, or session storage may be used on the website and especially in the application to maintain
       sessions and logins, complete security flows, remember language and settings, and provide requested functions. The
       legal bases are section 165(3) of the Austrian Telecommunications Act 2021 and Article 6(1)(b) or (f) GDPR. Analytics
@@ -742,6 +745,7 @@ function PrivacyPolicy({ de }: { de: boolean }) {
       <li>payment and billing providers;</li>
       <li>email, cloud, OCR, AI, accounting, and other integration providers you activate;</li>
       <li>fiskaly and competent authorities when statutory cash-register functions are used;</li>
+      {gtmId && <li>Google (Google Tag Manager and the services it loads) on the website, only with your consent;</li>}
       <li>tax, legal, and other professional advisers; and</li>
       <li>courts, authorities, and other bodies where disclosure is legally required.</li>
     </ul>
@@ -807,7 +811,7 @@ function PrivacyPolicy({ de }: { de: boolean }) {
 
 function CookiePolicy({ de }: { de: boolean }) {
   return <>
-    <p className={twLegalUpdated}>{de ? "Zuletzt aktualisiert: 15. Oktober 2026" : "Last updated: 15 October 2026"}</p>
+    <p className={twLegalUpdated}>{de ? "Zuletzt aktualisiert: 21. Dezember 2026" : "Last updated: 21 December 2026"}</p>
     <h2>{de ? "Technisch notwendige Speicherung" : "Technically necessary storage"}</h2>
     <p>{de
       ? "Docelix verwendet Cookies sowie Local Storage und Session Storage nur, soweit dies für Anmeldung, Sicherheit, Spracheinstellungen, Benutzereinstellungen und die von Ihnen angeforderten Anwendungsfunktionen erforderlich ist. Session-Daten werden beim Ende der Sitzung entfernt; dauerhaft gespeicherte Einstellungen bleiben bis zur Löschung im Browser oder bis zur Abmeldung beziehungsweise Kontolöschung erhalten."
@@ -822,11 +826,16 @@ function CookiePolicy({ de }: { de: boolean }) {
       <h2>{de ? "Cookielose Reichweitenmessung" : "Cookieless reach measurement"}</h2>
       <p>{de ? analyticsNotice.de : analyticsNotice.en}</p>
     </>}
-    <h2>{de ? "Keine optionalen Cookies auf der Marketing-Website" : "No optional cookies on the marketing website"}</h2>
-    <p>{de
-      ? "Die Docelix-Marketing-Website setzt derzeit keine optionalen Analyse-, Marketing- oder Werbecookies ein. Sollten wir künftig solche Technologien einführen, werden sie erst nach Ihrer Einwilligung geladen und hier mit Anbieter, Zweck und Speicherdauer beschrieben."
-      : "The Docelix marketing website currently does not use optional analytics, marketing, or advertising cookies. If we introduce such technologies in the future, they will load only after your consent and will be described here with their provider, purpose, and duration."
-    }</p>
+    {gtmId ? <>
+      <h2>{de ? "Google Tag Manager (nur mit Einwilligung)" : "Google Tag Manager (consent only)"}</h2>
+      <p>{de ? gtmNotice.de : gtmNotice.en}</p>
+    </> : <>
+      <h2>{de ? "Keine optionalen Cookies auf der Marketing-Website" : "No optional cookies on the marketing website"}</h2>
+      <p>{de
+        ? "Die Docelix-Marketing-Website setzt derzeit keine optionalen Analyse-, Marketing- oder Werbecookies ein. Sollten wir künftig solche Technologien einführen, werden sie erst nach Ihrer Einwilligung geladen und hier mit Anbieter, Zweck und Speicherdauer beschrieben."
+        : "The Docelix marketing website currently does not use optional analytics, marketing, or advertising cookies. If we introduce such technologies in the future, they will load only after your consent and will be described here with their provider, purpose, and duration."
+      }</p>
+    </>}
     <h2>{de ? "Browser-Einstellungen und weitere Informationen" : "Browser controls and further information"}</h2>
     <p>{de
       ? <>Sie können gespeicherte Daten in Ihren Browser-Einstellungen anzeigen und löschen. Das Blockieren technisch notwendiger Speicherung kann dazu führen, dass Anmeldung und Anwendungsfunktionen nicht funktionieren. Weitere Angaben zur Datenverarbeitung und zu Ihren Rechten finden Sie in der <Link href="/de/legal/privacy">Datenschutzerklärung</Link>.</>

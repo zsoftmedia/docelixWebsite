@@ -25,17 +25,18 @@ import {
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-import { analyticsProvider } from "@/lib/analytics";
+import { analyticsProvider, gtmId } from "@/lib/analytics";
 import type { Locale } from "@/lib/site";
 import { Icon } from "./Icon";
 
 const CONSENT_COOKIE = "docelix_cookie_consent";
 // Increase this whenever an optional provider or processing purpose changes so visitors are asked again.
-const CONSENT_VERSION = 1;
+// 2: Google Tag Manager (analytics and marketing) added.
+const CONSENT_VERSION = 2;
 const CONSENT_MAX_AGE = 60 * 60 * 24 * 180;
 const OPEN_SETTINGS_EVENT = "docelix:open-cookie-settings";
 
-type Preferences = {
+export type Preferences = {
   necessary: true;
   analytics: boolean;
   marketing: boolean;
@@ -63,6 +64,12 @@ function readConsent(): StoredConsent | null {
   } catch {
     return null;
   }
+}
+
+/** The visitor's saved choice for this consent version, or null while they have not chosen (or must choose again). */
+export function readCookiePreferences(): Preferences | null {
+  const saved = readConsent();
+  return saved ? { necessary: true, analytics: saved.analytics, marketing: saved.marketing } : null;
 }
 
 function publishPreferences(preferences: Preferences) {
@@ -140,8 +147,8 @@ export function CookieConsent({ locale }: { locale: Locale }) {
       <div className={twCookieBannerPartCopy}>
         <h2 id="cookie-banner-title">{de ? "Ihre Privatsphäre, Ihre Entscheidung" : "Your privacy, your choice"}</h2>
         <p id="cookie-banner-description">{de
-          ? `Docelix verwendet notwendige Speicherung für Sicherheit und Einstellungen. Optionale Analyse- oder Marketingtechnologien werden nur mit Ihrer Einwilligung aktiviert; ${analyticsProvider ? `Reichweiten misst ${analyticsProvider} ohne Cookies und ohne Profile.` : "derzeit sind keine solchen Tracker eingebunden."}`
-          : `Docelix uses necessary storage for security and preferences. Optional analytics or marketing technologies activate only with your consent; ${analyticsProvider ? `${analyticsProvider} measures reach without cookies or profiles.` : "no such trackers are currently integrated."}`
+          ? `Docelix verwendet notwendige Speicherung für Sicherheit und Einstellungen. Optionale Analyse- oder Marketingtechnologien werden nur mit Ihrer Einwilligung aktiviert; ${gtmId ? "dazu zählt der Google Tag Manager mit Diensten von Google." : "derzeit sind keine solchen Tracker eingebunden."}${analyticsProvider ? ` Reichweiten misst ${analyticsProvider} ohne Cookies und ohne Profile.` : ""}`
+          : `Docelix uses necessary storage for security and preferences. Optional analytics or marketing technologies activate only with your consent; ${gtmId ? "these include Google Tag Manager with Google services." : "no such trackers are currently integrated."}${analyticsProvider ? ` ${analyticsProvider} measures reach without cookies or profiles.` : ""}`
         } <Link href={`/${locale}/legal/cookies`}>{de ? "Cookie-Richtlinie" : "Cookie policy"}</Link></p>
       </div>
       <div className={twCookieBannerPartActions}>
@@ -161,9 +168,12 @@ export function CookieConsent({ locale }: { locale: Locale }) {
           : "Choose which optional categories Docelix may use. You can change this decision at any time through the footer link."
         }</p>
 
-        <div className={twCookieCurrentStatus}><Icon name="check" size={18}/><span>{analyticsProvider
-          ? (de ? `Aktiv ohne Einwilligung: ${analyticsProvider}, cookielos und ohne Profile. Keine Marketinganbieter aktiv.` : `Active without consent: ${analyticsProvider}, cookieless and without profiles. No marketing providers active.`)
-          : (de ? "Derzeit sind keine Analyse- oder Marketinganbieter auf der Website aktiv." : "No analytics or marketing providers are currently active on the website.")}</span></div>
+        <div className={twCookieCurrentStatus}><Icon name="check" size={18}/><span>{[
+          analyticsProvider && (de ? `Aktiv ohne Einwilligung: ${analyticsProvider}, cookielos und ohne Profile.` : `Active without consent: ${analyticsProvider}, cookieless and without profiles.`),
+          gtmId
+            ? (de ? "Nur mit Einwilligung: Google Tag Manager mit Google-Diensten für Analyse und Marketing." : "Only with consent: Google Tag Manager with Google services for analytics and marketing.")
+            : (de ? "Derzeit sind keine einwilligungspflichtigen Analyse- oder Marketinganbieter aktiv." : "No analytics or marketing providers requiring consent are currently active."),
+        ].filter(Boolean).join(" ")}</span></div>
 
         <div className={twCookiePreferences}>
           <label className={`${twCookiePreference} ${twCookiePreferenceVariantLocked}`}>
@@ -171,11 +181,15 @@ export function CookieConsent({ locale }: { locale: Locale }) {
             <span className={twCookieSwitch}><input type="checkbox" checked disabled/><i/></span>
           </label>
           <label className={twCookiePreference}>
-            <span><strong>{de ? "Analyse" : "Analytics"}</strong><small>{de ? "Hilft zu verstehen, wie die Website genutzt wird. Derzeit kein einwilligungspflichtiger Anbieter aktiv." : "Helps us understand how the website is used. No provider requiring consent is currently active."}</small></span>
+            <span><strong>{de ? "Analyse" : "Analytics"}</strong><small>{gtmId
+              ? (de ? "Hilft zu verstehen, wie die Website genutzt wird, etwa mit Google Analytics über den Google Tag Manager. Setzt Cookies." : "Helps us understand how the website is used, for example with Google Analytics through Google Tag Manager. Sets cookies.")
+              : (de ? "Hilft zu verstehen, wie die Website genutzt wird. Derzeit kein einwilligungspflichtiger Anbieter aktiv." : "Helps us understand how the website is used. No provider requiring consent is currently active.")}</small></span>
             <span className={twCookieSwitch}><input type="checkbox" checked={preferences.analytics} onChange={(event) => setPreferences({ ...preferences, analytics: event.target.checked })}/><i/></span>
           </label>
           <label className={twCookiePreference}>
-            <span><strong>{de ? "Marketing" : "Marketing"}</strong><small>{de ? "Ermöglicht Kampagnenmessung oder personalisierte Werbung. Derzeit kein Anbieter aktiv." : "Supports campaign measurement or personalised advertising. No provider is currently active."}</small></span>
+            <span><strong>{de ? "Marketing" : "Marketing"}</strong><small>{gtmId
+              ? (de ? "Ermöglicht Kampagnenmessung und personalisierte Werbung, etwa mit Google Ads über den Google Tag Manager. Setzt Cookies." : "Supports campaign measurement and personalised advertising, for example with Google Ads through Google Tag Manager. Sets cookies.")
+              : (de ? "Ermöglicht Kampagnenmessung oder personalisierte Werbung. Derzeit kein Anbieter aktiv." : "Supports campaign measurement or personalised advertising. No provider is currently active.")}</small></span>
             <span className={twCookieSwitch}><input type="checkbox" checked={preferences.marketing} onChange={(event) => setPreferences({ ...preferences, marketing: event.target.checked })}/><i/></span>
           </label>
         </div>

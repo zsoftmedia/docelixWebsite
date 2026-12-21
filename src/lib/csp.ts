@@ -8,7 +8,7 @@
  * cover; style injection cannot run code.
  */
 
-import { plausibleDomain, plausibleHost } from "./analytics";
+import { gtmId, plausibleDomain, plausibleHost } from "./analytics";
 
 const origin = (url: string | undefined) => {
   if (!url) return null;
@@ -22,11 +22,22 @@ const origin = (url: string | undefined) => {
 /** Plausible, while a site is configured (src/lib/analytics.ts): its script and the events it sends. */
 const analyticsOrigin = plausibleDomain ? origin(plausibleHost) : null;
 
+/**
+ * Where Google tags send data once a visitor has consented (src/components/GoogleTagManager.tsx): Tag Manager itself,
+ * Google Analytics 4 (regional endpoints) and Google Ads conversions. The scripts need no entry: 'strict-dynamic' trusts
+ * scripts that the nonce-carrying loader adds.
+ */
+const googleTagOrigins = gtmId
+  ? ["https://*.googletagmanager.com", "https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.g.doubleclick.net", "https://www.google.com"]
+  : [];
+/** Google Ads may measure conversions in a hidden frame; Tag Manager's preview mode is a frame too. */
+const googleTagFrames = gtmId ? ["https://td.doubleclick.net", "https://www.googletagmanager.com"] : [];
+
 /** Origins the browser itself talks to: the Docelix API (public forms), Supabase (blog admin sign-in), analytics. */
 function connectOrigins(isDev: boolean) {
   const api = origin(process.env.NEXT_PUBLIC_DOCELIX_API_URL) ?? (isDev ? "http://localhost:3000" : "https://docelix.onrender.com");
   const supabase = origin(process.env.NEXT_PUBLIC_SUPABASE_URL);
-  return [api, supabase, analyticsOrigin].filter((value): value is string => !!value);
+  return [api, supabase, analyticsOrigin, ...googleTagOrigins].filter((value): value is string => !!value);
 }
 
 export function buildContentSecurityPolicy(nonce: string, isDev = process.env.NODE_ENV === "development") {
@@ -39,7 +50,7 @@ export function buildContentSecurityPolicy(nonce: string, isDev = process.env.NO
     "font-src": ["'self'"],
     // Development also needs the hot-reload websocket.
     "connect-src": ["'self'", ...connectOrigins(isDev), ...(isDev ? ["ws:"] : [])],
-    "frame-src": ["'none'"],
+    "frame-src": googleTagFrames.length ? googleTagFrames : ["'none'"],
     "frame-ancestors": ["'self'"],
     "form-action": ["'self'"],
     "base-uri": ["'self'"],

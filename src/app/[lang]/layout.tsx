@@ -6,7 +6,8 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SignupTracking } from "@/components/SignupTracking";
 import { SiteHeader } from "@/components/SiteHeader";
-import { plausibleDomain, plausibleScriptSrc } from "@/lib/analytics";
+import { GoogleTagManager } from "@/components/GoogleTagManager";
+import { gtmId, plausibleDomain, plausibleScriptSrc } from "@/lib/analytics";
 import { isLocale, locales } from "@/lib/site";
 import { getNonce } from "@/lib/nonce";
 import "../globals.css";
@@ -44,5 +45,5 @@ export default function LocaleLayout({ children, params }: { children: React.Rea
   if (!isLocale(params.lang)) notFound();
   // Every page renders per request so it can carry the CSP nonce (src/middleware.ts); Next adds it to its scripts.
   const nonce = getNonce();
-  return <html className={documentClasses} lang={params.lang}><body className="m-0 bg-white text-brand-ink antialiased"><a className={twSkipLink} href="#main">{params.lang === "de" ? "Zum Inhalt springen" : "Skip to content"}</a><SiteHeader locale={params.lang}/><div id="main">{children}</div><SiteFooter locale={params.lang}/><CookieConsent locale={params.lang}/>{plausibleDomain && <><script defer data-domain={plausibleDomain} src={plausibleScriptSrc} nonce={nonce}/><SignupTracking/></>}</body></html>;
+  return <html className={documentClasses} lang={params.lang}><body className="m-0 bg-white text-brand-ink antialiased"><a className={twSkipLink} href="#main">{params.lang === "de" ? "Zum Inhalt springen" : "Skip to content"}</a><SiteHeader locale={params.lang}/><div id="main">{children}</div><SiteFooter locale={params.lang}/>{gtmId && <GoogleTagManager id={gtmId} nonce={nonce}/>}<CookieConsent locale={params.lang}/>{plausibleDomain && <><script defer data-domain={plausibleDomain} src={plausibleScriptSrc} nonce={nonce}/><SignupTracking/></>}</body></html>;
 }
