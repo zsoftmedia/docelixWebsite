@@ -2,7 +2,7 @@ export const twVatCalculator = "max-w-[1120px]";
 
 export const twVatCalculatorPartBreakdown = [
   "m-0 p-[24px_28px] grid grid-cols-[repeat(3,1fr)] [align-content:center] gap-[13px] [&_div]:min-w-0",
-  "[&_dt]:mb-[7px] [&_dt]:text-[#b9cadd] [&_dt]:text-[.69rem] [&_dd]:m-0 [&_dd]:text-white [&_dd]:text-[.94rem]",
+  "[&_dt]:mb-[7px] [&_dt]:text-[#5f7082] [&_dt]:text-[.69rem] [&_dd]:m-0 [&_dd]:text-brand-navy [&_dd]:text-[.94rem]",
   "[&_dd]:font-[750] [&_dd]:[overflow-wrap:anywhere] down-700:p-[21px] down-700:gap-[12px_8px]",
   "down-700:[&_dt]:text-[.62rem] down-700:[&_dd]:text-[.78rem]",
 ].join(" ");
@@ -14,6 +14,7 @@ export const twVatCalculatorPartChoice = [
   "[&_button.is-active]:bg-white [&_button.is-active]:border-[#dfe7ef]",
   "[&_button.is-active]:[box-shadow:0_2px_7px_rgba(22,50,77,.06)] mb-[19px] flex flex-wrap gap-2",
   "[&_button]:border-[#e3eaf0]",
+  "[&_button]:[transition:color_.2s_ease,_background-color_.2s_ease,_box-shadow_.2s_ease] [&_button:hover]:text-brand-navy [&_button:focus-visible]:[outline:3px_solid_theme(colors.brand.blue)] [&_button:focus-visible]:[outline-offset:2px]",
 ].join(" ");
 
 export const twVatCalculatorPartControls = "mb-[22px] grid grid-cols-[1fr_1fr] gap-[17px] down-700:grid-cols-[1fr] down-700:gap-[13px]";
@@ -34,15 +35,15 @@ export const twVatCalculatorPartPanel = [
 ].join(" ");
 
 export const twVatCalculatorPartResult = [
-  "mt-[25px] grid grid-cols-[.85fr_1.15fr] overflow-hidden text-white bg-brand-navy rounded-[14px]",
+  "mt-[25px] grid grid-cols-[.85fr_1.15fr] overflow-hidden bg-[#f7f9fc] [border:1px_solid_#d6e3f3] rounded-[14px]",
   "down-700:grid-cols-[1fr]",
 ].join(" ");
 
 export const twVatCalculatorPartResultMain = [
   "min-h-[170px] p-[26px] flex flex-col justify-center items-start gap-[7px]",
-  "[background:linear-gradient(135deg,_#0d2f52,_#174c79)] [&_span]:text-[#d4e4f2] [&_span]:text-[.78rem]",
-  "[&_span]:font-bold [&_strong]:text-white [&_strong]:text-[clamp(2rem,_4vw,_2.8rem)]",
-  "[&_strong]:tracking-[-.04em] [&_strong]:leading-[1.1] [&_small]:text-[#bdd0df] [&_small]:text-[.72rem]",
+  "[background:linear-gradient(135deg,_#eaf2ff,_#dde9fb)] [border-right:1px_solid_#d6e3f3] [&_span]:text-[#41566b] [&_span]:text-[.78rem]",
+  "[&_span]:font-bold [&_strong]:text-brand-blue [&_strong]:text-[clamp(2rem,_4vw,_2.8rem)]",
+  "[&_strong]:tracking-[-.04em] [&_strong]:leading-[1.1] [&_small]:text-[#5f7082] [&_small]:text-[.72rem]",
   "down-700:min-h-[145px]",
 ].join(" ");
 
@@ -53,9 +54,10 @@ export const twVatCalculatorPartTabs = [
   "[&_button]:text-[.79rem] [&_button]:font-bold [&_button]:cursor-pointer [&_button.is-active]:text-brand-navy",
   "[&_button.is-active]:bg-white [&_button.is-active]:border-[#dfe7ef]",
   "[&_button.is-active]:[box-shadow:0_2px_7px_rgba(22,50,77,.06)]",
+  "[&_button]:[transition:color_.2s_ease,_background-color_.2s_ease,_box-shadow_.2s_ease] [&_button:hover]:text-brand-navy [&_button:focus-visible]:[outline:3px_solid_theme(colors.brand.blue)] [&_button:focus-visible]:[outline-offset:2px]",
 ].join(" ");
 
-export const twVatCalculatorSection = "[padding-block:78px] [background:linear-gradient(180deg,_#f5f8fc_0%,_#fff_100%)] down-700:[padding-block:60px]";
+export const twVatCalculatorSection = "[background:linear-gradient(180deg,_#f5f8fc_0%,_#fff_100%)]";
 
 export const twVatField = [
   "min-w-0 flex flex-col gap-2 text-[#41596d] text-[.8rem] font-[750] [&_select]:w-full [&_select]:min-h-[52px]",

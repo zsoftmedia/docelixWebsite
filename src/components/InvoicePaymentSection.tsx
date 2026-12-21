@@ -44,11 +44,11 @@ export function InvoicePaymentSection({ locale }: { locale: Locale }) {
   const money = new Intl.NumberFormat(locale === 'de' ? 'de-AT' : 'en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   return (
     <section className={s.section} aria-labelledby="invoice-payment-title">
-      <div className={s.copy}>
+      <div className={s.copy} data-reveal>
         <span className={s.eyebrow}>{c.eyebrow}</span>
         <h2 id="invoice-payment-title">{c.title}</h2>
         <p className={s.description}>{c.description}</p>
-        <ol className={s.steps}>
+        <ol className={s.steps} data-reveal>
           {c.steps.map((step, index) => (
             <li key={step.icon}>
               <span className={s.stepIcon}>
@@ -65,8 +65,8 @@ export function InvoicePaymentSection({ locale }: { locale: Locale }) {
           ))}
         </ol>
       </div>
-      <div className={s.preview}>
-        <ul className={s.invoices} aria-label={c.invoicesLabel}>
+      <div className={s.preview} data-reveal>
+        <ul className={s.invoices} aria-label={c.invoicesLabel} data-reveal-group>
           {invoices.map((invoice) => (
             <li key={invoice.number}>
               <span className={s.avatar} aria-hidden="true">

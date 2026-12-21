@@ -1,9 +1,7 @@
 import {
   twButton,
-  twButtonVariantGhostLight,
-  twButtonVariantLight,
+  twButtonVariantSecondary,
   twEyebrow,
-  twEyebrowVariantLight,
   twSectionShell,
 } from "@/styles/shared";
 import type { Metadata } from "next";
@@ -77,7 +75,7 @@ export default async function TaxAdvisorsPage({
 
   return (
     <main>
-      <section className={`${twSectionShell} pb-8 pt-16 md:pt-24`}>
+      <section className={`${twSectionShell} pb-8 pt-[var(--space-page-top)]`}>
         <span className={twEyebrow}>{t.hero.eyebrow}</span>
         <h1 className="mb-4 mt-3 max-w-3xl text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] text-brand-navy">
           {t.hero.title}
@@ -142,24 +140,24 @@ export default async function TaxAdvisorsPage({
         )}
       </section>
 
-      <section className={`${twSectionShell} pb-24`}>
-        <div className="grid gap-6 rounded-[var(--radius)] bg-brand-navy p-8 md:grid-cols-[1fr_auto] md:items-center md:p-16">
+      <section className={`${twSectionShell} pb-[var(--space-page-end)]`}>
+        <div className="grid gap-6 rounded-[var(--radius)] border border-solid border-[#f1ddd2] bg-[linear-gradient(135deg,#fff1e9_0%,#fff8f4_45%,#f3f7ff_100%)] p-8 md:grid-cols-[1fr_auto] md:items-center md:p-16">
           <div>
-            <span className={`${twEyebrow} ${twEyebrowVariantLight}`}>{t.join.eyebrow}</span>
-            <h2 className="mb-3 mt-3 text-[clamp(1.5rem,2.5vw,2.1rem)] text-white">
+            <span className={twEyebrow}>{t.join.eyebrow}</span>
+            <h2 className="mb-3 mt-3 text-[clamp(1.5rem,2.5vw,2.1rem)] text-brand-navy">
               {t.join.title}
             </h2>
-            <p className="m-0 max-w-2xl text-[#c3d0da]">{t.join.text}</p>
+            <p className="m-0 max-w-2xl text-[#4d6275]">{t.join.text}</p>
           </div>
           <div className="flex flex-col gap-2.5">
             <Link
-              className={`${twButton} ${twButtonVariantLight}`}
+              className={twButton}
               href={`/${locale}/solutions/tax-adviser-collaboration`}
             >
               {t.join.forPractices}
             </Link>
             <Link
-              className={`${twButton} ${twButtonVariantGhostLight}`}
+              className={`${twButton} ${twButtonVariantSecondary}`}
               href={`/${locale}/demo`}
             >
               {t.join.demo}

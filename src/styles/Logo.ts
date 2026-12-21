@@ -8,9 +8,3 @@ export const twLogoVariantImage = [
   "[&.logo--image]:flex-none [&.logo--image_img]:w-full [&.logo--image_img]:h-auto",
   "[&.logo--image_img]:object-contain down-680:[&.logo--image]:w-[118px] down-680:[&.logo--image]:h-[34px]",
 ].join(" ");
-
-export const twLogoVariantInverted = [
-  "logo--inverted [&.logo--inverted]:w-[156px] [&.logo--inverted]:h-auto [&.logo--inverted]:p-[10px_12px]",
-  "[&.logo--inverted]:text-white [&.logo--inverted]:bg-white [&.logo--inverted]:rounded-[9px]",
-  "down-680:[&.logo--inverted]:w-[150px] down-680:[&.logo--inverted]:h-auto",
-].join(" ");

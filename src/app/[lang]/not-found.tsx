@@ -18,7 +18,7 @@ export default function LocaleNotFound() {
   const segment = usePathname().split("/")[1] ?? "";
   const locale = isLocale(segment) ? segment : "de";
   const t = copy[locale];
-  return <main className={`${twSectionShell} pb-24 pt-16 text-center md:pt-24`}>
+  return <main className={`${twSectionShell} pb-[var(--space-page-end)] pt-[var(--space-page-top)] text-center`}>
     <span className={twEyebrow}>{t.eyebrow}</span>
     <h1 className="mx-auto mb-3 mt-3 max-w-2xl text-[clamp(1.8rem,3.5vw,2.8rem)] leading-tight text-brand-navy">{t.title}</h1>
     <p className="mx-auto mb-8 mt-0 max-w-xl text-lg">{t.text}</p>

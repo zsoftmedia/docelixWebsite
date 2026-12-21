@@ -22,6 +22,7 @@ import { solutionData } from "@/lib/content";
 import { solutionImages } from "@/lib/solutionImages";
 import { isLocale, locales, type Locale } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
+import { solutionIcon } from "@/lib/solutionIcons";
 
 const solutionSlugs = ["quotations", "freelancers", "business-owners", "saas-online-sales", "austrian-invoicing", "tax-adviser-collaboration", "finance-teams"] as const;
 
@@ -45,7 +46,7 @@ export default function SolutionsPage({ params }: { params: { lang: string } }) 
       <div className={twSolutionsShowcase}>{solutionSlugs.map((slug, index) => {
         const [eyebrow, title, text] = solutionData[locale][slug];
         const imageAlt = de ? `${title}: Menschen bei der Arbeit` : `${title}: people at work`;
-        return <Link className={twSolutionShowcaseCard} href={`/${locale}/solutions/${slug}`} key={slug}><div className={twSolutionShowcaseImage}><Image src={solutionImages[slug]} alt={imageAlt} fill sizes="(max-width: 760px) 100vw, 50vw" priority={index < 2}/><span className={twAudienceSymbol}>{["↗", "⌁", "◉", "◎", "◇", "◌", "◍"][index]}</span></div><div className={twSolutionShowcaseCopy}><small className={twEyebrow}>{eyebrow}</small><h3>{title}</h3><p>{text}</p><span>{de ? "Lösung ansehen" : "Explore solution"}<Icon name="arrow" size={16}/></span></div></Link>;
+        return <Link className={twSolutionShowcaseCard} href={`/${locale}/solutions/${slug}`} key={slug}><div className={twSolutionShowcaseImage}><Image src={solutionImages[slug]} alt={imageAlt} fill sizes="(max-width: 760px) 100vw, 50vw" priority={index < 2}/><span className={twAudienceSymbol} aria-hidden="true"><Icon name={solutionIcon(slug)} size={21}/></span></div><div className={twSolutionShowcaseCopy}><small className={twEyebrow}>{eyebrow}</small><h3>{title}</h3><p>{text}</p><span>{de ? "Lösung ansehen" : "Explore solution"}<Icon name="arrow" size={16}/></span></div></Link>;
       })}</div>
     </section>
     <FinalCTA locale={locale}/>

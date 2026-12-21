@@ -1,9 +1,9 @@
 const styles = {
   section: [
-    "w-[min(1280px,_calc(100%_-_160px))] m-[96px_auto] grid grid-cols-[minmax(0,_28fr)_minmax(0,_31fr)]",
+    "w-[min(1280px,_calc(100%_-_160px))] mx-auto [margin-block:var(--space-section)] grid grid-cols-[minmax(0,_28fr)_minmax(0,_31fr)]",
     "gap-x-[100px] items-start text-[#132d40] down-1279:w-[calc(100%_-_64px)] down-1279:gap-x-[48px]",
     "down-960:grid-cols-[1fr] down-960:w-[min(700px,_calc(100%_-_48px))] down-960:gap-10",
-    "down-960:[margin-block:64px] down-540:w-[calc(100%_-_32px)] down-540:[margin-block:48px] down-540:gap-8",
+    "down-540:w-[calc(100%_-_32px)] down-540:gap-8",
   ].join(" "),
   eyebrow: "block text-[12px] leading-[1.4] font-bold",
   copy: [
@@ -15,7 +15,7 @@ const styles = {
     "down-960:[&_.InvoicePaymentSection-description]:mt-6 down-540:[&_h2]:text-[34px] down-540:[&_h2]:mt-[18px]",
   ].join(" "),
   steps: [
-    "list-none m-[28px_0_0] p-0 [&_li]:grid [&_li]:grid-cols-[52px_minmax(0,_1fr)_38px] [&_li]:items-start",
+    "steps-progress list-none m-[28px_0_0] p-0 [&_li]:grid [&_li]:grid-cols-[52px_minmax(0,_1fr)_38px] [&_li]:items-start",
     "[&_li]:gap-6 [&_li]:p-[20px_0] [&_li]:[border-bottom:1px_solid_#d9dfe2] [&_li:first-child]:pt-3.5",
     "[&_li:last-child]:[border-bottom:0] [&_li:last-child]:pb-0 [&_h3]:m-[2px_0_4px] [&_h3]:text-[21px]",
     "[&_h3]:font-bold [&_h3]:tracking-[0] [&_h3]:leading-[1.2] [&_p]:max-w-[315px] [&_p]:m-0 [&_p]:text-[14px]",
@@ -54,9 +54,9 @@ const styles = {
   open: "text-[#1c3e5e] bg-[#dce7f5]",
   overdue: "text-[#ba4012] bg-[#ffe7dc]",
   note: [
-    "mt-7 p-[30px_28px_20px] rounded-[24px] bg-[#142c3f] [color:white] [&_h3]:m-[30px_0_10px] [&_h3]:text-[24px]",
+    "mt-7 p-[30px_28px_24px] rounded-[24px] bg-white [border:1px_solid_#dfe6ee] text-brand-navy [&_h3]:m-[24px_0_10px] [&_h3]:text-[24px]",
     "[&_h3]:leading-[1.2] [&_h3]:font-bold [&_h3]:tracking-[-0.015em] [&_p]:max-w-[410px] [&_p]:m-0",
-    "[&_p]:text-[14px] [&_p]:leading-[1.6] [&_p]:text-[#b9c6cf] down-540:mt-5 down-540:p-[24px_20px]",
+    "[&_p]:text-[14px] [&_p]:leading-[1.6] [&_p]:text-[#5d6b78] down-540:mt-5 down-540:p-[24px_20px]",
     "down-540:rounded-[20px] down-540:[&_h3]:text-[22px] down-540:[&_h3]:mt-6",
   ].join(" "),
   noteIcon: "grid [place-items:center] w-11 h-11 rounded-[50%] bg-[#ef6024] [color:white]",

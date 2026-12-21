@@ -1,4 +1,4 @@
-export type PlanId = 'founder' | 'starter' | 'business' | 'professional' | 'accountant' | 'kassa';
+type PlanId = 'founder' | 'starter' | 'business' | 'professional' | 'accountant' | 'kassa';
 export type BillingInterval = 'monthly' | 'yearly';
 
 export type BillingPlan = {

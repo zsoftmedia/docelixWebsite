@@ -1,6 +1,6 @@
 export const twBlogArticle = "max-w-[1030px]";
 
-export const twBlogArticlePage = "p-[55px_0_110px] bg-[#fbfcfd] down-600:pt-[35px]";
+export const twBlogArticlePage = "pt-[var(--space-page-top)] pb-[var(--space-page-end)] bg-[#fbfcfd]";
 
 export const twBlogArticlePartByline = "mt-[22px] flex justify-center gap-[9px] text-[#748695] text-[.78rem]";
 
@@ -80,9 +80,9 @@ export const twBlogGrid = [
 ].join(" ");
 
 export const twBlogIntro = [
-  "max-w-[1040px] p-[55px_0_52px] [&_h1]:max-w-[820px] [&_h1]:m-[16px_0] [&_h1]:text-brand-navy",
+  "max-w-[1040px] pb-[52px] [&_h1]:max-w-[820px] [&_h1]:m-[16px_0] [&_h1]:text-brand-navy",
   "[&_h1]:text-[clamp(2.7rem,_6vw,_5.6rem)] [&_h1]:leading-[.99] [&_h1]:tracking-[-.055em] [&_p]:max-w-[680px]",
-  "[&_p]:text-brand-muted [&_p]:text-[1.12rem] [&_p]:leading-[1.65] down-600:p-[35px_0]",
+  "[&_p]:text-brand-muted [&_p]:text-[1.12rem] [&_p]:leading-[1.65] down-600:pb-[35px]",
 ].join(" ");
 
-export const twBlogPage = "p-[70px_0_100px] bg-[#fbfcfd] down-600:pt-[35px]";
+export const twBlogPage = "pt-[var(--space-page-top)] pb-[var(--space-page-end)] bg-[#fbfcfd]";

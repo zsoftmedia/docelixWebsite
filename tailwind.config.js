@@ -13,6 +13,8 @@ module.exports = {
           "navy": "#0b2b4a",
           "navy-2": "#103a62",
           "blue": "#175dcc",
+          "primary": "#0b4268",
+          "primary-hover": "#08324f",
           "blue-soft": "#eaf2ff",
           "orange": "#f06431",
           "orange-text": "#d2430f",

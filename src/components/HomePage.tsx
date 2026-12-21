@@ -5,7 +5,6 @@ import {
   twBusinessShowcase,
   twBusinessShowcasePartActions,
   twBusinessShowcasePartContent,
-  twBusinessShowcasePartImage,
   twHero,
   twHeroActions,
   twHeroAssurance,
@@ -14,7 +13,6 @@ import {
   twHomeHero,
   twOperationIcon,
   twOperationsGrid,
-  twOperationsSection,
   twReviewNote,
   twSpotlightCopy,
   twSpotlightGrid,
@@ -37,10 +35,10 @@ import {
 } from "@/styles/shared";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import Image from "next/image";
 import { copy, operationalFeatures } from "@/lib/content";
 import { activeFreeStartupOffer, offerLastDay } from "@/lib/freeStartupOffer";
 import { appRegisterUrl, siteUrl, type Locale } from "@/lib/site";
+import { solutionIcon } from "@/lib/solutionIcons";
 import { AvailabilityBadge } from "./AvailabilityBadge";
 import { FinalCTA } from "./FinalCTA";
 import { Icon } from "./Icon";
@@ -49,6 +47,8 @@ import { VatCalculator } from "./VatCalculator";
 import { InvoicePaymentSection } from "./InvoicePaymentSection";
 import { ToolkitSection } from "./ToolkitSection";
 import { HeroDashboardVisual } from "./HeroDashboardVisual";
+import { CashRegisterShowcaseVisual } from "./CashRegisterShowcaseVisual";
+import { ScrollReveal } from "./ScrollReveal";
 import { InvoiceReviewMockup } from "./ProductMockups";
 
 export function HomePage({ locale }: { locale: Locale }) {
@@ -227,19 +227,8 @@ export function HomePage({ locale }: { locale: Locale }) {
         className={twBusinessShowcase}
         aria-labelledby="business-showcase-title"
       >
-        <div className={twBusinessShowcasePartImage}>
-          <Image
-            src="/images/home/docelix-office-workspace.png"
-            alt={
-              de
-                ? "Unternehmerin arbeitet mit Docelix auf einem Tablet in einem modernen Büro"
-                : "Business owner working with Docelix on a tablet in a modern office"
-            }
-            fill
-            sizes="(max-width: 900px) 100vw, 50vw"
-          />
-        </div>
-        <div className={twBusinessShowcasePartContent}>
+        <CashRegisterShowcaseVisual locale={locale} />
+        <div className={twBusinessShowcasePartContent} data-reveal>
           <span className={twEyebrow}>{c.showcase.eyebrow}</span>
           <h2 id="business-showcase-title">{c.showcase.title}</h2>
           <p>{c.showcase.text}</p>
@@ -272,6 +261,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section
         className={`${twBenefitStrip} ${twSectionShell}`}
         aria-label={locale === "de" ? "Vorteile" : "Benefits"}
+        data-reveal-group
       >
         {c.benefits.map(([title, text], index) => (
           <div key={title}>
@@ -286,14 +276,14 @@ export function HomePage({ locale }: { locale: Locale }) {
 
       <section className={`${twWorkflowSection} ${twSectionBlock}`} id="how-it-works">
         <div className={twSectionShell}>
-          <div className={`${twSectionHeading} ${twSectionHeadingVariantSplit}`}>
+          <div className={`${twSectionHeading} ${twSectionHeadingVariantSplit}`} data-reveal>
             <div>
               <span className={twEyebrow}>{c.workflow.eyebrow}</span>
               <h2>{c.workflow.title}</h2>
             </div>
             <p>{c.workflow.text}</p>
           </div>
-          <ol className={twWorkflowSteps}>
+          <ol className={twWorkflowSteps} data-reveal-group>
             {c.workflow.steps.map((step, index) => (
               <li key={step}>
                 <span>{index + 1}</span>
@@ -307,7 +297,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
       <section className={`${twSpotlightSection} ${twSectionBlock}`}>
         <div className={`${twSectionShell} ${twSpotlightGrid}`}>
-          <div className={twSpotlightCopy}>
+          <div className={twSpotlightCopy} data-reveal>
             <span className={twEyebrow}>{c.spotlight.eyebrow}</span>
             <h2>{c.spotlight.title}</h2>
             <p>{c.spotlight.text}</p>
@@ -331,14 +321,14 @@ export function HomePage({ locale }: { locale: Locale }) {
               <Icon name="arrow" size={18} />
             </Link>
           </div>
-          <div className={twSpotlightVisual}>
+          <div className={twSpotlightVisual} data-reveal>
             <InvoiceReviewMockup locale={locale} />
           </div>
         </div>
       </section>
 
-      <section className={`${twOperationsSection} ${twSectionBlock} ${twSectionShell}`}>
-        <div className={`${twSectionHeading} ${twSectionHeadingVariantSplit}`}>
+      <section className={`${twSectionBlock} ${twSectionShell}`}>
+        <div className={`${twSectionHeading} ${twSectionHeadingVariantSplit}`} data-reveal>
           <div>
             <span className={twEyebrow}>
               {de ? "Operative Funktionen" : "Operational capabilities"}
@@ -355,7 +345,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               : "Every capability links to its workspace and clearly shows whether it is available, in beta, or in development."}
           </p>
         </div>
-        <div className={twOperationsGrid}>
+        <div className={twOperationsGrid} data-reveal>
           {operationalFeatures[locale].map(([slug, title, status], index) => (
             <Link key={`${slug}-${index}`} href={`/${locale}/features/${slug}`}>
               <span className={twOperationIcon}>
@@ -386,7 +376,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <IntegrationPreview locale={locale} />
 
       <section className={`${twSectionBlock} ${twSectionShell}`}>
-        <div className={`${twSectionHeading} ${twSectionHeadingVariantSplit}`}>
+        <div className={`${twSectionHeading} ${twSectionHeadingVariantSplit}`} data-reveal>
           <div>
             <span className={twEyebrow}>{c.audience.eyebrow}</span>
             <h2>{c.audience.title}</h2>
@@ -397,11 +387,11 @@ export function HomePage({ locale }: { locale: Locale }) {
               : "Docelix shapes information and access around the task, from daily operations to professional review."}
           </p>
         </div>
-        <div className={twAudienceGrid}>
-          {c.audience.items.map(([slug, title, text], index) => (
+        <div className={twAudienceGrid} data-reveal>
+          {c.audience.items.map(([slug, title, text]) => (
             <Link href={`/${locale}/solutions/${slug}`} key={slug}>
-              <span className={twAudienceSymbol}>
-                {["↗", "⌁", "◉", "◎", "◇"][index]}
+              <span className={twAudienceSymbol} aria-hidden="true">
+                <Icon name={solutionIcon(slug)} size={21} />
               </span>
               <div>
                 <h3>{title}</h3>
@@ -416,7 +406,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
       <section className={`${twFaq} ${twSectionBlock} ${twSectionShell}`}>
-        <div className={`${twSectionHeading} centered`}>
+        <div className={`${twSectionHeading} centered`} data-reveal>
           <span className={twEyebrow}>{de ? "Produkt-FAQ" : "Product FAQ"}</span>
           <h2>
             {de
@@ -437,6 +427,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
       <FinalCTA locale={locale} />
+      <ScrollReveal />
     </main>
   );
 }

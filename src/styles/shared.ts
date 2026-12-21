@@ -32,20 +32,9 @@ export const twBillingProductPartPrice = [
 
 export const twButton = [
   "button min-h-[48px] p-[0_22px] inline-flex items-center justify-center gap-[9px] [border:0] rounded-[9px]",
-  "text-white bg-brand-blue [box-shadow:0_8px_20px_rgba(23,93,204,.18)] text-[.9rem] font-[750] cursor-pointer",
+  "text-white bg-brand-primary [box-shadow:0_8px_20px_rgba(11,66,104,.2)] text-[.9rem] font-[750] cursor-pointer",
   "[transition:transform_.18s_ease,_background_.18s_ease,_box-shadow_.18s_ease] hover:[transform:translateY(-2px)]",
-  "hover:bg-[#104fad] hover:[box-shadow:0_12px_26px_rgba(23,93,204,.24)]",
-].join(" ");
-
-export const twButtonVariantGhostLight = [
-  "button--ghost-light [&.button--ghost-light]:text-white [&.button--ghost-light]:bg-transparent",
-  "[&.button--ghost-light]:[border:1px_solid_rgba(255,255,255,.3)] [&.button--ghost-light]:shadow-none",
-  "[&.button--ghost-light:hover]:bg-[rgba(255,255,255,.08)] [&.button--ghost-light:hover]:shadow-none",
-].join(" ");
-
-export const twButtonVariantLight = [
-  "button--light [&.button--light]:text-brand-navy [&.button--light]:bg-white [&.button--light]:shadow-none",
-  "[&.button--light:hover]:text-brand-blue [&.button--light:hover]:bg-white",
+  "hover:bg-brand-primary-hover hover:[box-shadow:0_12px_26px_rgba(11,66,104,.26)]",
 ].join(" ");
 
 export const twButtonVariantSecondary = [
@@ -62,15 +51,16 @@ export const twButtonVariantSmall = [
 
 export const twEyebrow = "eyebrow block text-brand-blue text-[.74rem] font-extrabold tracking-[.13em] uppercase";
 
-export const twEyebrowVariantLight = "eyebrow--light [&.eyebrow--light]:text-[#83baff]";
-
 export const twFaq = [
   "[&_.section-heading]:mb-[35px] [&_details]:[border-bottom:1px_solid_theme(colors.brand.line)] [&_summary]:p-[22px_0]",
   "[&_summary]:flex [&_summary]:justify-between [&_summary]:cursor-pointer [&_summary]:text-brand-navy",
   "[&_summary]:text-[.95rem] [&_summary]:font-bold [&_summary]:list-none",
   "[&_summary::-webkit-details-marker]:hidden [&_summary_span]:text-brand-blue [&_summary_span]:text-[1.2rem]",
   "[&_details[open]_summary_span]:[transform:rotate(45deg)] [&_details_p]:max-w-[720px]",
-  "[&_details_p]:m-[-5px_0_22px] [&_details_p]:text-[.85rem]",
+  "[&_details_p]:m-[-5px_0_22px] [&_details_p]:text-[.85rem] [&_summary_span]:[transition:transform_.2s_ease]",
+  "[&_summary_span]:leading-[1] [&_summary]:gap-4 [&_summary]:[transition:color_.2s_ease] [&_summary:hover]:text-brand-blue",
+  "[&_summary:focus-visible]:[outline:3px_solid_theme(colors.brand.blue)] [&_summary:focus-visible]:[outline-offset:4px]",
+  "[&_summary:focus-visible]:rounded-[6px]",
 ].join(" ");
 
 export const twIntegrationStatusNote = [
@@ -79,12 +69,12 @@ export const twIntegrationStatusNote = [
   "[&_p]:m-[5px_0_0] [&_p]:text-[#536c83] [&_p]:text-[.8rem]",
 ].join(" ");
 
-export const twSectionBlock = "[padding-block:112px] down-900:[padding-block:85px] down-680:[padding-block:70px]";
+export const twSectionBlock = "[padding-block:var(--space-section)]";
 
 export const twSectionHeading = [
-  "section-heading mb-[58px] [&_h2]:max-w-[760px] [&_h2]:mt-3.5 [&_h2]:text-brand-navy [&_p]:max-w-[490px]",
+  "section-heading mb-[clamp(32px,4vw,48px)] [&_h2]:max-w-[760px] [&_h2]:mt-3.5 [&_h2]:text-brand-navy [&_p]:max-w-[490px]",
   "[&_p]:m-0 [&.centered]:max-w-[780px] [&.centered]:mx-auto [&.centered]:text-center",
-  "[&.centered_p]:m-[18px_auto_0] down-680:mb-[38px] down-680:[&_h2]:text-[2.25rem]",
+  "[&.centered_p]:m-[18px_auto_0] down-680:[&_h2]:text-[2.25rem]",
 ].join(" ");
 
 export const twSectionHeadingVariantSplit = [

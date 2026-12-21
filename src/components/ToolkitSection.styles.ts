@@ -1,149 +1,186 @@
+import { twEyebrow, twSectionHeading, twSectionHeadingVariantSplit } from "@/styles/shared";
+
+/**
+ * Toolkit bento: one card recipe (white, hairline border, soft shadow, 20px radius),
+ * one icon tile, one header row, and one product preview per card on a light "stage".
+ */
+const cardShadow = "[box-shadow:0_1px_2px_rgba(16,37,59,.04),0_12px_32px_-18px_rgba(16,37,59,.22)]";
+
 const styles = {
-  section: [
-    "w-[min(1280px,_calc(100%_-_160px))] m-[112px_auto] text-[#142d43] [&_.availability]:[border:0]",
-    "[&_.availability]:p-[5px_10px] [&_.availability]:gap-[5px] [&_.availability]:text-[10px]",
-    "[&_.availability]:font-[650] [&_.availability]:tracking-[0] [&_.availability::before]:[content:'']",
-    "[&_.availability::before]:w-[5px] [&_.availability::before]:h-[5px] [&_.availability::before]:rounded-[50%]",
-    "[&_.availability::before]:bg-current [&_.availability--available]:bg-[#dff5e9]",
-    "[&_.availability--available]:text-[#107a54] [&_.availability--beta]:bg-[#dbe7f4]",
-    "[&_.availability--beta]:text-[#1c3e5e] down-1279:w-[calc(100%_-_64px)] down-620:w-[calc(100%_-_32px)]",
-    "down-620:[margin-block:64px]",
-  ].join(" "),
-  heading: [
-    "[&_>_span]:text-[#cf450e] [&_>_span]:text-[12px] [&_>_span]:font-[650] [&_h2]:m-[14px_0_12px]",
-    "[&_h2]:text-[42px] [&_h2]:leading-[1.15] [&_h2]:font-semibold [&_h2]:tracking-[-0.025em] [&_p]:m-0",
-    "[&_p]:text-[16px] [&_p]:leading-[1.5] [&_p]:text-[#617087] down-620:[&_h2]:text-[32px]",
-    "down-620:[&_p]:text-[15px]",
-  ].join(" "),
+  section: "w-[var(--page)] mx-auto [margin-block:var(--space-section)] text-brand-ink [&_.availability]:text-[.66rem]",
+  heading: `${twSectionHeading} ${twSectionHeadingVariantSplit}`,
+  eyebrow: twEyebrow,
+
   grid: [
-    "mt-12 grid grid-cols-[repeat(3,_minmax(0,_1fr))] gap-[22px] items-stretch",
-    "down-1000:grid-cols-[repeat(2,_minmax(0,_1fr))] down-620:mt-8 down-620:grid-cols-[1fr] down-620:gap-[18px]",
+    "grid grid-cols-3 gap-5 items-stretch",
+    "down-1000:grid-cols-2 down-680:grid-cols-1 down-680:gap-4",
   ].join(" "),
+
   card: [
-    "p-7 rounded-[34px] min-w-0 relative [&_h3]:m-0 [&_h3]:font-semibold [&_h3]:tracking-[-0.02em]",
-    "[&_h3]:leading-[1.2] [&_p]:m-[8px_0_0] [&_p]:text-[15px] [&_p]:leading-[1.5] [&_p]:text-[#59667a] down-1279:p-6",
-    "down-620:p-6 down-620:rounded-[26px]",
+    "card-lift relative min-w-0 flex flex-col p-7 rounded-[20px] bg-white",
+    "[border:1px_solid_theme(colors.brand.line)]",
+    cardShadow,
+    "down-1279:p-6 down-680:p-5 down-680:rounded-[18px]",
   ].join(" "),
-  top: "ToolkitSection-top flex items-center justify-between gap-3 mb-6",
-  icon: "ToolkitSection-icon w-11 h-11 shrink-0 rounded-[15px] grid [place-items:center] text-[#ef6024] bg-white",
-  register: [
-    "[&_h3]:m-0 [&_h3]:font-semibold [&_h3]:tracking-[-0.02em] [&_h3]:leading-[1.2] [&_p]:m-[8px_0_0]",
-    "[&_p]:text-[14px] [&_p]:leading-[1.5] [&_p]:text-[#59667a] [grid-column:1/-1] min-h-[126px] p-7",
-    "[border:2px_dashed_#e4cfc1] rounded-[32px] flex items-center gap-[26px] [&_>_.ToolkitSection-icon]:w-[60px]",
-    "[&_>_.ToolkitSection-icon]:h-[60px] [&_>_.ToolkitSection-icon]:bg-[#fff0d1]",
-    "[&_>_.ToolkitSection-icon]:text-[#986000] [&_h3]:text-[25px] [&_>_.ToolkitSection-explore]:whitespace-nowrap",
-    "down-1000:[order:3] down-1000:flex-wrap down-1000:[&_>_.ToolkitSection-explore]:ml-[86px] down-620:gap-[18px]",
-    "down-620:p-6 down-620:rounded-[26px] down-620:items-start down-620:[&_h3]:text-[23px]",
-    "down-620:[&_>_.ToolkitSection-explore]:ml-0 down-620:[&_>_.ToolkitSection-explore]:whitespace-normal",
+
+  cardHeader: "flex items-center justify-between gap-3 mb-5",
+  icon: [
+    "w-10 h-10 shrink-0 grid [place-items:center] rounded-[12px] bg-brand-blue-soft text-brand-blue",
+    "[box-shadow:inset_0_0_0_1px_rgba(23,93,204,.12)]",
   ].join(" "),
-  quotes: [
-    "[grid-column:span_2] [grid-row:span_2] bg-[#fff0e9] flex flex-col min-h-[540px]",
-    "[&_>_.ToolkitSection-explore]:mt-auto [&_>_.ToolkitSection-explore]:pt-7",
-    "[&_>_.ToolkitSection-explore]:self-start down-1000:[grid-column:1/-1] down-1000:[grid-row:auto]",
-    "down-1000:min-h-[480px] down-620:min-h-0",
-  ].join(" "),
-  quoteBody: [
-    "grid grid-cols-[minmax(0,_1fr)_minmax(0,_1fr)] gap-[22px] down-1279:grid-cols-[minmax(0,_1fr)_minmax(0,_1fr)]",
-    "down-1279:gap-5 down-620:grid-cols-[1fr] down-620:gap-6",
-  ].join(" "),
-  quoteCopy: [
-    "[&_h3]:text-[32px] [&_p]:max-w-[325px] down-1279:[&_h3]:text-[28px] down-1000:[&_h3]:text-[32px]",
-    "down-620:[&_p]:max-w-[none] down-620:[&_h3]:text-[29px]",
-  ].join(" "),
-  points: [
-    "list-none p-0 m-[28px_0_0] flex flex-col gap-3 [&_li]:flex [&_li]:items-center [&_li]:gap-2.5",
-    "[&_li]:text-[14px] [&_li]:leading-[1.4] [&_li]:font-[650] [&_li_>_span]:w-[17px] [&_li_>_span]:h-[17px]",
-    "[&_li_>_span]:shrink-0 [&_li_>_span]:rounded-[50%] [&_li_>_span]:[background:white]",
-    "[&_li_>_span]:text-[#16a276] [&_li_>_span]:grid [&_li_>_span]:[place-items:center]",
-  ].join(" "),
-  quoteIllustration: "mt-2 min-w-0 down-620:mt-0",
-  tokens: [
-    "flex items-center gap-2 ml-[-38px] [&_>_span]:min-h-[36px] [&_>_span]:p-[7px_13px]",
-    "[&_>_span]:[border:1px_solid_#ede1d9] [&_>_span]:rounded-full [&_>_span]:[background:white] [&_>_span]:flex",
-    "[&_>_span]:justify-center [&_>_span]:items-center [&_>_span]:gap-1.5 [&_>_span]:text-[11px]",
-    "[&_>_span]:font-[650] [&_>_span]:whitespace-nowrap [&_>_span]:flex-1 [&_>_span:first-child]:[flex:1.4]",
-    "[&_i]:grid [&_i]:[place-items:center] [&_i]:bg-[#dbe7f4] [&_i]:text-[#1c3e5e] [&_i]:w-5 [&_i]:h-5",
-    "[&_i]:rounded-[50%] [&_i]:text-[10px] [&_i]:[font-style:normal] down-1279:ml-0 down-1279:gap-1",
-    "down-1279:[&_>_span]:[padding-inline:8px] down-1279:[&_>_span]:text-[10px] down-620:[&_>_span]:text-[10px]",
-    "down-620:[&_>_span]:min-w-0 down-620:[&_>_span]:whitespace-normal down-620:[&_>_span]:text-center",
-  ].join(" "),
-  connectors: "w-full h-[62px]",
-  quotePreview: "[border:1px_solid_#ede1d9] rounded-[26px] [background:white] p-[22px] down-620:max-w-[400px] down-620:mx-auto",
-  quoteHeading: "flex items-center justify-between gap-2.5 mb-6 text-[15px]",
-  quoteLine: [
-    "flex items-center justify-between gap-2.5 mt-4 text-[13px] [&_>_span]:text-[#617087]",
-    "[&_strong]:whitespace-nowrap",
-  ].join(" "),
-  quoteTotal: [
-    "flex items-center justify-between gap-2.5 [&_>_span]:text-[#617087] mt-[34px] pt-[18px]",
-    "[border-top:1px_solid_#eef0f3] text-[13px] [&_strong]:text-[21px] [&_strong]:whitespace-nowrap",
-  ].join(" "),
-  previewAction: "block text-center mt-5 p-[12px_8px] rounded-full bg-[#142d43] [color:white] text-[12px] font-semibold",
-  explore: [
-    "ToolkitSection-explore inline-flex items-center gap-2 text-[14px] leading-[1.4] font-semibold hover:underline",
-    "hover:[text-underline-offset:4px]",
-  ].join(" "),
+
+  title: "m-0 text-[1.25rem] leading-[1.25] font-bold tracking-[-0.015em] text-brand-ink",
+  titleMedium: "m-0 text-[1.6rem] leading-[1.2] font-bold tracking-[-0.02em] text-brand-ink down-680:text-[1.4rem]",
+  titleLarge: "m-0 text-[2rem] leading-[1.15] font-bold tracking-[-0.025em] text-brand-ink down-1279:text-[1.75rem] down-680:text-[1.5rem]",
+  text: "m-[10px_0_0] text-[.95rem] leading-[1.55] text-brand-muted",
+
+  /** Stretched title link: the whole small card is one target, with a visible focus ring. */
   small: [
-    "min-h-[255px] [&_.ToolkitSection-top]:mb-[18px] [&_h3]:text-[23px] [&_h3_a::after]:[content:'']",
-    "[&_h3_a::after]:absolute [&_h3_a::after]:inset-0 [&_h3_a::after]:rounded-[34px]",
-    "[&_h3_a:focus-visible]:[outline:0] [&_h3_a:focus-visible::after]:[outline:3px_solid_#1595ed]",
-    "[&_h3_a:focus-visible::after]:[outline-offset:3px] down-1279:[&_h3]:text-[21px] down-620:min-h-0",
-    "down-620:[&_h3]:text-[24px] down-620:[&_h3_a::after]:rounded-[26px]",
-    "motion-safe:[transition:box-shadow_0.18s_ease] motion-safe:hover:[box-shadow:0_0_0_2px_#1595ed]",
+    "[&_h3_a]:text-inherit [&_h3_a]:no-underline [&_h3_a::after]:[content:''] [&_h3_a::after]:absolute",
+    "[&_h3_a::after]:inset-0 [&_h3_a::after]:rounded-[inherit] [&_h3_a:focus-visible]:[outline:0]",
+    "[&_h3_a:focus-visible::after]:[outline:3px_solid_theme(colors.brand.blue)]",
+    "[&_h3_a:focus-visible::after]:[outline-offset:3px]",
+    "hover:[border-color:#c5d5ea] [&:hover_.toolkit-more]:text-brand-blue [&:hover_.toolkit-more_svg]:translate-x-[3px]",
   ].join(" "),
-  payments: "bg-white [border:1px_solid_#e8edf1] [&_.ToolkitSection-icon]:bg-[#fff0e9]",
+  more: [
+    "toolkit-more mt-auto pt-5 inline-flex items-center gap-1.5 text-[.875rem] font-semibold text-brand-ink",
+    "[&_svg]:[transition:transform_var(--motion-fast)_var(--ease-out)] motion-reduce:[&_svg]:[transition:none]",
+  ].join(" "),
+  explore: [
+    "mt-6 self-start inline-flex items-center gap-2 text-[.9rem] font-semibold text-brand-blue no-underline",
+    "hover:underline hover:[text-underline-offset:4px] [&_svg]:[transition:transform_var(--motion-fast)_var(--ease-out)]",
+    "hover:[&_svg]:translate-x-[3px] motion-reduce:[&_svg]:[transition:none]",
+  ].join(" "),
+
+  /** Light product surface every preview sits on. */
+  stage: [
+    "m-0 mt-5 p-4 rounded-[14px] list-none",
+    "[background:linear-gradient(180deg,#f6f9fd,#eef3fa)] [border:1px_solid_#e3ebf5]",
+  ].join(" "),
+  stageTitle: "block mb-3 text-[.8rem] font-bold text-brand-ink",
+
   pill: [
-    "ToolkitSection-pill inline-flex items-center justify-center gap-[5px] rounded-full p-[4px_9px] text-[10px]",
-    "leading-[1.3] font-[650] whitespace-nowrap [&::before]:[content:''] [&::before]:w-[5px] [&::before]:h-[5px]",
-    "[&::before]:rounded-[50%] [&::before]:bg-current [&::before]:shrink-0",
+    "inline-flex items-center gap-[5px] w-fit rounded-full p-[3px_9px] text-[.7rem] leading-[1.35] font-semibold whitespace-nowrap",
+    "[&::before]:[content:''] [&::before]:w-[5px] [&::before]:h-[5px] [&::before]:rounded-full [&::before]:bg-current",
   ].join(" "),
-  green: "text-[#107a54] bg-[#dff5e9]",
-  orange: "text-[#b44213] bg-[#ffe5d9]",
-  blue: "text-[#1c3e5e] bg-[#dbe7f4]",
-  review: "text-[#bf4511] bg-[#fff0e9] p-[8px_12px]",
-  paymentRows: [
-    "list-none p-0 m-[20px_0_0] flex flex-col gap-1.5 [&_li]:flex [&_li]:items-center [&_li]:gap-3",
-    "[&_li]:p-[7px_12px] [&_li]:bg-[#f6f7f9] [&_li]:rounded-[12px] [&_li]:text-[11px]",
-    "[&_li_>_span:nth-child(2)]:text-[#617087] [&_.ToolkitSection-pill]:ml-auto [&_.ToolkitSection-pill]:text-[9px]",
+  green: "text-[#0b715a] bg-[#e4f5ef]",
+  orange: "text-[#b04310] bg-[#fff0e7]",
+  blue: "text-brand-blue bg-brand-blue-soft",
+
+  row: [
+    "flex items-center justify-between gap-3 p-[10px_12px] rounded-[10px] bg-white",
+    "[box-shadow:0_1px_2px_rgba(16,37,59,.06)] [border:1px_solid_#e8eef5]",
   ].join(" "),
-  incoming: "bg-[#dce7f4]",
-  capture: "mt-[22px] p-[13px_16px] min-h-[56px] rounded-[15px] bg-white flex items-center justify-between gap-5",
-  skeleton: "flex flex-col gap-2 [&_i]:w-[105px] [&_i]:h-1.5 [&_i]:rounded-full [&_i]:bg-[#dce1e8] [&_i:last-child]:w-[72px]",
+  rowMain: [
+    "min-w-0 flex flex-col gap-1 [&_strong]:text-[.82rem] [&_strong]:font-semibold [&_strong]:text-brand-ink",
+    "[&_strong]:truncate [&_>_span:not([class])]:text-[.75rem] [&_>_span:not([class])]:text-brand-muted",
+  ].join(" "),
+  rowEnd: "shrink-0 flex flex-col items-end gap-1 [&_strong]:text-[.82rem] [&_strong]:font-semibold [&_strong]:tabular-nums",
+
+  /* Quotes & invoices: copy | document preview */
+  quotes: [
+    "[grid-column:span_2] grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-8 items-stretch",
+    "down-1000:[grid-column:1/-1] down-680:grid-cols-1 down-680:gap-0",
+  ].join(" "),
+  quoteCopy: "flex flex-col min-w-0",
+  points: [
+    "list-none p-0 m-[22px_0_0] flex flex-col gap-2.5 [&_li]:flex [&_li]:items-center [&_li]:gap-2.5",
+    "[&_li]:text-[.9rem] [&_li]:leading-[1.4] [&_li]:font-semibold [&_li]:text-brand-ink",
+  ].join(" "),
+  check: "w-5 h-5 shrink-0 grid [place-items:center] rounded-full bg-[#e4f5ef] text-brand-green",
+  quoteStage: [
+    "mt-0 p-8 flex flex-col items-center justify-center gap-5 down-1279:p-5 down-680:mt-6 down-680:p-4",
+    "[background:radial-gradient(circle,#d6e2f1_1px,transparent_1.4px)_0_0/18px_18px,linear-gradient(180deg,#f6f9fd,#eef3fa)]",
+  ].join(" "),
+  /** A second sheet peeks out behind the quote, so the preview reads as a document stack. */
+  docWrap: "relative w-full max-w-[340px]",
+  docSheet: [
+    "absolute inset-0 rounded-[12px] bg-white [border:1px_solid_#e3ebf5] [transform:translate(10px,10px)_rotate(2.5deg)]",
+    "[box-shadow:0_10px_30px_-18px_rgba(16,37,59,.3)] down-680:hidden",
+  ].join(" "),
+  sent: [
+    "relative w-full max-w-[340px] flex items-center gap-3 p-[11px_14px] rounded-[12px] bg-white",
+    "[border:1px_solid_#e3ebf5] [box-shadow:0_8px_24px_-16px_rgba(16,37,59,.3)]",
+    "[&_div]:min-w-0 [&_div]:flex [&_div]:flex-col [&_strong]:text-[.8rem] [&_strong]:font-semibold [&_strong]:text-brand-ink",
+    "[&_div_span]:text-[.74rem] [&_div_span]:text-brand-muted",
+  ].join(" "),
+  sentIcon: "w-8 h-8 shrink-0 grid [place-items:center] rounded-full bg-[#e4f5ef] text-brand-green",
+  doc: [
+    "relative w-full p-5 rounded-[12px] bg-white [border:1px_solid_#e3ebf5]",
+    "[box-shadow:0_2px_4px_rgba(16,37,59,.04),0_18px_40px_-20px_rgba(16,37,59,.3)]",
+  ].join(" "),
+  docHeader: [
+    "flex items-start justify-between gap-3 pb-4 mb-1 [border-bottom:1px_solid_#eef2f7]",
+    "[&_div]:flex [&_div]:flex-col [&_div]:gap-1 [&_strong]:text-[.95rem] [&_strong]:text-brand-ink",
+    "[&_div_span]:text-[.78rem] [&_div_span]:text-brand-muted",
+  ].join(" "),
+  docLine: [
+    "flex items-center justify-between gap-3 py-2.5 text-[.82rem] [&_span]:text-brand-muted",
+    "[&_strong]:font-semibold [&_strong]:tabular-nums [&_strong]:whitespace-nowrap",
+  ].join(" "),
+  docTotal: [
+    "flex items-center justify-between gap-3 mt-1 pt-3.5 [border-top:1px_solid_#eef2f7] text-[.8rem]",
+    "[&_span]:text-brand-muted [&_strong]:text-[1.2rem] [&_strong]:tabular-nums [&_strong]:whitespace-nowrap",
+  ].join(" "),
+  docAction: [
+    "mt-4 flex items-center justify-center gap-1.5 p-[10px_12px] rounded-[10px] bg-brand-primary text-white",
+    "text-[.8rem] font-semibold",
+  ].join(" "),
+
+  /* Payments & reminders */
+  rows: "p-2.5 flex flex-col gap-2",
+
+  /* Incoming invoices */
+  capture: "p-3",
+  fileRow: [
+    "flex items-center gap-2.5 p-[9px_10px] rounded-[10px] bg-white [border:1px_solid_#e8eef5]",
+    "[&_strong]:min-w-0 [&_strong]:flex-1 [&_strong]:truncate [&_strong]:text-[.8rem] [&_strong]:font-semibold",
+  ].join(" "),
+  fileIcon: "w-7 h-7 shrink-0 grid [place-items:center] rounded-[8px] bg-[#fff0e7] text-[#b04310]",
+  fields: [
+    "m-[10px_0_0] grid grid-cols-2 gap-2 [&_div]:p-[8px_10px] [&_div]:rounded-[10px] [&_div]:bg-white",
+    "[&_div]:[border:1px_dashed_#c9d8ec] [&_dt]:text-[.7rem] [&_dt]:text-brand-muted [&_dd]:m-[2px_0_0]",
+    "[&_dd]:text-[.8rem] [&_dd]:font-semibold [&_dd]:truncate [&_dd]:tabular-nums",
+  ].join(" "),
+
+  /* Banking & accounting: copy | transactions */
   banking: [
-    "[grid-column:span_2] min-h-[280px] [background:linear-gradient(120deg,_#204767,_#132b40)] [color:white]",
-    "overflow-hidden [&_h3]:text-[29px] [&_p]:text-[#b9cbd9] [&_p]:text-[14px] [&_.ToolkitSection-explore]:mt-[30px]",
-    "down-1279:[&_h3]:text-[26px] down-1279:[&_p]:text-[13px] down-1000:[grid-column:1/-1] down-1000:[order:1]",
-    "down-620:[&_h3]:text-[29px] down-620:[&_p]:text-[15px]",
+    "[grid-column:span_2] grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-8 items-start",
+    "down-1000:[grid-column:1/-1] down-680:grid-cols-1 down-680:gap-0",
   ].join(" "),
-  bankCopy: "w-[49%] down-620:w-full",
-  bankTop: "flex items-center gap-3.5 mb-7 [&_.ToolkitSection-icon]:[color:white] [&_.ToolkitSection-icon]:bg-[#ffffff20]",
-  transactions: [
-    "absolute w-[43%] right-[30px] top-10 p-[22px_18px] [border:1px_solid_#d9dfe7] rounded-[26px] [background:white]",
-    "text-[#142d43] down-1279:right-[22px] down-1279:w-[44%] down-1279:p-[18px_14px] down-620:relative",
-    "down-620:w-full down-620:top-auto down-620:right-auto down-620:mt-7 down-620:p-[22px]",
-  ].join(" "),
-  transactionHeading: "flex items-center justify-between gap-2 mb-3.5 text-[14px]",
-  transaction: [
-    "p-3 rounded-[16px] bg-[#f6f7f9] mt-2 [&_>_div]:flex [&_>_div]:items-start [&_>_div]:justify-between",
-    "[&_>_div]:gap-2 [&_>_div]:text-[12px] [&_>_div]:leading-[1.4] [&_b]:font-semibold [&_b]:whitespace-nowrap",
-    "[&_.ToolkitSection-pill]:mt-1.5 [&_.ToolkitSection-pill]:text-[9px] down-1279:[&_>_div]:flex-wrap",
-    "down-620:[&_>_div]:flex-nowrap",
-  ].join(" "),
-  teams: "bg-[#fff0e9] down-1000:[order:2] down-1000:[grid-column:1/-1]",
-  teamPreview: [
-    "flex items-center gap-3 mt-8 flex-wrap [&_>_.ToolkitSection-pill]:whitespace-normal",
-    "[&_>_.ToolkitSection-pill]:text-[9px]",
-  ].join(" "),
+  splitCopy: "flex flex-col min-w-0",
+  bankStage: "mt-0 self-center down-680:mt-6",
+  transactions: "list-none m-0 p-0 flex flex-col gap-2",
+  amountIn: "shrink-0 text-[.82rem] font-semibold tabular-nums whitespace-nowrap text-brand-green",
+  amountOut: "shrink-0 text-[.82rem] font-semibold tabular-nums whitespace-nowrap text-brand-ink",
+
+  /* Teams, approvals & email */
+  teamStage: "flex flex-col items-start gap-3",
+  teamRow: "flex items-center gap-3",
   avatars: [
-    "flex pl-0 [&_>_span]:w-[39px] [&_>_span]:h-[39px] [&_>_span]:[border:3px_solid_white] [&_>_span]:rounded-[50%]",
-    "[&_>_span]:bg-[#dce7f4] [&_>_span]:text-[#1c3e5e] [&_>_span]:grid [&_>_span]:[place-items:center]",
-    "[&_>_span]:text-[11px] [&_>_span]:ml-[-9px] [&_>_span:first-child]:ml-0 [&_>_span:nth-child(2)]:bg-[#fff0e9]",
-    "[&_>_span:nth-child(2)]:text-[#bf4511] [&_>_span:nth-child(3)]:bg-[#dff5e9]",
-    "[&_>_span:nth-child(3)]:text-[#107a54]",
+    "flex [&_span]:w-9 [&_span]:h-9 [&_span]:grid [&_span]:[place-items:center] [&_span]:rounded-full",
+    "[&_span]:[border:2px_solid_white] [&_span]:text-[.7rem] [&_span]:font-bold [&_span+span]:-ml-2",
+    "[&_span:nth-child(1)]:bg-brand-blue-soft [&_span:nth-child(1)]:text-brand-blue",
+    "[&_span:nth-child(2)]:bg-[#fff0e7] [&_span:nth-child(2)]:text-[#b04310]",
+    "[&_span:nth-child(3)]:bg-[#e4f5ef] [&_span:nth-child(3)]:text-[#0b715a]",
   ].join(" "),
-  registerCopy: [
-    "flex-1 min-w-0 [&_>_div]:flex [&_>_div]:items-center [&_>_div]:gap-2.5 [&_>_div]:flex-wrap",
-    "down-620:[flex-basis:calc(100%_-_78px)] down-620:[&_>_div]:gap-2",
+  members: "text-[.8rem] font-semibold text-brand-ink",
+
+  /* Austrian cash register: copy | signed receipt */
+  register: [
+    "[grid-column:span_2] grid grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-8 items-start",
+    "down-1000:[grid-column:auto] down-1000:grid-cols-1 down-1000:gap-0 down-1000:items-start",
+    "down-680:[grid-column:auto]",
+  ].join(" "),
+  receiptStage: "mt-0 self-center p-6 grid [place-items:center] down-1000:mt-6 down-1000:p-4 down-1000:self-stretch",
+  receipt: [
+    "w-full max-w-[300px] p-[16px_18px] bg-white [border:1px_solid_#e3ebf5] rounded-[10px]",
+    "[box-shadow:0_2px_4px_rgba(16,37,59,.04),0_18px_40px_-20px_rgba(16,37,59,.3)]",
+    "[mask:radial-gradient(circle_at_6px_100%,transparent_5px,#000_5.5px)_-6px_0/12px_100%_repeat-x]",
+  ].join(" "),
+  receiptHeader: [
+    "flex items-center justify-between gap-3 pb-3 mb-1 [border-bottom:1px_dashed_#d6e0ec]",
+    "[&_strong]:text-[.85rem] [&_strong]:text-brand-ink",
   ].join(" "),
 } as const;
 

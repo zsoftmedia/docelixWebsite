@@ -27,7 +27,7 @@ export const twExtractPanel = [
   "[&_label_>_div]:justify-between [&_label_>_div]:[border:1px_solid_#dce4e9] [&_label_>_div]:rounded-[6px]",
   "[&_label_>_div]:text-[#31495d] [&_label_>_div]:text-[.58rem] [&_label_svg]:text-brand-green [&_button]:w-full",
   "[&_button]:h-[38px] [&_button]:mt-4 [&_button]:flex [&_button]:items-center [&_button]:justify-center",
-  "[&_button]:gap-[7px] [&_button]:text-white [&_button]:bg-brand-blue [&_button]:[border:0]",
+  "[&_button]:gap-[7px] [&_button]:text-white [&_button]:bg-brand-primary [&_button]:[border:0]",
   "[&_button]:rounded-[7px] [&_button]:text-[.58rem] [&_button]:font-bold",
 ].join(" ");
 
@@ -98,9 +98,9 @@ export const twVisualKicker = [
 
 export const twVisualSidebar = [
   "visual-sidebar [&.visual-sidebar]:pt-[25px] [&.visual-sidebar]:flex [&.visual-sidebar]:items-center",
-  "[&.visual-sidebar]:flex-col [&.visual-sidebar]:gap-4 [&.visual-sidebar]:bg-brand-navy",
-  "[&.visual-sidebar_i]:w-[25px] [&.visual-sidebar_i]:h-1.5 [&.visual-sidebar_i]:bg-[rgba(255,255,255,.2)]",
-  "[&.visual-sidebar_i]:rounded-[5px] [&.visual-sidebar_i:first-child]:bg-[#77b3ff]",
+  "[&.visual-sidebar]:flex-col [&.visual-sidebar]:gap-4 [&.visual-sidebar]:bg-[#f3f6fa] [&.visual-sidebar]:[border-right:1px_solid_theme(colors.brand.line)]",
+  "[&.visual-sidebar_i]:w-[25px] [&.visual-sidebar_i]:h-1.5 [&.visual-sidebar_i]:bg-[#d5dee8]",
+  "[&.visual-sidebar_i]:rounded-[5px] [&.visual-sidebar_i:first-child]:bg-brand-blue",
 ].join(" ");
 
 export const twVisualTable = [
@@ -119,6 +119,6 @@ export const twVisualTop = [
   "[&.visual-top]:gap-3 [&.visual-top]:text-[#6f8291] [&.visual-top]:bg-white",
   "[&.visual-top]:[border-bottom:1px_solid_theme(colors.brand.line)] [&.visual-top]:text-[.63rem] [&.visual-top]:font-[650]",
   "[&.visual-top_.mini-logo]:w-[26px] [&.visual-top_.mini-logo]:h-[26px] [&.visual-top_.mini-logo]:m-0",
-  "[&.visual-top_.mini-logo]:text-white [&.visual-top_.mini-logo]:bg-brand-navy [&.visual-top_i]:ml-auto",
+  "[&.visual-top_.mini-logo]:text-white [&.visual-top_.mini-logo]:bg-brand-blue [&.visual-top_i]:ml-auto",
   "[&.visual-top_i]:[font-style:normal] [&.visual-top_i]:tracking-[3px]",
 ].join(" ");

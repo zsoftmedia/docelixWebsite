@@ -31,8 +31,8 @@ export const twDetailProcess = [
 ].join(" ");
 
 export const twDetailVisual = [
-  "max-w-[1000px] p-[20px_0_100px] [&_.feature-visual]:min-h-[560px] [&_.invoice-mockup]:min-h-[560px]",
-  "[&_.visual-body]:min-h-[510px] down-680:pb-[70px] down-680:overflow-hidden",
+  "max-w-[1000px] pt-5 pb-[var(--space-page-end)] [&_.feature-visual]:min-h-[560px] [&_.invoice-mockup]:min-h-[560px]",
+  "[&_.visual-body]:min-h-[510px] down-680:overflow-hidden",
   "down-680:[&_.feature-visual]:min-h-[380px] down-680:[&_.visual-body]:min-h-[330px]",
   "down-680:[&_.invoice-mockup]:w-[760px] down-680:[&_.invoice-mockup]:min-h-[520px]",
 ].join(" ");
@@ -41,9 +41,9 @@ export const twEvidenceNote = "mt-[22px] p-[20px_25px] bg-brand-warm rounded-[9p
 
 export const twFeatureKicker = "flex flex-wrap items-center justify-start gap-3";
 
-export const twFeatureStories = "p-[34px_0_110px]";
+export const twFeatureStories = "pt-[34px] pb-[var(--space-page-end)]";
 
-export const twFeatureStory = "p-[80px_0] bg-white [&:nth-child(even)]:bg-[#f6f9fb] down-900:p-[65px_0]";
+export const twFeatureStory = "[padding-block:var(--space-section)] bg-white [&:nth-child(even)]:bg-[#f6f9fb]";
 
 export const twFeatureStoryVariantReverse = [
   "feature-story--reverse [&.feature-story--reverse_.feature-story-image]:[order:2]",
@@ -80,9 +80,9 @@ export const twHumanNote = [
 ].join(" ");
 
 export const twPageHero = [
-  "max-w-[930px] pt-[120px] pb-[70px] text-center [&_h1]:m-[17px_auto_22px] [&_h1]:text-brand-navy",
+  "max-w-[930px] pt-[var(--space-page-top)] pb-[clamp(36px,4.5vw,56px)] text-center [&_h1]:m-[17px_auto_22px] [&_h1]:text-brand-navy",
   "[&_h1]:text-[clamp(2.8rem,5vw,4.7rem)] [&_>_p]:max-w-[710px] [&_>_p]:mx-auto [&_>_p]:text-[1.05rem]",
-  "down-680:pt-20 down-680:[&_h1]:text-[2.65rem]",
+  "down-680:[&_h1]:text-[2.65rem]",
 ].join(" ");
 
 export const twPageHeroActions = [

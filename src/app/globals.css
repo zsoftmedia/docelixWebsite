@@ -1,2 +1,164 @@
 @tailwind base;
 @tailwind utilities;
+
+/*
+ * Vertical rhythm, one place for the whole site.
+ * --space-section: padding/margin of a content section (was 112px desktop / 85px / 70px).
+ * --space-page-top: first block of a page below the header (was 85–120px).
+ * --space-page-end: last block of a page before the footer (was 100–130px).
+ */
+:root {
+  --space-section: clamp(56px, 6vw, 84px);
+  --space-page-top: clamp(40px, 5vw, 72px);
+  --space-page-end: clamp(56px, 6vw, 84px);
+}
+
+/* Motion tokens shared by the homepage animations. */
+:root {
+  --motion-fast: 200ms;
+  --motion-base: 400ms;
+  --motion-slow: 600ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes enter-up {
+  from { opacity: 0; translate: 0 14px; }
+}
+/* Movement only: the headline and LCP image stay visible from the first paint. */
+@keyframes enter-shift {
+  from { translate: 0 14px; }
+}
+@keyframes card-in {
+  from { opacity: 0; scale: 0.94; }
+}
+@keyframes card-float {
+  50% { translate: 0 -7px; }
+}
+@keyframes value-pop {
+  from { opacity: 0.35; translate: 0 4px; }
+}
+@keyframes line-flow {
+  to { stroke-dashoffset: 18; }
+}
+/* Connection lines in the homepage integrations hub drift slowly towards Docelix. */
+@media (prefers-reduced-motion: no-preference) {
+  .integration-flow { animation: line-flow 1.6s linear infinite; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+/*
+ * Scroll reveal: ScrollReveal arms an element (.reveal-armed) only after the visitor scrolls
+ * and only while it is still below the viewport. Without JS, before any scroll, and in
+ * full-page captures everything stays visible.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal].reveal-armed:not(.is-revealed),
+  [data-reveal-group].reveal-armed:not(.is-revealed) > * {
+    opacity: 0;
+    translate: 0 18px;
+    transition: none;
+  }
+  [data-reveal],
+  [data-reveal-group] > * {
+    transition:
+      opacity var(--motion-slow) var(--ease-out) var(--reveal-delay, 0ms),
+      translate var(--motion-slow) var(--ease-out) var(--reveal-delay, 0ms),
+      transform var(--motion-fast) var(--ease-out),
+      box-shadow var(--motion-fast) var(--ease-out),
+      background-color var(--motion-fast) ease;
+  }
+  [data-reveal-group] > :nth-child(2) { --reveal-delay: 70ms; }
+  [data-reveal-group] > :nth-child(3) { --reveal-delay: 140ms; }
+  [data-reveal-group] > :nth-child(4) { --reveal-delay: 210ms; }
+  [data-reveal-group] > :nth-child(5) { --reveal-delay: 280ms; }
+  [data-reveal-group] > :nth-child(n + 6) { --reveal-delay: 340ms; }
+
+  /* Hero entrance */
+  .hero-enter > * { animation: enter-up var(--motion-slow) var(--ease-out) both; }
+  .hero-enter > h1,
+  .hero-enter > p:not(.hero-offer-note) { animation-name: enter-shift; }
+  .hero-enter > :nth-child(2) { animation-delay: 60ms; }
+  .hero-enter > :nth-child(3) { animation-delay: 120ms; }
+  .hero-enter > :nth-child(4) { animation-delay: 180ms; }
+  .hero-enter > :nth-child(5) { animation-delay: 220ms; }
+  .hero-enter > :nth-child(6) { animation-delay: 260ms; }
+  .hero-visual-enter { animation: enter-shift 600ms var(--ease-out) 150ms both; }
+  .hero-float { animation: card-in 500ms var(--ease-out) var(--card-delay, 450ms) both; }
+
+  /* Media reveal: a slight settle of the image inside its frame. */
+  .media-reveal img { transition: scale 600ms var(--ease-out), opacity 600ms var(--ease-out); }
+  .media-reveal.reveal-armed:not(.is-revealed) img { scale: 1.05; opacity: 0.6; transition: none; }
+
+  /* Timeline lines draw in when their list is revealed. */
+  .steps-progress > li:not(:last-child)::after,
+  .workflow-progress i { transition: scale 600ms var(--ease-out) var(--line-delay, 250ms); }
+  .steps-progress > li:nth-child(2)::after,
+  .workflow-progress li:nth-child(2) i { --line-delay: 400ms; }
+  .workflow-progress li:nth-child(3) i { --line-delay: 550ms; }
+  .workflow-progress li:nth-child(4) i { --line-delay: 700ms; }
+  .steps-progress.reveal-armed:not(.is-revealed) > li::after { scale: 1 0; transition: none; }
+  .workflow-progress.reveal-armed:not(.is-revealed) i { scale: 0 1; transition: none; }
+
+  .value-pop { animation: value-pop 240ms var(--ease-out); }
+  details[open] > summary ~ * { animation: fade-in 240ms var(--ease-out); }
+}
+
+/* Gentle float for the hero cards on wide screens only. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1101px) {
+  .hero-float {
+    animation:
+      card-in 500ms var(--ease-out) var(--card-delay, 450ms) both,
+      card-float 7s ease-in-out calc(var(--card-delay, 450ms) + 600ms) infinite;
+  }
+}
+
+/* Card elevation on hover, only for real pointers. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 48px rgba(17, 49, 75, 0.12);
+  }
+}
+
+/* Vertical progress line between the invoice-to-payment steps. */
+.steps-progress { --step-icon: 54px; }
+.steps-progress > li { position: relative; --step-pt: 20px; }
+.steps-progress > li:first-child { --step-pt: 14px; }
+.steps-progress > li > :first-child { position: relative; z-index: 1; }
+.steps-progress > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 25px;
+  width: 2px;
+  top: calc(var(--step-pt) + var(--step-icon) + 6px);
+  bottom: -14px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ef6024, rgba(23, 93, 204, 0.55));
+  transform-origin: top;
+}
+@media (max-width: 540px) {
+  .steps-progress { --step-icon: 48px; }
+  .steps-progress > li:not(:last-child)::after { left: 22px; }
+}
+
+/* Horizontal workflow line, vertical below 900px. */
+.workflow-progress i {
+  transform-origin: left center;
+  background: linear-gradient(90deg, #175dcc, #bcd0ea) !important;
+}
+@media (max-width: 900px) {
+  .workflow-progress i {
+    transform-origin: top center;
+    background: linear-gradient(180deg, #175dcc, #bcd0ea) !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
+  .workflow-progress.reveal-armed:not(.is-revealed) i { scale: 1 0; }
+}
+
+@media print {
+  [data-reveal],
+  [data-reveal-group] > * { opacity: 1 !important; translate: none !important; }
+}

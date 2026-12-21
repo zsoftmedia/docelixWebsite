@@ -6,7 +6,7 @@ export const twGiftActions = [
 export const twGiftActionsVariantEnd = "gift-actions--end [&.gift-actions--end]:justify-end";
 
 export const twGiftBadge = [
-  "mt-[34px] p-[6px_13px] [color:var(--gold-soft)] bg-[rgba(212,175,55,.12)]",
+  "mt-[34px] p-[6px_13px] text-[#7a5d0c] bg-[rgba(212,175,55,.14)]",
   "[border:1px_solid_rgba(212,175,55,.5)] rounded-[99px] text-[.72rem] font-extrabold tracking-[.12em] uppercase",
 ].join(" ");
 
@@ -15,7 +15,7 @@ export const twGiftCard = [
   "rounded-[var(--radius)] [box-shadow:var(--shadow)]",
 ].join(" ");
 
-export const twGiftChip = "p-[5px_12px] text-white bg-brand-navy rounded-[99px] text-[.74rem] font-[750]";
+export const twGiftChip = "p-[5px_12px] text-white bg-brand-primary rounded-[99px] text-[.74rem] font-[750]";
 
 export const twGiftDone = [
   "[&_h2]:text-brand-navy [&_h2]:text-[clamp(1.45rem,_3vw,_1.9rem)] [&_h2]:[outline:none] p-[46px_34px] flex",
@@ -61,15 +61,15 @@ export const twGiftFormError = [
 export const twGiftGrid = "grid grid-cols-[1fr_1fr] gap-[18px] down-680:grid-cols-[1fr]";
 
 export const twGiftHero = [
-  "relative overflow-hidden p-[56px_24px_150px] text-white",
-  "[background:linear-gradient(135deg,_theme(colors.brand.navy)_0%,_theme(colors.brand.navy-2)_55%,_theme(colors.brand.blue)_100%)]",
+  "relative overflow-hidden p-[56px_24px_150px] text-brand-ink",
+  "[background:linear-gradient(135deg,#fff1e9_0%,#fff8f4_50%,#eef4ff_100%)]",
   "[&::before]:[content:''] [&::before]:absolute [&::before]:rounded-[50%] [&::before]:[filter:blur(60px)]",
   "[&::before]:pointer-events-none [&::after]:[content:''] [&::after]:absolute [&::after]:rounded-[50%]",
   "[&::after]:[filter:blur(60px)] [&::after]:pointer-events-none [&::before]:w-[300px] [&::before]:h-[300px]",
   "[&::before]:top-[-110px] [&::before]:right-[-80px] [&::before]:bg-[rgba(212,175,55,.22)] [&::after]:w-[260px]",
   "[&::after]:h-[260px] [&::after]:bottom-[-110px] [&::after]:left-[-70px] [&::after]:bg-[rgba(96,165,250,.25)]",
-  "[&_h1]:m-[18px_0_0] [&_h1]:text-white [&_h1]:text-[clamp(2rem,_4.4vw,_3.2rem)] [&_p]:max-w-[580px]",
-  "[&_p]:m-[14px_0_0] [&_p]:text-[#d5e4ff] [&_p]:text-[1.02rem] down-680:p-[40px_18px_130px]",
+  "[&_h1]:m-[18px_0_0] [&_h1]:text-brand-navy [&_h1]:text-[clamp(2rem,_4.4vw,_3.2rem)] [&_p]:max-w-[580px]",
+  "[&_p]:m-[14px_0_0] [&_p]:text-[#41566b] [&_p]:text-[1.02rem] down-680:p-[40px_18px_130px]",
 ].join(" ");
 
 export const twGiftHeroPartInner = "relative max-w-[720px] mx-auto flex flex-col items-center text-center";
@@ -124,7 +124,7 @@ export const twGiftStep = [
   "[&_b]:text-[.78rem] [&:not(:last-child)::after]:[content:''] [&:not(:last-child)::after]:h-[1px]",
   "[&:not(:last-child)::after]:flex-1 [&:not(:last-child)::after]:bg-brand-line",
   "[&.gift-step--current]:text-brand-navy [&.gift-step--current]:font-bold [&.gift-step--current_b]:text-white",
-  "[&.gift-step--current_b]:bg-brand-navy [&.gift-step--done_b]:text-brand-navy",
+  "[&.gift-step--current_b]:bg-brand-primary [&.gift-step--done_b]:text-brand-navy",
   "[&.gift-step--done_b]:[background:var(--gold)] [&.gift-step--done::after]:![background:var(--gold)]",
 ].join(" ");
 

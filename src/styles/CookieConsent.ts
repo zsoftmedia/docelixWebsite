@@ -1,15 +1,15 @@
 export const twCookieAction = [
-  "min-h-[42px] p-[0_16px] [border:1px_solid_theme(colors.brand.blue)] rounded-[8px] [font:inherit] text-[.72rem] font-[750]",
+  "min-h-[42px] p-[0_16px] [border:1px_solid_theme(colors.brand.primary)] rounded-[8px] [font:inherit] text-[.72rem] font-[750]",
   "cursor-pointer focus-visible:[outline:3px_solid_rgba(75,143,232,.45)] focus-visible:[outline-offset:2px]",
 ].join(" ");
 
 export const twCookieActionVariantPrimary = [
-  "cookie-action--primary [&.cookie-action--primary]:text-white [&.cookie-action--primary]:bg-brand-blue",
-  "[&.cookie-action--primary:hover]:bg-[#104fad]",
+  "cookie-action--primary [&.cookie-action--primary]:text-white [&.cookie-action--primary]:bg-brand-primary",
+  "[&.cookie-action--primary:hover]:bg-brand-primary-hover",
 ].join(" ");
 
 export const twCookieActionVariantSecondary = [
-  "cookie-action--secondary [&.cookie-action--secondary]:text-brand-blue [&.cookie-action--secondary]:bg-white",
+  "cookie-action--secondary [&.cookie-action--secondary]:text-brand-primary [&.cookie-action--secondary]:bg-white",
   "[&.cookie-action--secondary:hover]:bg-brand-blue-soft",
 ].join(" ");
 
@@ -98,7 +98,7 @@ export const twCookieSwitch = [
 ].join(" ");
 
 export const twFooterCookieSettings = [
-  "w-fit m-[13px_0] p-0 block text-[#c4d0d9] [background:none] [border:0] [font:inherit] text-[.78rem]",
-  "cursor-pointer hover:text-white focus-visible:[outline:3px_solid_rgba(75,143,232,.45)]",
+  "w-fit m-[13px_0] p-0 block text-[#30495f] [background:none] [border:0] [font-family:inherit] text-[.78rem]",
+  "leading-[inherit] cursor-pointer hover:text-brand-blue focus-visible:[outline:3px_solid_rgba(75,143,232,.45)]",
   "focus-visible:[outline-offset:2px]",
 ].join(" ");

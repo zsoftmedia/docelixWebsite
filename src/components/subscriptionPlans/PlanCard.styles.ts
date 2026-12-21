@@ -10,12 +10,12 @@ const styles = {
     "[&_li_svg]:mt-0.5",
   ].join(" "),
   highlighted: [
-    "border-[#1c3e5e] [box-shadow:0_0_0_1px_#1c3e5e] [&_.PlanCard-action_a]:bg-[#1c3e5e]",
-    "[&_.PlanCard-action_a]:border-[#1c3e5e] [&_.PlanCard-action_a]:[color:white]",
+    "border-brand-primary [box-shadow:0_0_0_1px_#0b4268] [&_.PlanCard-action_a]:bg-brand-primary",
+    "[&_.PlanCard-action_a]:border-brand-primary [&_.PlanCard-action_a]:[color:white] [&_.PlanCard-action_a:hover]:bg-brand-primary-hover",
   ].join(" "),
   focused: "[outline:2px_solid_#dbeafe]",
   badge: [
-    "absolute top-[-13px] left-[50%] [transform:translateX(-50%)] whitespace-nowrap rounded-full bg-[#1c3e5e]",
+    "absolute top-[-13px] left-[50%] [transform:translateX(-50%)] whitespace-nowrap rounded-full bg-brand-primary",
     "p-[4px_12px] [color:white] text-[11px] font-semibold uppercase tracking-[0.04em]",
   ].join(" "),
   heading: "flex justify-between items-center gap-2 [&_h3]:m-0 [&_h3]:text-[16px] [&_h3]:font-semibold",

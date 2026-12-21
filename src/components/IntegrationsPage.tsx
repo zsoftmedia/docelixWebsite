@@ -14,13 +14,23 @@ import {
   twIntegrationCategory,
   twIntegrationHeadingCopy,
   twIntegrationMark,
+  twIntegrationHub,
+  twIntegrationHubCore,
+  twIntegrationHubLines,
+  twIntegrationHubNode,
+  twIntegrationHubNote,
+  twIntegrationHubStage,
   twIntegrationMiniCard,
+  twIntegrationMiniText,
+  twIntegrationMiniTitle,
   twIntegrationPreview,
   twIntegrationPreviewGrid,
+  twIntegrationPreviewLayout,
   twIntegrationSecurity,
   twIntegrationTrademarkNote,
   twIntegrationsSection,
 } from "@/styles/IntegrationsPage";
+import Image from "next/image";
 import Link from "next/link";
 
 import type { Availability } from "@/lib/content";
@@ -94,7 +104,7 @@ const integrations: Record<Locale, Integration[]> = {
     {
       name: "QuickBooks Online",
       icon: "bank",
-      status: "available",
+      status: "in-development",
       category: "Finanzsysteme",
       description: "Eine kontrollierte Verbindung für den Austausch ausgewählter Finanzdaten ist in Entwicklung.",
       capabilities: ["Autorisierung", "Kontrollierter Import", "Synchronisationsstatus"],
@@ -197,13 +207,23 @@ const integrations: Record<Locale, Integration[]> = {
   ],
 };
 
+/** Spoke positions (percent of the hub stage) for up to six featured integrations. */
+const hubSpokes = [
+  { x: 50, y: 12 },
+  { x: 86, y: 31 },
+  { x: 86, y: 69 },
+  { x: 50, y: 88 },
+  { x: 14, y: 69 },
+  { x: 14, y: 31 },
+];
+
 export function IntegrationPreview({ locale }: { locale: Locale }) {
   const de = locale === "de";
-  const featured = integrations[locale].slice(0, 5);
+  const featured = integrations[locale].slice(0, hubSpokes.length);
 
   return <section className={`${twIntegrationPreview} ${twSectionBlock}`}>
     <div className={twSectionShell}>
-      <div className={`${twSectionHeading} ${twSectionHeadingVariantSplit}`}>
+      <div className={`${twSectionHeading} ${twSectionHeadingVariantSplit}`} data-reveal>
         <div>
           <span className={twEyebrow}>{de ? "Integrationen" : "Integrations"}</span>
           <h2>{de ? "Verbinden Sie Docelix mit Ihren bestehenden Tools." : "Connect Docelix with the tools you already use."}</h2>
@@ -213,12 +233,45 @@ export function IntegrationPreview({ locale }: { locale: Locale }) {
           <Link className={twTextArrow} href={`/${locale}/integrations`}>{de ? "Alle Integrationen ansehen" : "Explore all integrations"}<Icon name="arrow" size={18}/></Link>
         </div>
       </div>
-      <div className={twIntegrationPreviewGrid}>
-        {featured.map((integration) => <article className={twIntegrationMiniCard} key={integration.name}>
-          <span className={`${twIntegrationMark} integration-mark--${integration.accent}`}><Icon name={integration.icon} size={21}/></span>
-          <div><strong>{integration.name}</strong><small>{integration.category}</small></div>
-          <AvailabilityBadge locale={locale} status={integration.status}/>
-        </article>)}
+
+      <div className={twIntegrationPreviewLayout}>
+        <div className={twIntegrationHub} data-reveal>
+          <div className={twIntegrationHubStage} aria-hidden="true">
+            <svg className={twIntegrationHubLines} viewBox="0 0 100 100" preserveAspectRatio="none">
+              {featured.map((integration, index) => <line
+                key={integration.name}
+                className="integration-flow"
+                x1="50" y1="50" x2={hubSpokes[index].x} y2={hubSpokes[index].y}
+                vectorEffect="non-scaling-stroke"
+              />)}
+            </svg>
+            <span className={twIntegrationHubCore}>
+              <Image src="/images/brand/docelix-logo.png" alt="" width={1879} height={462} sizes="120px"/>
+            </span>
+            {featured.map((integration, index) => <span
+              key={integration.name}
+              className={`${twIntegrationMark} ${twIntegrationHubNode} integration-mark--${integration.accent}`}
+              style={{ left: `${hubSpokes[index].x}%`, top: `${hubSpokes[index].y}%` }}
+            >
+              <Icon name={integration.icon} size={20}/>
+            </span>)}
+          </div>
+          <div className={twIntegrationHubNote}>
+            <span><Icon name="shield" size={18}/></span>
+            <p>{de ? "Optional und kontrolliert: Anbieter werden erst nach Ihrer Autorisierung verbunden und lassen sich wieder trennen." : "Optional and controlled: providers connect only after your authorisation and can be disconnected again."}</p>
+          </div>
+        </div>
+
+        <ul className={twIntegrationPreviewGrid} data-reveal-group>
+          {featured.map((integration) => <li key={integration.name}>
+            <Link className={`${twIntegrationMiniCard} card-lift`} href={`/${locale}/integrations#${integration.accent}`}>
+              <span className={`${twIntegrationMark} integration-mark--${integration.accent}`}><Icon name={integration.icon} size={20}/></span>
+              <span className={twIntegrationMiniTitle}><strong>{integration.name}</strong><small>{integration.category}</small></span>
+              <AvailabilityBadge locale={locale} status={integration.status}/>
+              <span className={twIntegrationMiniText}>{integration.description}</span>
+            </Link>
+          </li>)}
+        </ul>
       </div>
     </div>
   </section>;
@@ -245,7 +298,7 @@ export function IntegrationsPage({ locale }: { locale: Locale }) {
       </div>
 
       <div className={twIntegrationCardGrid}>
-        {integrations[locale].map((integration) => <article className={twIntegrationCard} key={integration.name}>
+        {integrations[locale].map((integration) => <article className={twIntegrationCard} id={integration.accent} key={integration.name}>
           <div className={twIntegrationCardTop}>
             <span className={`${twIntegrationMark} integration-mark--${integration.accent}`}><Icon name={integration.icon} size={24}/></span>
             <AvailabilityBadge locale={locale} status={integration.status}/>

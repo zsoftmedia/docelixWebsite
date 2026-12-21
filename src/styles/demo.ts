@@ -17,8 +17,8 @@ export const twFormIntro = [
 ].join(" ");
 
 export const twFormLayout = [
-  "grid grid-cols-[.9fr_1.1fr] items-center gap-[95px] down-1150:gap-[50px] down-900:grid-cols-[1fr]",
+  "grid grid-cols-[.9fr_1.1fr] items-start gap-[95px] down-1150:gap-[50px] down-900:grid-cols-[1fr]",
   "down-900:max-w-[650px]",
 ].join(" ");
 
-export const twFormPage = "min-h-[800px] p-[85px_0_110px] bg-brand-warm down-680:pt-[55px]";
+export const twFormPage = "pt-[var(--space-page-top)] pb-[var(--space-page-end)] bg-brand-warm";

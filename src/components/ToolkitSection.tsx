@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 import { getFeature } from '@/lib/content';
 import type { Locale } from '@/lib/site';
@@ -10,8 +11,13 @@ import s from './ToolkitSection.styles';
 
 const exampleQuote = { consulting: 780, workshop: 260, total: 1248 };
 const examplePayments = [
-  { number: 'INV-2048', amount: 1248, status: 'paid' },
-  { number: 'INV-2046', amount: 890, status: 'overdue' },
+  { number: 'INV-2048', customer: 'North Studio', amount: 1248, status: 'paid' },
+  { number: 'INV-2046', customer: 'Alpen Works', amount: 890, status: 'overdue' },
+] as const;
+const exampleIncoming = { supplier: 'Bürobedarf Huber', amount: 432 };
+const exampleReceipt = [
+  { item: 'Espresso × 2', amount: 5.6 },
+  { item: 'Croissant × 3', amount: 10.8 },
 ] as const;
 const exampleTransactions = [
   { name: 'North Studio GmbH', amount: 1248, status: 'matched' },
@@ -31,175 +37,222 @@ export function ToolkitSection({ locale }: { locale: Locale }) {
     }).format(amount);
   const href = (slug: string) => `/${locale}/features/${slug}`;
   const badge = (slug: string) => <AvailabilityBadge locale={locale} status={getFeature(locale, slug)?.availability || 'in-development'} />;
-  const icon = (name: IconName) => (
-    <span className={s.icon}>
-      <Icon name={name} size={21} />
+  const header = (icon: IconName, slug: string) => (
+    <div className={s.cardHeader}>
+      <span className={s.icon}>
+        <Icon name={icon} size={20} />
+      </span>
+      {badge(slug)}
+    </div>
+  );
+  const pill = (tone: 'green' | 'orange' | 'blue', label: ReactNode) => <span className={`${s.pill} ${s[tone]}`}>{label}</span>;
+  /** Small cards: the title link stretches over the card, so the footer is only a visual cue. */
+  const more = (
+    <span className={s.more} aria-hidden="true">
+      {p.more}
+      <Icon name="arrow" size={15} />
     </span>
   );
+
   return (
     <section id="features" className={s.section} aria-labelledby="toolkit-title">
-      <header className={s.heading}>
-        <span>{c.eyebrow}</span>
-        <h2 id="toolkit-title">{c.title}</h2>
+      <header className={s.heading} data-reveal>
+        <div>
+          <span className={s.eyebrow}>{c.eyebrow}</span>
+          <h2 id="toolkit-title">{c.title}</h2>
+        </div>
         <p>{c.intro}</p>
       </header>
-      <div className={s.grid}>
+
+      <div className={s.grid} data-reveal-group>
         <article className={`${s.card} ${s.quotes}`}>
-          <div className={s.top}>
-            {icon('file')}
-            {badge('documents')}
+          <div className={s.quoteCopy}>
+            {header('file', 'documents')}
+            <h3 className={s.titleLarge}>{c.quotes.title}</h3>
+            <p className={s.text}>{c.quotes.description}</p>
+            <ul className={s.points}>
+              {c.quotes.points.map((point) => (
+                <li key={point}>
+                  <span className={s.check}>
+                    <Icon name="check" size={12} />
+                  </span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <Link className={s.explore} href={href('documents')}>
+              {c.quotes.link}
+              <Icon name="arrow" size={16} />
+            </Link>
           </div>
-          <div className={s.quoteBody}>
-            <div className={s.quoteCopy}>
-              <h3>{c.quotes.title}</h3>
-              <p>{c.quotes.description}</p>
-              <ul className={s.points}>
-                {c.quotes.points.map((point) => (
-                  <li key={point}>
-                    <span>
-                      <Icon name="check" size={12} />
-                    </span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className={s.quoteIllustration} role="group" aria-label={p.quoteLabel}>
-              <div className={s.tokens}>
-                <span>
-                  <i>N</i>
-                  {p.customer}
-                </span>
-                <span>{p.consulting}</span>
-                <span>{p.workshop}</span>
-              </div>
-              <svg className={s.connectors} viewBox="0 0 320 60" fill="none" aria-hidden="true" preserveAspectRatio="none">
-                <path d="M55 0C55 30 130 22 130 60M170 0V60M270 0C270 30 220 22 220 60" stroke="#ef6024" strokeWidth="1.5" strokeDasharray="4 4" strokeLinecap="round" />
-              </svg>
-              <div className={s.quotePreview}>
-                <div className={s.quoteHeading}>
-                  <strong>{p.quote}</strong>
-                  <span className={`${s.pill} ${s.blue}`}>{p.draft}</span>
+          <div className={`${s.stage} ${s.quoteStage}`} role="group" aria-label={p.quoteLabel}>
+            <div className={s.docWrap}>
+              <span className={s.docSheet} aria-hidden="true" />
+              <div className={s.doc}>
+                <div className={s.docHeader}>
+                  <div>
+                    <strong>{p.quote}</strong>
+                    <span>{p.customer}</span>
+                  </div>
+                  {pill('blue', p.draft)}
                 </div>
-                <div className={s.quoteLine}>
+                <div className={s.docLine}>
                   <span>{p.lineConsulting}</span>
                   <strong>{money(exampleQuote.consulting, true)}</strong>
                 </div>
-                <div className={s.quoteLine}>
+                <div className={s.docLine}>
                   <span>{p.lineWorkshop}</span>
                   <strong>{money(exampleQuote.workshop, true)}</strong>
                 </div>
-                <div className={s.quoteTotal}>
+                <div className={s.docTotal}>
                   <span>{p.total}</span>
                   <strong>{money(exampleQuote.total, true)}</strong>
                 </div>
-                <span className={s.previewAction}>{p.convert}</span>
+                <span className={s.docAction}>
+                  {p.convert}
+                  <Icon name="arrow" size={14} />
+                </span>
+              </div>
+            </div>
+            <div className={s.sent}>
+              <span className={s.sentIcon}>
+                <Icon name="mail" size={15} />
+              </span>
+              <div>
+                <strong>{p.sent}</strong>
+                <span>{p.sentTo}</span>
               </div>
             </div>
           </div>
-          <Link className={s.explore} href={href('documents')}>
-            {c.quotes.link}
-            <Icon name="arrow" size={16} />
-          </Link>
         </article>
-        <article className={`${s.card} ${s.payments} ${s.small}`}>
-          <div className={s.top}>
-            {icon('clock')}
-            {badge('payment-management')}
-          </div>
-          <h3>
+
+        <article className={`${s.card} ${s.small}`}>
+          {header('clock', 'payment-management')}
+          <h3 className={s.title}>
             <Link href={href('payment-management')}>{c.payments.title}</Link>
           </h3>
-          <p>{c.payments.description}</p>
-          <ul className={s.paymentRows}>
+          <p className={s.text}>{c.payments.description}</p>
+          <ul className={`${s.stage} ${s.rows}`}>
             {examplePayments.map((invoice) => (
-              <li key={invoice.number}>
-                <strong>{invoice.number}</strong>
-                <span>{money(invoice.amount)}</span>
-                <span className={`${s.pill} ${invoice.status === 'paid' ? s.green : s.orange}`}>{p[invoice.status]}</span>
+              <li key={invoice.number} className={s.row}>
+                <div className={s.rowMain}>
+                  <strong>{invoice.number}</strong>
+                  <span>{invoice.customer}</span>
+                </div>
+                <div className={s.rowEnd}>
+                  <strong>{money(invoice.amount)}</strong>
+                  {pill(invoice.status === 'paid' ? 'green' : 'orange', p[invoice.status])}
+                </div>
               </li>
             ))}
           </ul>
+          {more}
         </article>
-        <article className={`${s.card} ${s.incoming} ${s.small}`}>
-          <div className={s.top}>
-            {icon('spark')}
-            {badge('incoming-invoices')}
-          </div>
-          <h3>
+
+        <article className={`${s.card} ${s.small}`}>
+          {header('scan', 'incoming-invoices')}
+          <h3 className={s.title}>
             <Link href={href('incoming-invoices')}>{c.incoming.title}</Link>
           </h3>
-          <p>{c.incoming.description}</p>
-          <div className={s.capture}>
-            <span className={s.skeleton} aria-hidden="true">
-              <i />
-              <i />
-            </span>
-            <span className={`${s.pill} ${s.review}`}>{p.review}</span>
-          </div>
-        </article>
-        <article className={`${s.card} ${s.banking}`}>
-          <div className={s.bankCopy}>
-            <div className={s.bankTop}>
-              {icon('card')}
-              {badge('banking-accounting')}
+          <p className={s.text}>{c.incoming.description}</p>
+          <div className={`${s.stage} ${s.capture}`} aria-hidden="true">
+            <div className={s.fileRow}>
+              <span className={s.fileIcon}>
+                <Icon name="file" size={15} />
+              </span>
+              <strong>{p.incomingFile}</strong>
+              {pill('orange', p.review)}
             </div>
-            <h3>{c.banking.title}</h3>
-            <p>{c.banking.description}</p>
+            <dl className={s.fields}>
+              <div>
+                <dt>{p.supplier}</dt>
+                <dd>{exampleIncoming.supplier}</dd>
+              </div>
+              <div>
+                <dt>{p.amount}</dt>
+                <dd>{money(exampleIncoming.amount, true)}</dd>
+              </div>
+            </dl>
+          </div>
+          {more}
+        </article>
+
+        <article className={`${s.card} ${s.banking}`}>
+          <div className={s.splitCopy}>
+            {header('bank', 'banking-accounting')}
+            <h3 className={s.titleMedium}>{c.banking.title}</h3>
+            <p className={s.text}>{c.banking.description}</p>
             <Link className={s.explore} href={href('banking-accounting')}>
               {c.banking.link}
               <Icon name="arrow" size={16} />
             </Link>
           </div>
-          <div className={s.transactions} role="group" aria-label={p.bankLabel}>
-            <div className={s.transactionHeading}>
-              <strong>{p.transactions}</strong>
-              {badge('banking-accounting')}
-            </div>
-            {exampleTransactions.map((transaction) => (
-              <div className={s.transaction} key={transaction.name}>
-                <div>
-                  <strong>{transaction.name === 'rent' ? p.rent : transaction.name}</strong>
-                  <b>
+          <div className={`${s.stage} ${s.bankStage}`} role="group" aria-label={p.bankLabel}>
+            <strong className={s.stageTitle}>{p.transactions}</strong>
+            <ul className={s.transactions}>
+              {exampleTransactions.map((transaction) => (
+                <li key={transaction.name} className={s.row}>
+                  <div className={s.rowMain}>
+                    <strong>{transaction.name === 'rent' ? p.rent : transaction.name}</strong>
+                    {pill(transaction.status === 'matched' ? 'green' : 'orange', p[transaction.status])}
+                  </div>
+                  <strong className={transaction.amount > 0 ? s.amountIn : s.amountOut}>
                     {transaction.amount > 0 ? '+' : '−'} {money(Math.abs(transaction.amount), true)}
-                  </b>
-                </div>
-                <span className={`${s.pill} ${transaction.status === 'matched' ? s.green : s.orange}`}>{p[transaction.status]}</span>
-              </div>
-            ))}
+                  </strong>
+                </li>
+              ))}
+            </ul>
           </div>
         </article>
-        <article className={`${s.card} ${s.teams} ${s.small}`}>
-          <div className={s.top}>
-            {icon('users')}
-            {badge('teams-integrations')}
-          </div>
-          <h3>
+
+        <article className={`${s.card} ${s.small}`}>
+          {header('users', 'teams-integrations')}
+          <h3 className={s.title}>
             <Link href={href('teams-integrations')}>{c.teams.title}</Link>
           </h3>
-          <p>{c.teams.description}</p>
-          <div className={s.teamPreview}>
-            <div className={s.avatars} aria-hidden="true">
-              <span>AK</span>
-              <span>SM</span>
-              <span>LR</span>
+          <p className={s.text}>{c.teams.description}</p>
+          <div className={`${s.stage} ${s.teamStage}`}>
+            <div className={s.teamRow}>
+              <div className={s.avatars} aria-hidden="true">
+                <span>AK</span>
+                <span>SM</span>
+                <span>LR</span>
+              </div>
+              <span className={s.members}>{p.members}</span>
             </div>
-            <span className={`${s.pill} ${s.blue}`}>{c.teams.note}</span>
+            {pill('blue', c.teams.note)}
           </div>
+          {more}
         </article>
-        <article className={s.register}>
-          {icon('register')}
-          <div className={s.registerCopy}>
-            <div>
-              <h3>{c.register.title}</h3>
-              {badge('cash-register')}
-            </div>
-            <p>{c.register.description}</p>
+
+        <article className={`${s.card} ${s.register}`}>
+          <div className={s.splitCopy}>
+            {header('register', 'cash-register')}
+            <h3 className={s.titleMedium}>{c.register.title}</h3>
+            <p className={s.text}>{c.register.description}</p>
+            <Link className={s.explore} href={href('cash-register')}>
+              {c.register.link}
+              <Icon name="arrow" size={16} />
+            </Link>
           </div>
-          <Link className={s.explore} href={href('cash-register')}>
-            {c.register.link}
-            <Icon name="arrow" size={16} />
-          </Link>
+          <div className={`${s.stage} ${s.receiptStage}`} role="group" aria-label={p.registerLabel}>
+            <div className={s.receipt}>
+              <div className={s.receiptHeader}>
+                <strong>{p.receipt}</strong>
+                {pill('green', p.signed)}
+              </div>
+              {exampleReceipt.map((line) => (
+                <div className={s.docLine} key={line.item}>
+                  <span>{line.item}</span>
+                  <strong>{money(line.amount, true)}</strong>
+                </div>
+              ))}
+              <div className={s.docTotal}>
+                <span>{p.receiptTotal}</span>
+                <strong>{money(exampleReceipt.reduce((sum, line) => sum + line.amount, 0), true)}</strong>
+              </div>
+            </div>
+          </div>
         </article>
       </div>
     </section>

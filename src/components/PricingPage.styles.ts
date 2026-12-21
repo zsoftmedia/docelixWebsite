@@ -1,7 +1,7 @@
 const styles = {
   page: [
-    "[--price-ink:#14263d] [--price-muted:#657487] [--price-line:#e1e7ef] [--price-accent:#175dcc] bg-[#f8fafc]",
-    "[color:var(--price-ink)] pb-[72px] [&_*]:box-border [&_*::before]:box-border [&_*::after]:box-border [&_h1]:m-0",
+    "[--price-ink:#14263d] [--price-muted:#657487] [--price-line:#e1e7ef] [--price-accent:#0b4268] bg-[#f8fafc]",
+    "[color:var(--price-ink)] pb-[var(--space-page-end)] [&_*]:box-border [&_*::before]:box-border [&_*::after]:box-border [&_h1]:m-0",
     "[&_h2]:m-0 [&_h3]:m-0 [&_p]:m-0 [&_.PricingPage-controlNote]:text-[11px]",
     "[&_.PricingPage-controlNote]:[color:var(--price-muted)] [&_.PricingPage-controlNote]:leading-[1.7]",
     "[&_.PricingPage-controlNote]:text-center [&_.PricingPage-controlNote]:m-[13px_0_30px]",
@@ -17,13 +17,12 @@ const styles = {
     "[&_a:focus-visible]:[outline:3px_solid_#91b5ed] [&_a:focus-visible]:[outline-offset:3px]",
     "[&_summary:focus-visible]:[outline:3px_solid_#91b5ed] [&_summary:focus-visible]:[outline-offset:3px]",
     "down-600:[&_.PricingPage-controlNote]:text-left down-600:[&_.PricingPage-controlNote]:mb-[26px]",
-    "down-600:pb-[42px]",
   ].join(" "),
   shell: "w-[min(1120px,_calc(100%_-_48px))] mx-auto down-600:w-[calc(100%_-_32px)]",
   hero: [
-    "text-center p-[62px_0_38px] [&_h1]:whitespace-pre-line [&_h1]:text-[clamp(34px,_4.4vw,_50px)] [&_h1]:font-[650]",
+    "text-center pt-[var(--space-page-top)] pb-[38px] [&_h1]:whitespace-pre-line [&_h1]:text-[clamp(34px,_4.4vw,_50px)] [&_h1]:font-[650]",
     "[&_h1]:leading-[1.12] [&_h1]:tracking-[-1.9px] [&_h1]:m-[15px_0_18px] [&_>_p]:max-w-[540px] [&_>_p]:mx-auto",
-    "[&_>_p]:[color:var(--price-muted)] [&_>_p]:text-[16px] [&_>_p]:leading-[1.7] down-600:p-[42px_0_28px]",
+    "[&_>_p]:[color:var(--price-muted)] [&_>_p]:text-[16px] [&_>_p]:leading-[1.7] down-600:pb-7",
     "down-600:[&_h1]:text-[35px] down-600:[&_h1]:tracking-[-1.3px] down-600:[&_>_p]:text-[14px]",
     "down-600:[&_>_p]:max-w-[330px]",
   ].join(" "),
@@ -64,7 +63,7 @@ const styles = {
     "relative flex flex-col p-[29px_26px_28px] [border:1px_solid_var(--price-line)] rounded-[14px]",
     "[background:white] min-w-0 down-1000:p-[27px_21px] down-820:p-7 down-600:p-[26px_23px]",
   ].join(" "),
-  featured: "[border-color:var(--price-accent)] [box-shadow:0_3px_14px_#175dcc0a]",
+  featured: "[border-color:var(--price-accent)] [box-shadow:0_3px_14px_#0b42680f]",
   recommended: [
     "absolute top-[-12px] left-6 [background:var(--price-accent)] [border:3px_solid_#f8fafc] rounded-[7px]",
     "p-[4px_10px] text-[10px] font-medium [color:white]",
@@ -92,8 +91,8 @@ const styles = {
     "motion-reduce:[transition:none]",
   ].join(" "),
   actionPrimary: [
-    "[background:var(--price-accent)] [color:white] [border:1px_solid_var(--price-accent)] hover:bg-[#134da8]",
-    "hover:border-[#134da8]",
+    "[background:var(--price-accent)] [color:white] [border:1px_solid_var(--price-accent)] hover:bg-[#08324f]",
+    "hover:border-[#08324f]",
   ].join(" "),
   actionOutline: "text-[#284969] [background:white] [border:1px_solid_#cfd9e4] hover:bg-[#f4f7fb] hover:border-[#9bafc4]",
   features: [

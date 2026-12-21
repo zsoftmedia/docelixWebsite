@@ -20,9 +20,10 @@ export const twMegaGroup = [
 ].join(" ");
 
 export const twMegaIntro = [
-  "min-h-[310px] p-[22px_20px] flex flex-col justify-center bg-brand-navy [color:white] rounded-[12px]",
-  "[&_.eyebrow]:text-[#91c5ff] [&_strong]:m-[9px_0_20px] [&_strong]:text-[1.3rem] [&_strong]:leading-[1.17]",
-  "[&_strong]:tracking-[-.03em] [&_a]:flex [&_a]:items-center [&_a]:gap-[7px] [&_a]:[color:white]",
+  "min-h-[310px] p-[22px_20px] flex flex-col justify-center text-brand-navy rounded-[12px] [border:1px_solid_#d3e2f6]",
+  "[background:linear-gradient(160deg,#f3f8ff,#e4eefc)]",
+  "[&_strong]:m-[9px_0_20px] [&_strong]:text-[1.3rem] [&_strong]:leading-[1.17]",
+  "[&_strong]:tracking-[-.03em] [&_a]:flex [&_a]:items-center [&_a]:gap-[7px] [&_a]:text-brand-blue",
   "[&_a]:text-[.86rem] [&_a]:font-bold",
 ].join(" ");
 
@@ -95,8 +96,8 @@ export const twSiteHeaderVariantPill = [
   "[&.site-header--pill_.desktop-nav_.nav-item]:[transition:background_.18s_ease,_color_.18s_ease]",
   "[&.site-header--pill_.desktop-nav_.nav-item:hover]:text-[#1c3e5e]",
   "[&.site-header--pill_.desktop-nav_.nav-item:hover]:bg-[#f2f5f8]",
-  "[&.site-header--pill_.desktop-nav_.nav-item.is-active]:text-white",
-  "[&.site-header--pill_.desktop-nav_.nav-item.is-active]:bg-[#1c3e5e]",
+  "[&.site-header--pill_.desktop-nav_.nav-item.is-active]:text-brand-blue",
+  "[&.site-header--pill_.desktop-nav_.nav-item.is-active]:bg-brand-blue-soft",
   "[&.site-header--pill_.nav-item:focus-visible]:[outline:3px_solid_#175dcc]",
   "[&.site-header--pill_.nav-item:focus-visible]:[outline-offset:4px]",
   "[&.site-header--pill_.header-demo:focus-visible]:[outline:3px_solid_#175dcc]",

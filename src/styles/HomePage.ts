@@ -20,10 +20,10 @@ export const twBenefitStrip = [
 ].join(" ");
 
 export const twBusinessShowcase = [
-  "w-[min(1440px,_calc(100%_-_48px))] min-h-[620px] m-[112px_auto_0] grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)]",
+  "w-[min(1440px,_calc(100%_-_48px))] min-h-[620px] mx-auto mb-0 mt-[var(--space-section)] grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)]",
   "overflow-hidden bg-[#f7f8f5] [border:1px_solid_theme(colors.brand.line)] rounded-[24px]",
-  "[box-shadow:0_28px_80px_rgba(17,49,75,.12)] down-900:w-[var(--page)] down-900:min-h-0 down-900:mt-[85px]",
-  "down-900:grid-cols-[1fr] down-680:w-[calc(100%_-_24px)] down-680:mt-[70px] down-680:rounded-[18px]",
+  "[box-shadow:0_28px_80px_rgba(17,49,75,.12)] down-900:w-[var(--page)] down-900:min-h-0",
+  "down-900:grid-cols-[1fr] down-680:w-[calc(100%_-_24px)] down-680:rounded-[18px]",
 ].join(" ");
 
 export const twBusinessShowcasePartActions = "flex flex-wrap gap-3 down-680:items-stretch down-680:flex-col down-680:[&_.button]:w-full";
@@ -39,20 +39,12 @@ export const twBusinessShowcasePartContent = [
   "down-680:[&_h2]:text-[2.25rem] down-680:[&_ul]:[margin-block:25px_30px]",
 ].join(" ");
 
-export const twBusinessShowcasePartImage = [
-  "min-h-[620px] relative overflow-hidden bg-[#dce5e9] [&::after]:[content:''] [&::after]:absolute",
-  "[&::after]:inset-0 [&::after]:[background:linear-gradient(180deg,transparent_58%,rgba(8,37,62,.16))]",
-  "[&::after]:pointer-events-none [&_img]:w-full [&_img]:h-full [&_img]:absolute [&_img]:inset-0 [&_img]:block",
-  "[&_img]:object-cover [&_img]:[object-position:center] down-900:min-h-[470px] down-680:min-h-[360px]",
-  "down-680:[&_img]:[object-position:43%_center]",
-].join(" ");
-
 export const twHero = [
-  "hero min-h-[auto] pt-[clamp(64px,_5.5vw,_88px)] pb-[70px] grid grid-cols-[1fr] [justify-items:center]",
+  "hero min-h-[auto] pt-[clamp(40px,_4.5vw,_64px)] pb-[56px] grid grid-cols-[1fr] [justify-items:center]",
   "items-start gap-10 [&_h1]:max-w-[52rem] [&_h1]:m-[24px_auto_18px] [&_h1]:[font-family:inherit]",
   "[&_h1]:text-[clamp(2rem,_5.6vw,_3.875rem)] [&_h1]:font-bold [&_h1]:leading-[1.1] [&_h1]:tracking-[-.035em]",
   "[&_h1]:text-balance [&_h1]:[overflow-wrap:anywhere] [&_h1]:text-brand-navy down-1150:grid-cols-[1fr]",
-  "down-1150:pt-[70px] down-1150:overflow-hidden down-900:min-h-[auto] down-680:pt-[55px] down-680:pb-[65px]",
+  "down-1150:overflow-hidden down-900:min-h-[auto] down-680:pt-10 down-680:pb-12",
   "down-680:gap-[35px] down-680:[&_h1]:m-[20px_auto_16px] down-680:[&_h1]:text-[clamp(1.875rem,_8vw,_2.65rem)]",
 ].join(" ");
 
@@ -72,7 +64,7 @@ export const twHeroAssurance = [
 ].join(" ");
 
 export const twHeroCopy = [
-  "hero-copy w-full max-w-[1120px] mx-auto relative z-[2] text-center [&_>_p]:max-w-[42rem] [&_>_p]:m-[0_auto]",
+  "hero-copy hero-enter w-full max-w-[1120px] mx-auto relative z-[2] text-center [&_>_p]:max-w-[42rem] [&_>_p]:m-[0_auto]",
   "[&_>_p]:text-[clamp(1.0625rem,_1.6vw,_1.25rem)] [&_>_p]:leading-[1.55] [&_>_p]:text-balance",
   "[&_>_p]:text-[#394f65] [&_>_.hero-offer-note]:mt-3.5 [&_>_.hero-offer-note]:text-[.875rem]",
   "[&_>_.hero-offer-note]:text-[#506176] down-1150:max-w-[760px] down-680:[&_.hero-actions]:mt-6",
@@ -104,37 +96,37 @@ export const twOperationsGrid = [
   "down-680:[&_>_a_>_svg]:hidden down-680:[&_strong]:text-[.74rem]",
 ].join(" ");
 
-export const twOperationsSection = "pt-[100px]";
-
 export const twReviewNote = [
-  "p-[15px] flex gap-3 bg-[rgba(255,255,255,.07)] [border:1px_solid_rgba(255,255,255,.1)] rounded-[10px]",
-  "[&_svg]:flex-none [&_svg]:text-[#81c8af] [&_p]:m-0 [&_p]:text-[#d0dbe3] [&_p]:text-[.76rem]",
+  "p-[15px] flex gap-3 bg-white [border:1px_solid_#d8e4f2] rounded-[12px] [box-shadow:0_6px_18px_rgba(17,49,75,.05)]",
+  "[&_svg]:flex-none [&_svg]:text-brand-green [&_p]:m-0 [&_p]:text-[#41566b] [&_p]:text-[.76rem]",
   "[&_p]:leading-[1.55]",
 ].join(" ");
 
 export const twSpotlightCopy = [
-  "[&_.eyebrow]:text-[#7db5ff] [&_h2]:m-[15px_0_20px] [&_h2]:text-white [&_>_p]:text-[#bdcbd7] [&_ol]:m-[30px_0]",
+  "[&_h2]:m-[15px_0_20px] [&_h2]:text-brand-navy [&_>_p]:text-[#4d6275] [&_ol]:m-[30px_0]",
   "[&_ol]:p-0 [&_ol]:grid [&_ol]:grid-cols-[repeat(2,1fr)] [&_ol]:gap-3 [&_ol]:list-none [&_li]:flex",
-  "[&_li]:items-center [&_li]:gap-2.5 [&_li]:text-[#dfe8ef] [&_li]:text-[.8rem] [&_li_span]:w-[25px]",
-  "[&_li_span]:h-[25px] [&_li_span]:grid [&_li_span]:[place-items:center] [&_li_span]:text-[#8bbcff]",
-  "[&_li_span]:bg-[rgba(255,255,255,.08)] [&_li_span]:rounded-[50%] [&_li_span]:text-[.62rem]",
-  "[&_li_span]:font-[750] [&_.text-arrow]:text-[#8ebdff] down-1150:max-w-[700px] down-680:[&_h2]:text-[2.25rem]",
+  "[&_li]:items-center [&_li]:gap-2.5 [&_li]:text-[#30495f] [&_li]:text-[.8rem] [&_li]:font-semibold [&_li_span]:w-[25px]",
+  "[&_li_span]:h-[25px] [&_li_span]:grid [&_li_span]:[place-items:center] [&_li_span]:text-brand-blue",
+  "[&_li_span]:bg-white [&_li_span]:[border:1px_solid_#cfdff3] [&_li_span]:rounded-[50%] [&_li_span]:text-[.62rem]",
+  "[&_li_span]:font-[750] down-1150:max-w-[700px] down-680:[&_h2]:text-[2.25rem]",
   "down-680:[&_ol]:grid-cols-[1fr_1fr]",
 ].join(" ");
 
 export const twSpotlightGrid = "grid grid-cols-[.75fr_1.25fr] items-center gap-[70px] down-1150:grid-cols-[1fr] down-680:gap-[45px]";
 
-export const twSpotlightSection = "overflow-hidden bg-brand-navy text-white";
+export const twSpotlightSection = [
+  "overflow-hidden text-brand-ink [border-block:1px_solid_#e1ebf6]",
+  "[background:radial-gradient(ellipse_50%_60%_at_85%_40%,rgba(23,93,204,.08),transparent_70%),linear-gradient(180deg,#f5f9ff_0%,#edf4fd_100%)]",
+].join(" ");
 
 export const twSpotlightVisual = "down-680:[margin-inline:-10px] down-680:overflow-hidden";
 
 export const twWorkflowSection = [
-  "bg-brand-warm scroll-mt-[130px] down-1250:scroll-mt-[100px] [&_~_*]:[content-visibility:auto]",
-  "[&_~_*]:[contain-intrinsic-size:auto_800px]",
+  "bg-brand-warm scroll-mt-[130px] down-1250:scroll-mt-[100px]",
 ].join(" ");
 
 export const twWorkflowSteps = [
-  "m-0 p-0 grid grid-cols-[repeat(5,1fr)] list-none [&_li]:relative [&_li]:pr-[25px] [&_li]:flex [&_li]:flex-col",
+  "workflow-progress m-0 p-0 grid grid-cols-[repeat(5,1fr)] list-none [&_li]:relative [&_li]:pr-[25px] [&_li]:flex [&_li]:flex-col",
   "[&_li]:gap-4 [&_li_>_span]:w-[39px] [&_li_>_span]:h-[39px] [&_li_>_span]:z-[2] [&_li_>_span]:grid",
   "[&_li_>_span]:[place-items:center] [&_li_>_span]:text-brand-blue [&_li_>_span]:bg-white",
   "[&_li_>_span]:[border:1px_solid_#bdd2ee] [&_li_>_span]:rounded-[50%] [&_li_>_span]:text-[.76rem]",

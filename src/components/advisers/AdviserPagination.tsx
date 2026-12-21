@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/site";
 
 const BOX = "box-border inline-flex h-10 min-w-10 items-center justify-center rounded-[9px] border border-solid px-3 text-sm font-semibold no-underline";
 const LINK = `${BOX} border-brand-line bg-white text-brand-navy hover:border-brand-blue hover:text-brand-blue`;
-const CURRENT = `${BOX} border-brand-navy bg-brand-navy text-white`;
+const CURRENT = `${BOX} border-brand-primary bg-brand-primary text-white`;
 
 /** Page links for the directory; shows first, last and the pages next to the current one. */
 export function AdviserPagination({ locale, query, page, pages }: { locale: Locale; query: Omit<AdviserQuery, "limit">; page: number; pages: number }) {
