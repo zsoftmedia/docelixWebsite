@@ -57,7 +57,7 @@ export const toolkitContent = {
   de: {
     eyebrow: 'DIE WERKZEUGE',
     title: 'Sechs Werkzeuge. Ein Workspace.',
-    intro: 'Alles, was Sie für die Finanzseite Ihres Unternehmens brauchen – vom ersten Angebot bis zur Registrierkasse.',
+    intro: 'Docelix unterstützt Sie bei Ihren Finanzen, vom ersten Angebot bis zur Registrierkasse.',
     quotes: {
       title: 'Angebote & Rechnungen',
       description:

@@ -73,7 +73,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         ],
         [
           "Wie unterstützt Docelix bei der Umsatzsteuer?",
-          "Docelix rechnet mit den österreichischen Steuersätzen, berücksichtigt die Kleinunternehmerregelung und bereitet die Werte der Umsatzsteuervoranmeldung (UVA) direkt aus Ihren Buchungen vor – zur Prüfung durch Sie oder Ihre Steuerberatung.",
+          "Docelix rechnet mit den österreichischen Steuersätzen, berücksichtigt die Kleinunternehmerregelung und bereitet die Werte der Umsatzsteuervoranmeldung (UVA) direkt aus Ihren Buchungen vor, damit Sie oder Ihre Steuerberatung die Werte prüfen können.",
         ],
         [
           "Wie funktioniert die Registrierkasse nach RKSV?",

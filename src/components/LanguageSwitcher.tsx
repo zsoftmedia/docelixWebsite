@@ -28,7 +28,7 @@ function LanguageOptions({ locale, query = "", pending = false, onSelect }: Swit
       }
       const href = `${localisedPath(pathname, lang)}${query ? `?${query}` : ""}`;
       // The accessible name starts with the visible code, so voice control ("click EN") and screen readers agree.
-      return <Link key={lang} className={twLanguageSwitchPartItem} href={href} hrefLang={lang} lang={lang} title={languageNames[lang]} aria-label={`${code} – ${languageNames[lang]}`}
+      return <Link key={lang} className={twLanguageSwitchPartItem} href={href} hrefLang={lang} lang={lang} title={languageNames[lang]} aria-label={`${languageNames[lang]} (${code})`}
         // Not prefetched: few visitors switch language, and prefetching would load the other language on every page view.
         prefetch={false} onClick={onSelect ? (event) => onSelect(event, href) : undefined}>{code}</Link>;
     })}

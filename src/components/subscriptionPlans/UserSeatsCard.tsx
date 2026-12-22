@@ -72,7 +72,7 @@ export function UserSeatsCard({
       </div>
       <p className="billing-seat-breakdown">{text('includedAndExtra', { included, extra })}</p>
       <div className={twBillingProductPartPrice}>
-        <strong>{rate == null ? '—' : money(totalPeriod)}</strong>
+        <strong>{rate == null ? text('notAvailable') : money(totalPeriod)}</strong>
         <span>{text(interval === 'yearly' ? 'perYear' : 'perMonth')}</span>
       </div>
       <p className="billing-seat-breakdown">{text('calculation', { base: money(baseCents), extra, unit: money((rate ?? 0) * (interval === 'yearly' ? 12 : 1)) })}</p>

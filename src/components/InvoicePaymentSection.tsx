@@ -7,7 +7,7 @@ const content = {
   en: {
     eyebrow: 'THE EVERYDAY JOB',
     title: 'A clear path from invoice to payment.',
-    description: 'Prepare your invoice, send it from your business email, then follow its payment status — without losing track of the details.',
+    description: 'Prepare your invoice, send it from your business email and track its payment status in one place.',
     steps: [
       { title: 'Create', description: 'Build a quote or invoice using saved customer and item data.', icon: 'plus' },
       { title: 'Send', description: 'Check the PDF and send it using a configured company email.', icon: 'send' },
@@ -21,7 +21,7 @@ const content = {
   de: {
     eyebrow: 'DER GESCHÄFTSALLTAG',
     title: 'Ein klarer Weg von der Rechnung bis zur Zahlung.',
-    description: 'Erstellen Sie Ihre Rechnung, versenden Sie sie über Ihre Firmen-E-Mail und verfolgen Sie den Zahlungsstatus – ohne wichtige Details aus den Augen zu verlieren.',
+    description: 'Erstellen Sie Ihre Rechnung, versenden Sie sie über Ihre Firmen-E-Mail und verfolgen Sie den Zahlungsstatus, ohne wichtige Details aus den Augen zu verlieren.',
     steps: [
       { title: 'Erstellen', description: 'Erstellen Sie Angebote oder Rechnungen mit gespeicherten Kunden- und Artikeldaten.', icon: 'plus' },
       { title: 'Versenden', description: 'Prüfen Sie das PDF und versenden Sie es über Ihre eingerichtete Firmen-E-Mail.', icon: 'send' },

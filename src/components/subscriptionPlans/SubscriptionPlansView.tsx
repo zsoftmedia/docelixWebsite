@@ -113,7 +113,7 @@ export function SubscriptionPlansView({
                     </p>
                   )}
                   <div>
-                    <strong>{amount == null ? '—' : money(discount ? discount.discountedNet : amount, plan.currency)}</strong>
+                    <strong>{amount == null ? ui('notAvailable') : money(discount ? discount.discountedNet : amount, plan.currency)}</strong>
                     {amount != null && <small> /{period}</small>}
                   </div>
                 </>
@@ -155,7 +155,7 @@ export function SubscriptionPlansView({
           eyebrow={t('billingExtras.freeTitle')}
           until={ui('freeUntil', { date: freeEnd })}
           summary={[ui('freeSummary'), startup.features.includes(ADVISER_SHARING_FEATURE) ? translatePlanFeature(ADVISER_SHARING_FEATURE, t) : null].filter(Boolean).join(' ')}
-          price={startup.monthlyPriceNet == null ? '—' : money(startup.monthlyPriceNet, startup.currency)}
+          price={startup.monthlyPriceNet == null ? ui('notAvailable') : money(startup.monthlyPriceNet, startup.currency)}
           priceLabel={ui('subscriptionFee')}
           setupTitle={ui('kassaSetupTitle')}
           setupBody={ui('kassaSetupBody')}
@@ -207,7 +207,7 @@ export function SubscriptionPlansView({
               icon={<SubscriptionIcon name={id === 'extra_user' ? 'people' : id === 'register' ? 'shop' : 'headphones'} />}
               title={ui(`${id}Title`)}
               description={ui(`${id}Summary`)}
-              price={cents == null ? '—' : money(cents / 100, id === 'extra_user' ? 'EUR' : catalogue.kassaAddon?.currency)}
+              price={cents == null ? ui('notAvailable') : money(cents / 100, id === 'extra_user' ? 'EUR' : catalogue.kassaAddon?.currency)}
               unit={ui(id === 'guided_setup' ? 'oneTime' : `${id}Unit`)}
               detailsLabel={ui('details')}
               details={t(`billingExtras.${id}Description`)}

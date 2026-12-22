@@ -134,7 +134,7 @@ export const twHomeFaq = [
 ].join(" ");
 
 /**
- * One size for every section heading on the home page (sections set their own sizes elsewhere, 39–53 px before).
+ * One size for every section heading on the home page (sections set their own sizes elsewhere, 39 to 53 px before).
  * Important so it wins over those section rules; the small titles of the feature strip keep their own size.
  */
 export const twHomeMain = "[&_h2:not(.strip-title)]:!text-[clamp(2rem,2.9vw,2.75rem)] [&_h2:not(.strip-title)]:!leading-[1.1]";

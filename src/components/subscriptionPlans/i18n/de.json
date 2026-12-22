@@ -8,7 +8,7 @@
     "extra_userDescription": "Zusätzliche Sitzplatzlizenzen werden im Voraus gekauft. Die Abrechnung beginnt nach Zahlungsbestätigung, auch bei ungenutztem Platz. Der Inhaber belegt einen enthaltenen Platz. Offene Einladungen reservieren verfügbare Plätze ohne weitere Gebühr.",
     "registerDescription": "Eine monatliche Lizenz gilt für eine zusätzliche aktive Produktionskasse. Anmeldung, Browser-Tab oder Neuladen benötigen keine weitere Lizenz. Legen Sie eine ersetzte Kasse vor Wiederverwendung der Lizenz still.",
     "guided_setupDescription": "Optional: einmalige Einrichtung und Schulung per Fernzugriff, bis zu 60 Minuten. Hardware und Zahlungsabwicklung sind separat. Der Termin wird nach der Zahlung vereinbart.",
-    "freeTitle": "Free Startup 2026 — Ihr aktueller Zugriff",
+    "freeTitle": "Ihr aktueller Zugriff mit Free Startup 2026",
     "freeBody": "Free Startup enthält einen Benutzer und Kassen bis {{date}} (Wiener Zeit). Weitere Benutzer sind kostenpflichtig. Begleitete Einrichtung bleibt optional.",
     "freeExisting": "Bestehende kostenpflichtige Abonnements werden durch Free Startup nicht gekündigt oder erstattet. Prüfen Sie laufende Kosten im Abrechnungsportal. Der Gratiszugang startet kein automatisches kostenpflichtiges Abo.",
     "users": "Interne Benutzer",
@@ -138,6 +138,7 @@
     "seats": {
       "title": "Benutzer & Abonnement",
       "summary": "Ihr Paket enthält {{count}} Benutzer. Der Inhaber zählt als ein Benutzer.",
+      "notAvailable": "Noch nicht verfügbar",
       "totalUsers": "Benutzer insgesamt",
       "includedAndExtra": "{{included}} enthalten + {{extra}} zusätzlich",
       "perMonth": "/ Monat",
@@ -255,7 +256,7 @@
     "discount_recurring_note": "Jede Verlängerung",
     "discount_total": "Mit Code {{code}}:",
     "feature_ids": {
-      "sharing_adviser": "Alle Daten mit einem Klick mit Ihrem Buchhalter oder Steuerberater teilen – ohne Registrierung für den Empfänger.",
+      "sharing_adviser": "Alle Daten mit einem Klick mit Ihrem Buchhalter oder Steuerberater teilen, ohne dass sich der Empfänger registrieren muss.",
       "sales_invoices": "Unbegrenzte Ausgangsrechnungen",
       "sales_quotations": "Angebote mit digitaler Unterschrift",
       "sales_payments": "Manuelle Zahlungserfassung",

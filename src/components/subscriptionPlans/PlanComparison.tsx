@@ -80,7 +80,7 @@ export function PlanComparison({
                     {translatePlanName(plan, t)}
                     <small className="mt-1 block text-xs font-normal text-slate-600">
                       {price == null
-                        ? "—"
+                        ? t("billingExtras.ui.notAvailable")
                         : new Intl.NumberFormat(locale, {
                             style: "currency",
                             currency: plan.currency,

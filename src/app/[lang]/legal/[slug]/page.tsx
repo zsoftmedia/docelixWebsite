@@ -120,7 +120,7 @@ function Imprint({ de }: { de: boolean }) {
       ? "Texte, Grafiken, Bilder, Videos, Software, Marken, Designs, Dokumente und sonstige Inhalte dieses Webauftritts sind urheber-, marken- und kennzeichenrechtlich geschützt. Rechte Dritter bleiben vorbehalten. Die bloße Nennung einer Marke bedeutet nicht, dass sie frei von Rechten Dritter ist."
       : "Text, graphics, images, videos, software, trademarks, designs, documents, and other content on this website are protected by copyright, trademark, and related laws. Third-party rights remain reserved. The mere mention of a trademark does not mean that it is free of third-party rights."
     }</p>
-    <p>{de ? "Ohne vorherige schriftliche Zustimmung der Berrinex FlexKapG oder des jeweiligen Rechteinhabers ist es – soweit nicht gesetzlich erlaubt – insbesondere nicht gestattet, Inhalte ganz oder teilweise:" : "Without prior written permission from Berrinex FlexKapG or the respective rights holder, and unless permitted by law, you may not reproduce or use all or part of the content by:"}</p>
+    <p>{de ? "Ohne vorherige schriftliche Zustimmung der Berrinex FlexKapG oder des jeweiligen Rechteinhabers ist es, soweit nicht gesetzlich erlaubt, insbesondere nicht gestattet, Inhalte ganz oder teilweise:" : "Without prior written permission from Berrinex FlexKapG or the respective rights holder, and unless permitted by law, you may not reproduce or use all or part of the content by:"}</p>
     <ul>
       <li>{de ? "zu kopieren, zu vervielfältigen, hochzuladen, erneut zu veröffentlichen, zu verbreiten oder öffentlich zugänglich zu machen;" : "copying, reproducing, uploading, republishing, distributing, or making it publicly available;"}</li>
       <li>{de ? "auf anderen Websites, in Anwendungen oder über automatisierte Werkzeuge zu übernehmen oder nachzubilden;" : "incorporating or replicating it on other websites, in applications, or through automated tools;"}</li>
@@ -206,7 +206,7 @@ function PrivacyPolicy({ de }: { de: boolean }) {
       und vorvertragliche Maßnahmen durchzuführen.
     </p>
     <p>
-      Rechtsgrundlagen sind – je nach Inhalt der Anfrage – Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen oder
+      Je nach Inhalt der Anfrage sind die Rechtsgrundlagen Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen oder
       Vertrag), Art. 6 Abs. 1 lit. f DSGVO (effiziente Kommunikation und Kund:innenservice) oder Art. 6 Abs. 1 lit. a
       DSGVO (Einwilligung). Anfragedaten werden gelöscht, sobald die Bearbeitung abgeschlossen ist und keine gesetzlichen
       Aufbewahrungspflichten oder berechtigten Gründe, etwa die Abwehr von Rechtsansprüchen, entgegenstehen.
@@ -231,7 +231,7 @@ function PrivacyPolicy({ de }: { de: boolean }) {
     <h3>Anmeldung mit ID Austria</h3>
     <h4>Verarbeitete Daten</h4>
     <p>
-      Wenn Sie ID Austria verwenden, verarbeitet Docelix – soweit bei der Authentifizierung bereitgestellt – folgende
+      Wenn Sie ID Austria verwenden, verarbeitet Docelix, soweit bei der Authentifizierung bereitgestellt, folgende
       Informationen:
     </p>
     <ul>
@@ -336,8 +336,8 @@ function PrivacyPolicy({ de }: { de: boolean }) {
       ID Austria bei Docelix deaktiviert Ihre ID-Austria-Identität nicht.
     </p>
     <p>
-      Ihre Datenschutzrechte – einschließlich Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und
-      Widerspruch, soweit anwendbar – bleiben unberührt. Weitere Informationen und unsere Kontaktdaten finden Sie in
+      Ihre Datenschutzrechte, einschließlich Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und
+      Widerspruch, soweit anwendbar, bleiben unberührt. Weitere Informationen und unsere Kontaktdaten finden Sie in
       Abschnitt 16 dieser Datenschutzerklärung.
     </p>
 
@@ -373,8 +373,8 @@ function PrivacyPolicy({ de }: { de: boolean }) {
     <h2>8. Optionale E-Mail- und Drittanbieter-Integrationen</h2>
     <p>
       Sie können Docelix freiwillig mit Google Gmail oder Microsoft Outlook/Microsoft 365 verbinden. Nach Ihrer Freigabe
-      verarbeitet Docelix die erforderlichen Kontoangaben, OAuth-Berechtigungen und -Token sowie – abhängig von der
-      ausgewählten Funktion – Nachrichten, Absender:innen, Empfänger:innen, Betreffzeilen, Metadaten und Anhänge. Dies dient
+      verarbeitet Docelix die erforderlichen Kontoangaben, OAuth-Berechtigungen und -Token sowie je nach der
+      ausgewählten Funktion Nachrichten, Absender:innen, Empfänger:innen, Betreffzeilen, Metadaten und Anhänge. Dies dient
       dem Import geschäftlicher Dokumente sowie dem Senden und Beantworten von E-Mails. Rechtsgrundlage ist Art. 6 Abs. 1
       lit. b DSGVO. Sie können die Verbindung in Docelix und in den Sicherheitseinstellungen Ihres Anbieter-Kontos trennen.
     </p>
@@ -437,7 +437,7 @@ function PrivacyPolicy({ de }: { de: boolean }) {
     <h2>13. Übermittlungen in Drittländer</h2>
     <p>
       Einige Anbieter oder deren Unterauftragsverarbeiter können Daten außerhalb des Europäischen Wirtschaftsraums
-      verarbeiten. In solchen Fällen stützen wir die Übermittlung – soweit erforderlich – auf einen Angemessenheitsbeschluss
+      verarbeiten. In solchen Fällen stützen wir die Übermittlung, soweit erforderlich, auf einen Angemessenheitsbeschluss
       der Europäischen Kommission, Standardvertragsklauseln gemäß Art. 46 DSGVO oder eine andere zulässige Garantie und
       prüfen ergänzende Schutzmaßnahmen. Informationen zu den konkret anwendbaren Garantien können Sie bei uns anfordern.
     </p>
@@ -481,7 +481,7 @@ function PrivacyPolicy({ de }: { de: boolean }) {
       Vermeidung unbefugter Offenlegung können wir einen geeigneten Identitätsnachweis verlangen. Außerdem haben Sie das
       Recht, Beschwerde bei einer Datenschutzaufsichtsbehörde einzulegen, insbesondere bei der
       <a href="https://www.dsb.gv.at/" target="_blank" rel="noreferrer"> Österreichischen Datenschutzbehörde</a>,
-      Barichgasse 40–42, 1030 Wien, E-Mail: <a href="mailto:dsb@dsb.gv.at">dsb@dsb.gv.at</a>.
+      Barichgasse 40-42, 1030 Wien, E-Mail: <a href="mailto:dsb@dsb.gv.at">dsb@dsb.gv.at</a>.
     </p>
 
     <h2>17. Änderungen dieser Datenschutzerklärung</h2>
@@ -664,8 +664,8 @@ function PrivacyPolicy({ de }: { de: boolean }) {
       Docelix does not deactivate your ID Austria identity.
     </p>
     <p>
-      Your data protection rights—including access, rectification, erasure, restriction of processing, and objection
-      where applicable—remain unaffected. Further information and our contact details are available in Section 16 of
+      Your data protection rights, including access, rectification, erasure, restriction of processing, and objection
+      where applicable, remain unaffected. Further information and our contact details are available in Section 16 of
       this Privacy Policy.
     </p>
 
@@ -798,7 +798,7 @@ function PrivacyPolicy({ de }: { de: boolean }) {
       unauthorised disclosure, we may request suitable proof of identity. You also have the right to complain to a data
       protection supervisory authority, in particular the
       <a href="https://www.dsb.gv.at/" target="_blank" rel="noreferrer"> Austrian Data Protection Authority</a>,
-      Barichgasse 40–42, 1030 Vienna, email: <a href="mailto:dsb@dsb.gv.at">dsb@dsb.gv.at</a>.
+      Barichgasse 40-42, 1030 Vienna, email: <a href="mailto:dsb@dsb.gv.at">dsb@dsb.gv.at</a>.
     </p>
 
     <h2>17. Changes to this privacy policy</h2>

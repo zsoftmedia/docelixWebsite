@@ -8,7 +8,7 @@
     "extra_userDescription": "Extra seat licences are purchased upfront. Billing starts after payment confirmation, even if the seat is unused. The owner uses one included seat. Pending invitations reserve available seats without another charge.",
     "registerDescription": "A monthly licence covers one additional active production register. A login, browser tab or app refresh does not create a new licence. Decommission a replaced register before reusing its licence.",
     "guided_setupDescription": "Optional one-time remote setup and training, up to 60 minutes. Hardware and payment processing are separate. A booking time must be agreed after payment.",
-    "freeTitle": "Free Startup 2026 — your effective access",
+    "freeTitle": "Your access with Free Startup 2026",
     "freeBody": "Your Free Startup plan includes one user and registers until {{date}} (Vienna time). Additional users are paid separately. Guided setup remains optional.",
     "freeExisting": "Existing paid subscriptions are not cancelled or refunded by Free Startup. Check the billing portal for any continuing charges. Free access does not start an automatic paid subscription.",
     "users": "Internal users",
@@ -138,6 +138,7 @@
     "seats": {
       "title": "Users & subscription",
       "summary": "Your plan includes {{count}} users. The owner counts as one user.",
+      "notAvailable": "Not available yet",
       "totalUsers": "Total users",
       "includedAndExtra": "{{included}} included + {{extra}} additional",
       "perMonth": "/ month",

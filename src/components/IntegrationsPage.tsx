@@ -273,7 +273,7 @@ export function IntegrationsPage({ locale }: { locale: Locale }) {
       locale={locale}
       eyebrow={de ? "Integrationen" : "Integrations"}
       title={de ? "Ihre Tools. Ein verbundener Finanzablauf." : "Your tools. One connected finance workflow."}
-      text={de ? "Verbinden Sie Docelix mit Zahlungs-, E-Mail-, Finanz- und Fiskalsystemen – sicher autorisiert und jederzeit wieder trennbar." : "Connect Docelix with payment, email, financial, and fiscal systems: securely authorised and easy to disconnect at any time."}
+      text={de ? "Verbinden Sie Docelix mit Zahlungs-, E-Mail-, Finanz- und Fiskalsystemen. Sie können die Verbindungen sicher autorisieren und jederzeit wieder trennen." : "Connect Docelix with payment, email, financial, and fiscal systems: securely authorised and easy to disconnect at any time."}
     />
 
     <section className={`${twIntegrationsSection} ${twSectionShell} ${twSectionBlock}`}>

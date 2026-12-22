@@ -90,7 +90,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               <Link className={`${twButton} ${twButtonVariantSmall} mt-auto justify-center w-full min-h-[46px] !bg-[#c84712] hover:!bg-[#a93b0e] !shadow-none`} href={`/${locale}/demo`}>{bookDemo}<Icon name="arrow" size={16}/></Link>
             </div>
             <div className={twMegaFooter}>
-              <span>{de ? "Alle Werkzeuge in einem Workspace – vom Angebot bis zur UVA." : "Every tool in one workspace, from the first quote to the VAT return."}</span>
+              <span>{de ? "Alle Werkzeuge in einem Workspace, vom Angebot bis zur UVA." : "Every tool in one workspace, from the first quote to the VAT return."}</span>
               <nav aria-label={de ? "Weitere Links" : "More links"}>
                 <Link href={`/${locale}/features`}>{de ? "Alle Funktionen" : "All features"}<Icon name="arrow" size={14}/></Link>
                 <Link href={`/${locale}/pricing`}>{de ? "Preise vergleichen" : "Compare pricing"}<Icon name="arrow" size={14}/></Link>

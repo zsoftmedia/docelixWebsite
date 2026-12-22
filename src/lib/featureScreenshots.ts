@@ -8,7 +8,7 @@ export type ProductScreenshot = {
   width: number;
   height: number;
   alt: { de: string; en: string };
-  /** Optional crop so a full app window stays readable in a half-width column: zoom factor and the left/top edge (0–1). */
+  /** Optional crop so a full app window stays readable in a half-width column: zoom factor and the left/top edge (0 to 1). */
   crop?: { zoom: number; x: number; y: number; aspect: string };
 };
 
