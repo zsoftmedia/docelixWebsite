@@ -28,13 +28,13 @@ const solutionSlugs = ["quotations", "freelancers", "business-owners", "saas-onl
 
 export function generateStaticParams() { return locales.map((lang) => ({ lang })); }
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> { const params = await props.params;
   if (!isLocale(params.lang)) return {};
   const de = params.lang === "de";
   return pageMetadata({ locale: params.lang, path: "/solutions", title: de ? "Lösungen für Freelancer:innen und KMU" : "Solutions for freelancers and SMEs", description: de ? "Entdecken Sie Docelix-Abläufe für Rechnungen, Zahlungserinnerungen, Stripe-Import, österreichische Rechnungen und Zusammenarbeit mit der Steuerberatung." : "Explore Docelix workflows for invoices, payment reminders, Stripe import, Austrian invoicing, and tax-adviser collaboration." });
 }
 
-export default function SolutionsPage({ params }: { params: { lang: string } }) {
+export default async function SolutionsPage(props: { params: Promise<{ lang: string }> }) { const params = await props.params;
   if (!isLocale(params.lang)) notFound();
   const locale: Locale = params.lang;
   const de = locale === "de";

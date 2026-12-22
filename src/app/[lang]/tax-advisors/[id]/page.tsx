@@ -19,11 +19,10 @@ import { getPublicAdviser } from "@/lib/marketingApi";
 import { pageMetadata } from "@/lib/seo";
 import { isLocale } from "@/lib/site";
 
-type PageProps = { params: { lang: string; id: string } };
+type PageProps = { params: Promise<{ lang: string; id: string }> };
 
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {};
   const t = getAdviserCopy(params.lang).meta;
   const adviser = await getPublicAdviser(params.id);
@@ -47,7 +46,8 @@ export async function generateMetadata({
   });
 }
 
-export default async function AdviserPage({ params }: PageProps) {
+export default async function AdviserPage(props: PageProps) {
+  const params = await props.params;
   if (!isLocale(params.lang)) notFound();
   const locale = params.lang;
   const t = getAdviserCopy(locale);

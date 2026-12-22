@@ -41,10 +41,12 @@ export const metadata: Metadata = {
 
 export function generateStaticParams() { return locales.map((lang) => ({ lang })); }
 
-export default function LocaleLayout({ children, params }: { children: React.ReactNode; params: { lang: string } }) {
+export default async function LocaleLayout(props: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
+  const { children } = props;
+  const params = await props.params;
   if (!isLocale(params.lang)) notFound();
-  // Every page renders per request so it can carry the CSP nonce (src/middleware.ts); Next adds it to its scripts.
-  const nonce = getNonce();
+  // Every page renders per request so it can carry the CSP nonce (src/proxy.ts); Next adds it to its scripts.
+  const nonce = await getNonce();
   return <html className={documentClasses} lang={params.lang}>
     <head>{gtmId && <GoogleTagManager id={gtmId} nonce={nonce}/>}</head>
     <body className="m-0 bg-white text-brand-ink antialiased"><a className={twSkipLink} href="#main">{params.lang === "de" ? "Zum Inhalt springen" : "Skip to content"}</a><SiteHeader locale={params.lang}/><div id="main">{children}</div><SiteFooter locale={params.lang}/><CookieConsent locale={params.lang}/>{plausibleDomain && <><script defer data-domain={plausibleDomain} src={plausibleScriptSrc} nonce={nonce} suppressHydrationWarning/><SignupTracking/></>}</body></html>;

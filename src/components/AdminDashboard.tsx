@@ -83,6 +83,8 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  // Whether the dashboard data has arrived for the current session; until then the dashboard shows "Loading".
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     if (!client) return;
@@ -91,36 +93,42 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
     return () => data.subscription.unsubscribe();
   }, [client]);
 
+  const accessToken = session?.access_token;
   const adminFetch = useCallback(async (path: string, init: RequestInit = {}) => {
-    if (!session?.access_token) throw new Error(de ? "Bitte melden Sie sich erneut an." : "Please sign in again.");
+    if (!accessToken) throw new Error(de ? "Bitte melden Sie sich erneut an." : "Please sign in again.");
     const response = await fetch(path, {
       ...init,
-      headers: { "content-type": "application/json", authorization: `Bearer ${session.access_token}`, "x-app-language": locale, ...(init.headers || {}) },
+      headers: { "content-type": "application/json", authorization: `Bearer ${accessToken}`, "x-app-language": locale, ...(init.headers || {}) },
       cache: "no-store",
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.error || (de ? "Die Anfrage ist fehlgeschlagen." : "The request failed."));
     return result;
-  }, [de, locale, session?.access_token]);
+  }, [de, locale, accessToken]);
 
-  const loadDashboard = useCallback(async () => {
+  // Sets state only in the promise callbacks, after the requests return, so the effect below can call it on sign-in.
+  const fetchDashboard = useCallback(() => Promise.all([
+    adminFetch("/api/admin/demo-requests"),
+    adminFetch("/api/admin/blog-posts"),
+  ]).then(([requestResult, postResult]) => {
+    setRequests(requestResult.data || []);
+    setPosts(postResult.data || []);
+    setError("");
+  }, (cause) => {
+    setError(cause instanceof Error ? cause.message : (de ? "Daten konnten nicht geladen werden." : "Could not load data."));
+  }).finally(() => {
+    setLoading(false);
+    setLoaded(true);
+  }), [adminFetch, de]);
+
+  const loadDashboard = useCallback(() => {
     setLoading(true);
     setError("");
-    try {
-      const [requestResult, postResult] = await Promise.all([
-        adminFetch("/api/admin/demo-requests"),
-        adminFetch("/api/admin/blog-posts"),
-      ]);
-      setRequests(requestResult.data || []);
-      setPosts(postResult.data || []);
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : (de ? "Daten konnten nicht geladen werden." : "Could not load data."));
-    } finally {
-      setLoading(false);
-    }
-  }, [adminFetch, de]);
+    return fetchDashboard();
+  }, [fetchDashboard]);
 
-  useEffect(() => { if (session) void loadDashboard(); }, [session, loadDashboard]);
+  useEffect(() => { if (session) void fetchDashboard(); }, [session, fetchDashboard]);
+  const busy = loading || (!!session && !loaded);
 
   async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -134,7 +142,7 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
 
   async function signOut() {
     await client?.auth.signOut();
-    setSession(null); setRequests([]); setPosts([]);
+    setSession(null); setRequests([]); setPosts([]); setLoaded(false);
   }
 
   async function updateStatus(id: string, status: DemoRequest["status"]) {
@@ -200,14 +208,14 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
     <div className={twAdminTabs} role="tablist">
       <button type="button" role="tab" aria-selected={tab === "requests"} className={tab === "requests" ? "is-active" : ""} onClick={() => setTab("requests")}>{de ? "Demo-Anfragen" : "Demo requests"} <span>{requests.length}</span></button>
       <button type="button" role="tab" aria-selected={tab === "blog"} className={tab === "blog" ? "is-active" : ""} onClick={() => setTab("blog")}>{de ? "Blog" : "Blog"} <span>{posts.length}</span></button>
-      <button type="button" className="admin-refresh" onClick={() => void loadDashboard()} disabled={loading}>{de ? "Aktualisieren" : "Refresh"} ↻</button>
+      <button type="button" className="admin-refresh" onClick={() => void loadDashboard()} disabled={busy}>{de ? "Aktualisieren" : "Refresh"} ↻</button>
     </div>
     {error && <p className={`${twAdminError} ${twAdminAlert}`} role="alert">{error}</p>}
     {notice && <p className={twAdminNotice} role="status">{notice}</p>}
-    {loading && <p className={twAdminLoading}>{de ? "Wird geladen …" : "Loading …"}</p>}
+    {busy && <p className={twAdminLoading}>{de ? "Wird geladen …" : "Loading …"}</p>}
 
     {tab === "requests" && <div className={twAdminRequests}>
-      {requests.length === 0 && !loading && <div className={twAdminEmpty}><h2>{de ? "Noch keine Anfragen" : "No demo requests yet"}</h2><p>{de ? "Neue Anfragen aus dem Website-Formular erscheinen hier." : "New website requests will appear here."}</p></div>}
+      {requests.length === 0 && !busy && <div className={twAdminEmpty}><h2>{de ? "Noch keine Anfragen" : "No demo requests yet"}</h2><p>{de ? "Neue Anfragen aus dem Website-Formular erscheinen hier." : "New website requests will appear here."}</p></div>}
       {requests.map((request) => <article className={twAdminRequest} key={request.id}>
         <div className={twAdminRequestPartMain}><div className={twAdminRequestPartHeading}><h2>{request.first_name} {request.last_name}</h2><time dateTime={request.created_at}>{new Intl.DateTimeFormat(de ? "de-AT" : "en-AT", { dateStyle: "medium", timeStyle: "short" }).format(new Date(request.created_at))}</time></div>
           <p className={twAdminRequestPartCompany}>{request.company}{request.team_size ? <span> · {de ? "Team" : "Team"} {request.team_size}</span> : null}</p>

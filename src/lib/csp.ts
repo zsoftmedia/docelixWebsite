@@ -1,5 +1,5 @@
 /**
- * Content Security Policy for the website, built per request with a fresh nonce (see src/middleware.ts).
+ * Content Security Policy for the website, built per request with a fresh nonce (see src/proxy.ts).
  *
  * Scripts: only those carrying the request's nonce run. Next adds the nonce to its own scripts when it finds it in the
  * request's CSP header; 'strict-dynamic' lets those scripts load the page's chunks. No inline event handlers, no eval

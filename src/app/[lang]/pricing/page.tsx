@@ -5,10 +5,10 @@ import { SubscriptionPlans } from '@/components/SubscriptionPlans';
 import { pageMetadata } from '@/lib/seo';
 import { isLocale } from '@/lib/site';
 
-// Rendered per request like every page, so its scripts carry the CSP nonce (src/middleware.ts). Do not force-static:
+// Rendered per request like every page, so its scripts carry the CSP nonce (src/proxy.ts). Do not force-static:
 // a cached page keeps an old nonce (or none) and the browser blocks all of its scripts.
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> { const params = await props.params;
   if (!isLocale(params.lang)) return {};
   const de = params.lang === 'de';
   return pageMetadata({
@@ -21,7 +21,7 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
   });
 }
 
-export default function Page({ params }: { params: { lang: string } }) {
+export default async function Page(props: { params: Promise<{ lang: string }> }) { const params = await props.params;
   if (!isLocale(params.lang)) return null;
   return <main className={s.subscriptionPage}><SubscriptionPlans locale={params.lang} /></main>;
 }

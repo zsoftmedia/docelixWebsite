@@ -14,7 +14,7 @@ export function generateStaticParams() {
   return locales.flatMap((lang) => allowed.map((slug) => ({ lang, slug })));
 }
 
-export function generateMetadata({ params }: { params: { lang: string; slug: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string; slug: string }> }): Promise<Metadata> { const params = await props.params;
   if (!isLocale(params.lang) || !allowed.includes(params.slug)) return {};
 
   const de = params.lang === "de";
@@ -844,7 +844,7 @@ function CookiePolicy({ de }: { de: boolean }) {
   </>;
 }
 
-export default function Page({ params }: { params: { lang: string; slug: string } }) {
+export default async function Page(props: { params: Promise<{ lang: string; slug: string }> }) { const params = await props.params;
   if (!isLocale(params.lang) || !allowed.includes(params.slug)) notFound();
 
   const de = params.lang === "de";

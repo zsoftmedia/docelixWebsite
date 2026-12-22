@@ -18,7 +18,7 @@ import { isLocale, type Locale } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { renderMarkdown } from "@/lib/renderMarkdown";
 
-type PageParams = { params: { lang: string; slug: string } };
+type PageParams = { params: Promise<{ lang: string; slug: string }> };
 
 const copy = {
   de: {
@@ -65,7 +65,8 @@ async function findPost(locale: Locale, slug: string): Promise<{ post: BlogPost;
 const articleAlternates = (post: BlogPost) =>
   Object.fromEntries([...(post.translations ?? []), post].map((item) => [item.locale, `/blog/${item.slug}`])) as Partial<Record<Locale, string>>;
 
-export async function generateMetadata({ params }: PageParams): Promise<Metadata> {
+export async function generateMetadata(props: PageParams): Promise<Metadata> {
+  const params = await props.params;
   if (!isLocale(params.lang)) return {};
   const t = copy[params.lang];
   const found = await findPost(params.lang, params.slug);
@@ -81,7 +82,8 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
   });
 }
 
-export default async function BlogArticlePage({ params }: PageParams) {
+export default async function BlogArticlePage(props: PageParams) {
+  const params = await props.params;
   if (!isLocale(params.lang)) notFound();
   const locale = params.lang;
   const t = copy[locale];

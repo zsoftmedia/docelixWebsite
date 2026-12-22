@@ -27,14 +27,18 @@ export function AdviserFilters({ locale, cities, initial }: { locale: Locale; ci
   const [role, setRole] = useState<string>(initial.role ?? "");
   const [city, setCity] = useState(initial.city ?? "");
   const firstRender = useRef(true);
-  const searchInput = useRef<HTMLInputElement>(null);
+  const [searchFocused, setSearchFocused] = useState(false);
 
   // Follow the URL when it changes from outside (clear filters, back/forward), but never under someone's typing.
-  useEffect(() => {
+  // Adjusted during render rather than in an effect, so the form never shows the old filters for a frame.
+  const urlFilters = `${initial.role ?? ""}|${initial.city ?? ""}|${initial.q ?? ""}`;
+  const [syncedFilters, setSyncedFilters] = useState(urlFilters);
+  if (urlFilters !== syncedFilters) {
+    setSyncedFilters(urlFilters);
     setRole(initial.role ?? "");
     setCity(initial.city ?? "");
-    if (document.activeElement !== searchInput.current) setQ(initial.q ?? "");
-  }, [initial.role, initial.city, initial.q]);
+    if (!searchFocused) setQ(initial.q ?? "");
+  }
 
   // A filter change always starts again at page 1.
   const apply = (next: { q: string; role: string; city: string }) => {
@@ -69,7 +73,7 @@ export function AdviserFilters({ locale, cities, initial }: { locale: Locale; ci
       {t.search}
       <span className="relative block">
         <LuSearch aria-hidden className="pointer-events-none absolute bottom-0 left-3 top-0 my-auto text-brand-muted" size={18}/>
-        <input ref={searchInput} type="search" name="q" maxLength={100} className={`${FIELD} box-border w-full pl-10`} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.searchPlaceholder}/>
+        <input onFocus={() => setSearchFocused(true)} onBlur={() => setSearchFocused(false)} type="search" name="q" maxLength={100} className={`${FIELD} box-border w-full pl-10`} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.searchPlaceholder}/>
       </span>
     </label>
     <label className={`${LABEL} md:w-52`}>

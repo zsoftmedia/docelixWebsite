@@ -2,6 +2,8 @@
 
 import { twEyebrow } from "@/styles/shared";
 import {
+  twBannerAccept,
+  twBannerNecessary,
   twCookieAction,
   twCookieActionVariantPrimary,
   twCookieActionVariantSecondary,
@@ -23,7 +25,7 @@ import {
   twFooterCookieSettings,
 } from "@/styles/CookieConsent";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import { analyticsProvider, gtmId } from "@/lib/analytics";
 import type { Locale } from "@/lib/site";
@@ -49,12 +51,14 @@ type StoredConsent = Preferences & {
 
 const necessaryOnly: Preferences = { necessary: true, analytics: false, marketing: false };
 
-function readConsent(): StoredConsent | null {
-  const raw = document.cookie
+function readRawConsent(): string {
+  return document.cookie
     .split("; ")
     .find((item) => item.startsWith(`${CONSENT_COOKIE}=`))
-    ?.slice(CONSENT_COOKIE.length + 1);
+    ?.slice(CONSENT_COOKIE.length + 1) ?? "";
+}
 
+function parseConsent(raw: string | null): StoredConsent | null {
   if (!raw) return null;
 
   try {
@@ -66,10 +70,20 @@ function readConsent(): StoredConsent | null {
   }
 }
 
+const CONSENT_CHANGE_EVENT = "docelix:cookie-consent";
+
+// The consent cookie as an external store: null on the server and during hydration, then the cookie's value
+// ("" when there is none). publishPreferences fires the change event after every save.
+function subscribeConsent(onChange: () => void) {
+  window.addEventListener(CONSENT_CHANGE_EVENT, onChange);
+  return () => window.removeEventListener(CONSENT_CHANGE_EVENT, onChange);
+}
+const serverConsent = () => null;
+
 function publishPreferences(preferences: Preferences) {
   document.documentElement.dataset.cookieAnalytics = String(preferences.analytics);
   document.documentElement.dataset.cookieMarketing = String(preferences.marketing);
-  window.dispatchEvent(new CustomEvent("docelix:cookie-consent", { detail: preferences }));
+  window.dispatchEvent(new CustomEvent(CONSENT_CHANGE_EVENT, { detail: preferences }));
 }
 
 function writeConsent(preferences: Preferences) {
@@ -96,22 +110,26 @@ export function CookieSettingsButton({ locale }: { locale: Locale }) {
 export function CookieConsent({ locale }: { locale: Locale }) {
   const de = locale === "de";
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const [ready, setReady] = useState(false);
-  const [hasChoice, setHasChoice] = useState(false);
+  const raw = useSyncExternalStore(subscribeConsent, readRawConsent, serverConsent);
+  const stored = useMemo<Preferences | null>(() => {
+    const saved = parseConsent(raw);
+    return saved ? { necessary: true, analytics: saved.analytics, marketing: saved.marketing } : null;
+  }, [raw]);
+  // The choice made on this page, in case the browser refuses to store the cookie.
+  const [savedNow, setSavedNow] = useState<Preferences | null>(null);
+  // Unsaved toggles in the settings dialog; null shows the current choice.
+  const [draft, setDraft] = useState<Preferences | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [preferences, setPreferences] = useState<Preferences>(necessaryOnly);
+  const current = savedNow ?? stored;
+  const hasChoice = current !== null;
+  const preferences = draft ?? current ?? necessaryOnly;
+  const setPreferences = setDraft;
 
   useEffect(() => {
-    const saved = readConsent();
-    if (saved) {
-      const next = { necessary: true, analytics: saved.analytics, marketing: saved.marketing } as Preferences;
-      setPreferences(next);
-      setHasChoice(true);
-      publishPreferences(next);
-    }
-    setReady(true);
+    const saved = parseConsent(readRawConsent());
+    if (saved) publishPreferences({ necessary: true, analytics: saved.analytics, marketing: saved.marketing });
 
-    const openSettings = () => setSettingsOpen(true);
+    const openSettings = () => { setDraft(null); setSettingsOpen(true); };
     window.addEventListener(OPEN_SETTINGS_EVENT, openSettings);
     return () => window.removeEventListener(OPEN_SETTINGS_EVENT, openSettings);
   }, []);
@@ -128,12 +146,12 @@ export function CookieConsent({ locale }: { locale: Locale }) {
 
   function save(next: Preferences) {
     writeConsent(next);
-    setPreferences(next);
-    setHasChoice(true);
+    setSavedNow(next);
+    setDraft(null);
     setSettingsOpen(false);
   }
 
-  if (!ready) return null;
+  if (raw === null) return null;
 
   return <>
     {!hasChoice && !settingsOpen && <section className={twCookieBanner} role="dialog" aria-labelledby="cookie-banner-title" aria-describedby="cookie-banner-description">
@@ -146,8 +164,8 @@ export function CookieConsent({ locale }: { locale: Locale }) {
         } <Link href={`/${locale}/legal/cookies`}>{de ? "Cookie-Richtlinie" : "Cookie policy"}</Link></p>
       </div>
       <div className={twCookieBannerPartActions}>
-        <button className={`${twCookieAction} ${twCookieActionVariantSecondary}`} type="button" onClick={() => save(necessaryOnly)}>{de ? "Nur notwendige" : "Necessary only"}</button>
-        <button className={`${twCookieAction} ${twCookieActionVariantPrimary}`} type="button" onClick={() => save({ necessary: true, analytics: true, marketing: true })}>{de ? "Alle akzeptieren" : "Accept all"}</button>
+        <button className={`${twCookieAction} ${twBannerNecessary}`} type="button" onClick={() => save(necessaryOnly)}>{de ? "Nur notwendige" : "Necessary only"}</button>
+        <button className={`${twCookieAction} ${twBannerAccept}`} type="button" onClick={() => save({ necessary: true, analytics: true, marketing: true })}>{de ? "Alle akzeptieren" : "Accept all"}</button>
         <button className={twCookieSettingsLink} type="button" onClick={() => setSettingsOpen(true)}>{de ? "Einstellungen" : "Settings"}</button>
       </div>
     </section>}

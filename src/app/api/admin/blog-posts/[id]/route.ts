@@ -1,4 +1,5 @@
 import { proxyAdminRequest } from "@/lib/marketingApi";
-export function PATCH(request: Request, context: { params: { id: string } }) {
-  return proxyAdminRequest(request, `blog-posts/${encodeURIComponent(context.params.id)}`);
+export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
+  const { id } = await context.params;
+  return proxyAdminRequest(request, `blog-posts/${encodeURIComponent(id)}`);
 }

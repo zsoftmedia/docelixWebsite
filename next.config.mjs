@@ -1,4 +1,4 @@
-/** Security headers for every response. The Content Security Policy is set per request in src/middleware.ts (nonce). */
+/** Security headers for every response. The Content Security Policy is set per request in src/proxy.ts (nonce). */
 const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=31536000" },
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -13,6 +13,9 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Not experimental.inlineCss: tried with Next 16 (2026-12-22). The site CSS (~226 KB raw) went into every page twice
+  // (<style> plus the RSC payload), HTML grew 57 → 141 KB, the hero image loaded later and mobile Lighthouse fell from
+  // 92–94 to 77–84. A separate, cacheable stylesheet is faster for a stylesheet this size.
   // Keep development and production artifacts separate. This prevents an
   // active `next dev` process from reading chunks replaced by `next build`.
   distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",

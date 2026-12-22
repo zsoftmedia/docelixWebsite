@@ -8,7 +8,7 @@ import { buildContentSecurityPolicy, createNonce } from "@/lib/csp";
  * CSP_REPORT_ONLY=true sends the policy as Content-Security-Policy-Report-Only, to watch a deploy in the browser console
  * before enforcing it.
  */
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const nonce = createNonce();
   const policy = buildContentSecurityPolicy(nonce);
   const header = process.env.CSP_REPORT_ONLY === "true" ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy";

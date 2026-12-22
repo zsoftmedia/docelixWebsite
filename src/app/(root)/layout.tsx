@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RedirectLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  // Every page renders per request so it can carry the CSP nonce (src/middleware.ts).
-  getNonce();
+export default async function RedirectLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // Every page renders per request so it can carry the CSP nonce (src/proxy.ts).
+  await getNonce();
   return <html className={documentClasses} lang="de"><body className="m-0 bg-white text-brand-ink antialiased">{children}</body></html>;
 }

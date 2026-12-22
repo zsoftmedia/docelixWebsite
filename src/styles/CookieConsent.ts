@@ -1,40 +1,40 @@
 export const twCookieAction = [
-  "min-h-[42px] p-[0_16px] [border:1px_solid_theme(colors.brand.primary)] rounded-[8px] [font:inherit] text-[.72rem] font-[750]",
+  "min-h-[42px] p-[0_16px] border border-solid rounded-[8px] [font:inherit] text-[.72rem] font-[750]",
   "cursor-pointer focus-visible:[outline:3px_solid_rgba(75,143,232,.45)] focus-visible:[outline-offset:2px]",
 ].join(" ");
 
 export const twCookieActionVariantPrimary = [
-  "cookie-action--primary [&.cookie-action--primary]:text-white [&.cookie-action--primary]:bg-brand-primary",
+  "border-brand-primary cookie-action--primary [&.cookie-action--primary]:text-white [&.cookie-action--primary]:bg-brand-primary",
   "[&.cookie-action--primary:hover]:bg-brand-primary-hover",
 ].join(" ");
 
 export const twCookieActionVariantSecondary = [
-  "cookie-action--secondary [&.cookie-action--secondary]:text-brand-primary [&.cookie-action--secondary]:bg-white",
+  "border-brand-primary cookie-action--secondary [&.cookie-action--secondary]:text-brand-primary [&.cookie-action--secondary]:bg-white",
   "[&.cookie-action--secondary:hover]:bg-brand-blue-soft",
 ].join(" ");
 
 export const twCookieBanner = [
-  "w-[min(1180px,_calc(100%_-_32px))] p-[22px] fixed z-[500] left-[50%] bottom-[18px] grid",
-  "grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-[18px] text-brand-ink bg-[rgba(255,255,255,.98)]",
-  "[border:1px_solid_#ccd8e1] rounded-[16px] [box-shadow:0_24px_70px_rgba(7,31,54,.24)]",
-  "[transform:translateX(-50%)] [backdrop-filter:blur(18px)] down-900:grid-cols-[48px_1fr]",
-  "down-680:w-[calc(100%_-_20px)] down-680:bottom-2.5 down-680:p-[17px] down-680:grid-cols-[40px_1fr]",
-  "down-680:gap-3",
+  "fixed inset-x-0 bottom-0 z-[500] bg-brand-navy text-white [box-shadow:0_-4px_20px_rgba(11,43,74,.1)]",
+  "grid grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-5 px-[max(24px,calc((100%_-_1280px)/2))]",
+  "pt-5 pb-[calc(20px_+_env(safe-area-inset-bottom))] max-h-[85dvh] overflow-y-auto",
+  "down-900:grid-cols-[40px_minmax(0,1fr)] down-900:gap-3 down-680:grid-cols-1 down-680:px-4 down-680:pt-4",
 ].join(" ");
 
+export const twBannerAccept = "bg-white text-brand-navy border-white hover:bg-blue-50";
+export const twBannerNecessary = "bg-transparent text-white border-[#91abc1] hover:bg-white/10";
+
 export const twCookieBannerPartActions = [
-  "grid grid-cols-[repeat(2,minmax(135px,1fr))] gap-2 down-900:[grid-column:1/-1]",
-  "down-900:grid-cols-[repeat(2,1fr)] down-680:grid-cols-[1fr]",
+  "flex items-center justify-center gap-3 down-900:col-span-full down-680:grid down-680:grid-cols-2 down-680:gap-2",
+  "[&_button]:text-sm [&_button]:font-semibold [&_button]:min-h-[44px] down-680:[&_button]:px-1 down-680:[&_button]:text-[13px]",
 ].join(" ");
 
 export const twCookieBannerPartCopy = [
-  "[&_h2]:m-[0_0_6px] [&_h2]:text-brand-navy [&_h2]:text-[1rem] [&_p]:m-0 [&_p]:text-[.72rem] [&_p]:leading-[1.55]",
-  "[&_a]:text-brand-blue [&_a]:underline [&_a]:[text-underline-offset:3px] down-680:[&_h2]:text-[.9rem]",
+  "[&_h2]:m-0 [&_h2]:text-white [&_h2]:text-base [&_p]:mt-1 [&_p]:mb-0 [&_p]:text-[13px] [&_p]:leading-relaxed [&_p]:text-[#d4e2ee]",
+  "[&_a]:text-white [&_a]:underline [&_a]:underline-offset-2",
 ].join(" ");
 
 export const twCookieBannerPartIcon = [
-  "w-12 h-12 grid [place-items:center] text-brand-blue bg-brand-blue-soft rounded-[12px] down-680:w-10",
-  "down-680:h-10",
+  "w-10 h-10 grid place-items-center text-[#99e7d7] bg-white/10 rounded-full down-680:hidden",
 ].join(" ");
 
 export const twCookieCurrentStatus = [
@@ -80,9 +80,7 @@ export const twCookiePreferenceVariantLocked = [
 export const twCookiePreferences = "mt-6 [border:1px_solid_theme(colors.brand.line)] rounded-[12px]";
 
 export const twCookieSettingsLink = [
-  "[grid-column:1/-1] p-[3px] text-[#526777] [background:none] [border:0] [font:inherit] text-[.68rem] font-bold",
-  "underline [text-underline-offset:3px] cursor-pointer focus-visible:[outline:3px_solid_rgba(75,143,232,.45)]",
-  "focus-visible:[outline-offset:2px] down-680:[grid-column:auto]",
+  "col-span-full px-2 text-white bg-transparent border-0 underline underline-offset-4 cursor-pointer focus-visible:outline-white",
 ].join(" ");
 
 export const twCookieSwitch = [

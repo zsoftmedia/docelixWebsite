@@ -94,14 +94,14 @@ const solutionDetails: Record<Locale, Record<string, Detail>> = {
 
 export function generateStaticParams() { return locales.flatMap((lang) => solutionSlugs.map((slug) => ({ lang, slug }))); }
 
-export function generateMetadata({ params }: { params: { lang: string; slug: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string; slug: string }> }): Promise<Metadata> { const params = await props.params;
   if (!isLocale(params.lang)) return {};
   const data = solutionData[params.lang][params.slug as keyof typeof solutionData.de];
   if (!data) return {};
   return pageMetadata({ locale: params.lang, path: `/solutions/${params.slug}`, title: data[0], description: data[2] });
 }
 
-export default function Page({ params }: { params: { lang: string; slug: string } }) {
+export default async function Page(props: { params: Promise<{ lang: string; slug: string }> }) { const params = await props.params;
   if (!isLocale(params.lang)) notFound();
   const locale: Locale = params.lang;
   const data = solutionData[locale][params.slug as keyof typeof solutionData.de];

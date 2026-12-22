@@ -3,7 +3,7 @@ import { WinningGiftForm } from "@/components/WinningGiftForm";
 import { pageMetadata } from "@/lib/seo";
 import { isLocale } from "@/lib/site";
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> { const params = await props.params;
   if (!isLocale(params.lang)) return {};
   const de = params.lang === "de";
   return {
@@ -20,7 +20,7 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
   };
 }
 
-export default function Page({ params }: { params: { lang: string } }) {
+export default async function Page(props: { params: Promise<{ lang: string }> }) { const params = await props.params;
   if (!isLocale(params.lang)) return null;
   return <WinningGiftForm locale={params.lang} />;
 }

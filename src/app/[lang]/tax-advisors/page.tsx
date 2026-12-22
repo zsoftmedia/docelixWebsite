@@ -22,14 +22,13 @@ import { pageMetadata } from "@/lib/seo";
 import { isLocale } from "@/lib/site";
 
 type PageProps = {
-  params: { lang: string };
-  searchParams: Record<string, string | string[] | undefined>;
+  params: Promise<{ lang: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-export function generateMetadata({
-  params,
-  searchParams,
-}: PageProps): Metadata {
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+  const params = await props.params;
+  const searchParams = await props.searchParams;
   if (!isLocale(params.lang)) return {};
   const t = getAdviserCopy(params.lang).meta;
   const meta = pageMetadata({
@@ -45,10 +44,9 @@ export function generateMetadata({
   return filtered ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
 
-export default async function TaxAdvisorsPage({
-  params,
-  searchParams,
-}: PageProps) {
+export default async function TaxAdvisorsPage(props: PageProps) {
+  const params = await props.params;
+  const searchParams = await props.searchParams;
   if (!isLocale(params.lang)) notFound();
   const locale = params.lang;
   const t = getAdviserCopy(locale);

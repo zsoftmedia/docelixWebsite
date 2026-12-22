@@ -20,7 +20,7 @@ import { getPublishedPosts } from "@/lib/marketingApi";
 import { isLocale } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> { const params = await props.params;
   if (!isLocale(params.lang)) return {};
   const de = params.lang === "de";
   return pageMetadata({
@@ -31,7 +31,7 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
   });
 }
 
-export default async function BlogIndexPage({ params }: { params: { lang: string } }) {
+export default async function BlogIndexPage(props: { params: Promise<{ lang: string }> }) { const params = await props.params;
   if (!isLocale(params.lang)) notFound();
   const de = params.lang === "de";
   const posts = await getPublishedPosts(params.lang);
@@ -44,7 +44,9 @@ export default async function BlogIndexPage({ params }: { params: { lang: string
     <section className={`${twBlogGrid} ${twSectionShell}`} aria-label={de ? "Blogartikel" : "Blog articles"}>
       {posts.length ? posts.map((post) => <article className={twBlogCard} key={post.id}>
         <Link className={twBlogCardPartLink} href={`/${params.lang}/blog/${post.slug}`}>
-          {post.cover_image_url ? <div className={twBlogCardPartImage}><img src={post.cover_image_url} alt="" loading="lazy"/></div> : <div className={`${twBlogCardPartImage} ${twBlogCardPartImageVariantPlaceholder}`}><span>Docelix Journal</span></div>}
+          {post.cover_image_url ? <div className={twBlogCardPartImage}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- cover images are on arbitrary hosts; next/image would need every host allowed */}
+            <img src={post.cover_image_url} alt="" loading="lazy"/></div> : <div className={`${twBlogCardPartImage} ${twBlogCardPartImageVariantPlaceholder}`}><span>Docelix Journal</span></div>}
           <div className={twBlogCardPartBody}>
             <span className={twBlogCardPartDate}>{post.published_at ? new Intl.DateTimeFormat(de ? "de-AT" : "en-AT", { dateStyle: "long" }).format(new Date(post.published_at)) : ""}</span>
             <h2>{post.title}</h2><p>{post.excerpt}</p>
