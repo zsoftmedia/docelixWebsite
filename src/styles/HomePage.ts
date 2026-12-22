@@ -30,16 +30,14 @@ export const twBusinessShowcasePartContent = [
 ].join(" ");
 
 export const twHero = [
-  "hero min-h-[auto] pt-[var(--space-page-top)] grid grid-cols-[1fr] [justify-items:center]",
-  "items-start gap-4 [&_h1]:m-[0_auto_18px] [&_h1]:[font-family:inherit]",
-  "[&_h1]:text-[clamp(2rem,_6vw,_4.5rem)] [&_h1]:font-bold [&_h1]:leading-[1.1] [&_h1]:tracking-[-.035em]",
-  "[&_h1]:text-balance [&_h1]:[overflow-wrap:anywhere] [&_h1]:text-brand-navy down-1150:grid-cols-[1fr]",
-  "down-1150:overflow-hidden down-900:min-h-[auto]",
-  "down-680:gap-3 down-680:[&_h1]:text-[clamp(1.5rem,_8.1vw,_3rem)]",
+  "hero grid grid-cols-[minmax(0,42fr)_minmax(0,58fr)] items-center gap-10 py-10",
+  "[&_h1]:m-[0_0_14px] [&_h1]:[font-family:inherit] [&_h1]:font-bold [&_h1]:leading-[1.1]",
+  "[&_h1]:text-[clamp(2.5rem,3.65vw,3.25rem)] [&_h1]:tracking-[-.035em] [&_h1]:text-brand-navy",
+  "down-1150:grid-cols-1 down-1150:gap-6 down-1150:py-6 down-1150:[&_h1]:text-[clamp(1.5rem,8vw,3rem)]",
 ].join(" ");
 
 export const twHeroActions = [
-  "hero-actions mt-7 flex flex-wrap justify-center gap-3 [&_.button]:min-h-[52px]",
+  "hero-actions mt-5 flex flex-wrap down-1150:justify-center gap-3 [&_.button]:min-h-[48px]",
   "[&_.button]:[padding-inline:24px] [&_.button]:rounded-[12px] [&_.button]:text-[.975rem]",
   "[&_.button--secondary]:border-[#becdda] [&_.button--secondary]:text-brand-navy",
   "[&_.button--secondary]:[box-shadow:0_2px_5px_#0b2b4a09]",
@@ -48,15 +46,15 @@ export const twHeroActions = [
 ].join(" ");
 
 export const twHeroCopy = [
-  "hero-copy hero-enter w-full max-w-[1120px] mx-auto relative z-[2] text-center [&_>_p]:max-w-[42rem] [&_>_p]:m-[0_auto]",
-  "[&_>_p]:text-[clamp(1.0625rem,_1.6vw,_1.25rem)] [&_>_p]:leading-[1.55] [&_>_p]:text-balance",
-  "[&_>_p]:text-[#394f65] [&_>_.hero-offer-note]:mt-3.5 [&_>_.hero-offer-note]:text-[.875rem]",
-  "[&_>_.hero-offer-note]:text-[#506176] down-1150:max-w-[760px] down-680:[&_.hero-actions]:mt-6",
+  "hero-copy hero-enter w-full max-w-[1120px] mx-auto relative z-[2] text-left down-1150:text-center [&_>_p]:max-w-[42rem] [&_>_p]:m-[0_auto]",
+  "[&_>_p]:text-[clamp(1rem,_1.3vw,_1.125rem)] [&_>_p]:leading-[1.55] down-1150:[&_>_p]:text-balance",
+  "[&_>_p]:text-[#394f65] [&_>_.hero-offer-note]:mt-2.5 [&_>_.hero-offer-note]:text-[.875rem]",
+  "[&_>_.hero-offer-note]:text-[#506176] down-1150:max-w-[760px] down-680:[&_.hero-actions]:mt-4",
   "down-680:[&_.hero-actions_.button]:w-[min(100%,_22rem)]",
 ].join(" ");
 
 export const twHeroOffer = [
-  "inline-flex mb-5 items-center gap-2 p-[6px_14px] [border:1px_solid_#b9dccf] rounded-full bg-[#eef8f4] text-[#096653]",
+  "inline-flex mb-3 items-center gap-2 p-[6px_14px] [border:1px_solid_#b9dccf] rounded-full bg-[#eef8f4] text-[#096653]",
   "text-balance leading-[1.4] text-[.86rem] font-bold no-underline [transition:background_.2s,_border-color_.2s]",
   "hover:bg-[#e1f3ec] hover:border-brand-green focus-visible:[outline:3px_solid_theme(colors.brand.blue)]",
   "focus-visible:[outline-offset:3px]",
@@ -64,8 +62,8 @@ export const twHeroOffer = [
 
 export const twHomeHero = [
   "[background:radial-gradient(ellipse_58%_570px_at_50%_230px,_#fffaf7_12%,_transparent_100%),_linear-gradient(90deg,_rgba(11,43,74,.035)_1px,_transparent_1px)_center_top_/_clamp(48px,_5vw,_84px)_880px_repeat-x,_#fff0e9]",
-  "[&_.hero]:w-[min(1456px,_100%)] [&_.hero-copy]:w-[min(1120px,_calc(100%_-_48px))]",
-  "down-680:[&_.hero-copy]:w-[calc(100%_-_32px)]",
+  "overflow-clip [&_.hero]:w-[min(1360px,calc(100%_-_80px))]",
+  "down-1150:[&_.hero]:w-[calc(100%_-_48px)] down-680:[&_.hero]:w-[calc(100%_-_32px)]",
 ].join(" ");
 
 export const twReviewNote = [

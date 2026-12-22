@@ -28,10 +28,10 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import { analyticsProvider, gtmId } from "@/lib/analytics";
+import { CONSENT_COOKIE } from "@/lib/cookieConsent";
 import type { Locale } from "@/lib/site";
 import { Icon } from "./Icon";
 
-const CONSENT_COOKIE = "docelix_cookie_consent";
 // Increase this whenever an optional provider or processing purpose changes so visitors are asked again.
 // 2: Google Tag Manager (analytics and marketing) added.
 const CONSENT_VERSION = 2;
@@ -58,7 +58,7 @@ function readRawConsent(): string {
     ?.slice(CONSENT_COOKIE.length + 1) ?? "";
 }
 
-function parseConsent(raw: string | null): StoredConsent | null {
+function parseConsent(raw: string): StoredConsent | null {
   if (!raw) return null;
 
   try {
@@ -72,13 +72,13 @@ function parseConsent(raw: string | null): StoredConsent | null {
 
 const CONSENT_CHANGE_EVENT = "docelix:cookie-consent";
 
-// The consent cookie as an external store: null on the server and during hydration, then the cookie's value
-// ("" when there is none). publishPreferences fires the change event after every save.
+// The consent cookie as an external store: the cookie's value, "" when there is none. On the server and during
+// hydration the layout's copy of the request cookie is used, so the banner is part of the first HTML instead of
+// waiting for JavaScript. publishPreferences fires the change event after every save.
 function subscribeConsent(onChange: () => void) {
   window.addEventListener(CONSENT_CHANGE_EVENT, onChange);
   return () => window.removeEventListener(CONSENT_CHANGE_EVENT, onChange);
 }
-const serverConsent = () => null;
 
 function publishPreferences(preferences: Preferences) {
   document.documentElement.dataset.cookieAnalytics = String(preferences.analytics);
@@ -107,10 +107,10 @@ export function CookieSettingsButton({ locale }: { locale: Locale }) {
   </button>;
 }
 
-export function CookieConsent({ locale }: { locale: Locale }) {
+export function CookieConsent({ locale, initialConsent }: { locale: Locale; initialConsent: string }) {
   const de = locale === "de";
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const raw = useSyncExternalStore(subscribeConsent, readRawConsent, serverConsent);
+  const raw = useSyncExternalStore(subscribeConsent, readRawConsent, () => initialConsent);
   const stored = useMemo<Preferences | null>(() => {
     const saved = parseConsent(raw);
     return saved ? { necessary: true, analytics: saved.analytics, marketing: saved.marketing } : null;
@@ -151,7 +151,6 @@ export function CookieConsent({ locale }: { locale: Locale }) {
     setSettingsOpen(false);
   }
 
-  if (raw === null) return null;
 
   return <>
     {!hasChoice && !settingsOpen && <section className={twCookieBanner} role="dialog" aria-labelledby="cookie-banner-title" aria-describedby="cookie-banner-description">

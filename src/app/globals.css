@@ -158,6 +158,54 @@
   .workflow-progress.reveal-armed:not(.is-revealed) i { scale: 1 0; }
 }
 
+/*
+ * Hero product film (components/HeroProductFilm.tsx): four scenes on one loop. Every timed element carries --at, the
+ * second in the loop where it starts. Keyframe percentages are of the loop: one scene is 25 %. Only opacity, translate
+ * and scale move, so the film runs on the compositor. Without motion it shows the [data-static] scene as a still.
+ */
+.hero-film { --film-loop: 18s; }
+.film-scene { opacity: 0; }
+.film-scene[data-static] { opacity: 1; }
+.film-step-on { opacity: 0; }
+.film-bar { scale: 0 1; }
+[data-static] > .film-step-on,
+[data-static] .film-step-on,
+[data-static] .film-bar { opacity: 1; scale: 1 1; }
+.film-scan { display: none; }
+
+@keyframes film-scene { 0% { opacity: 0; translate: 0 .8em; } 2.5%, 23% { opacity: 1; translate: 0 0; } 25%, 100% { opacity: 0; translate: 0 -.5em; } }
+@keyframes film-rise { 0% { opacity: 0; translate: 0 .6em; } 3%, 40% { opacity: 1; translate: 0 0; } 42%, 100% { opacity: 0; } }
+@keyframes film-pop { 0% { opacity: 0; scale: .85; } 2.5%, 40% { opacity: 1; scale: 1; } 42%, 100% { opacity: 0; } }
+@keyframes film-hide { 0% { opacity: 1; } 1.5%, 40% { opacity: 0; } 42%, 100% { opacity: 1; } }
+@keyframes film-grow { 0% { scale: 1 0; } 5%, 40% { scale: 1 1; } 42%, 100% { scale: 1 0; } }
+@keyframes film-drop { 0% { opacity: 0; translate: 0 -2.5em; rotate: -4deg; } 4%, 40% { opacity: 1; translate: 0 0; rotate: 0deg; } 42%, 100% { opacity: 0; } }
+@keyframes film-fill { 0% { scale: 0 1; } 7%, 40% { scale: 1 1; } 42%, 100% { scale: 0 1; } }
+@keyframes film-press { 0%, 100% { scale: 1; } 1% { scale: .94; } 2.5% { scale: 1; } }
+@keyframes film-progress { 0% { scale: 0 1; } 25% { scale: 1 1; } 25.01%, 100% { scale: 0 1; } }
+@keyframes film-step { 0% { opacity: 0; } 1%, 24% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes film-nav { 0%, 23% { translate: 0 0; } 25%, 48% { translate: 0 2.95em; } 50%, 73% { translate: 0 5.9em; } 75%, 98% { translate: 0 8.85em; } 100% { translate: 0 0; } }
+@keyframes film-scan { from { translate: 0 0; } to { translate: 0 var(--scan, 12em); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .film-scene { animation: film-scene var(--film-loop) var(--ease-out) var(--at, 0s) infinite both; }
+  .film-rise { animation: film-rise var(--film-loop) var(--ease-out) var(--at, 0s) infinite both; }
+  .film-pop { animation: film-pop var(--film-loop) var(--ease-out) var(--at, 0s) infinite both; }
+  .film-hide { animation: film-hide var(--film-loop) linear var(--at, 0s) infinite both; }
+  .film-grow { animation: film-grow var(--film-loop) var(--ease-out) var(--at, 0s) infinite both; }
+  .film-drop { animation: film-drop var(--film-loop) var(--ease-out) var(--at, 0s) infinite both; }
+  .film-fill { animation: film-fill var(--film-loop) ease-in-out var(--at, 0s) infinite both; }
+  .film-press { animation: film-press var(--film-loop) ease-out var(--at, 0s) infinite both; }
+  .film-bar { animation: film-progress var(--film-loop) linear var(--at, 0s) infinite both; }
+  .film-step-on { animation: film-step var(--film-loop) linear var(--at, 0s) infinite both; }
+  .film-nav { animation: film-nav var(--film-loop) var(--ease-out) infinite both; }
+  .film-scan { display: block; animation: film-scan 1.5s ease-in-out infinite alternate; }
+  .hero-film[data-paused] *,
+  .hero-film[data-offscreen] * { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-control { display: none !important; }
+}
+
 @media print {
   [data-reveal],
   [data-reveal-group] > * { opacity: 1 !important; translate: none !important; }

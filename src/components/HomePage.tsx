@@ -42,7 +42,7 @@ import { IntegrationPreview } from "./IntegrationsPage";
 import { VatCalculator } from "./VatCalculator";
 import { InvoicePaymentSection } from "./InvoicePaymentSection";
 import { ToolkitSection } from "./ToolkitSection";
-import { HeroDashboardVisual } from "./HeroDashboardVisual";
+import { HeroProductFilm } from "./HeroProductFilm";
 import { CashRegisterShowcaseVisual } from "./CashRegisterShowcaseVisual";
 import { ScrollReveal } from "./ScrollReveal";
 import { InvoiceReviewMockup } from "./ProductMockups";
@@ -218,7 +218,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </div>
             )}
           </div>
-          <HeroDashboardVisual locale={locale} />
+          <HeroProductFilm locale={locale} />
         </div>
       </section>
 

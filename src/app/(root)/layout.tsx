@@ -18,5 +18,8 @@ export const metadata: Metadata = {
 export default async function RedirectLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   // Every page renders per request so it can carry the CSP nonce (src/proxy.ts).
   await getNonce();
-  return <html className={documentClasses} lang="de"><body className="m-0 bg-white text-brand-ink antialiased">{children}</body></html>;
+  // suppressHydrationWarning on <html> and <body> only ignores their own attributes, never their content: browser
+  // translation (Chrome sets lang and a translated-ltr class) and extensions such as Grammarly (data-gr-*) change them
+  // before React hydrates.
+  return <html className={documentClasses} lang="de" suppressHydrationWarning><body className="m-0 bg-white text-brand-ink antialiased" suppressHydrationWarning>{children}</body></html>;
 }
