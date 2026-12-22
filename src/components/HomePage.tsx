@@ -7,6 +7,8 @@ import {
   twHeroActions,
   twHeroCopy,
   twHeroOffer,
+  twHomeFaq,
+  twHomeMain,
   twHomeHero,
   twReviewNote,
   twSpotlightCopy,
@@ -22,7 +24,6 @@ import {
   twButton,
   twButtonVariantSecondary,
   twEyebrow,
-  twFaq,
   twSectionBlock,
   twSectionHeading,
   twSectionHeadingVariantSplit,
@@ -168,7 +169,7 @@ export function HomePage({ locale }: { locale: Locale }) {
     ],
   };
   return (
-    <main>
+    <main className={twHomeMain}>
       <JsonLd data={structuredData} />
       <section className={twHomeHero}>
         <div className={`${twHero} ${twSectionShell}`}>
@@ -232,7 +233,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <span aria-hidden="true">
               <Icon name={icon} size={19} />
             </span>
-            <h2>{title}</h2>
+            <h2 className="strip-title">{title}</h2>
             <p>{text}</p>
           </div>
         ))}
@@ -361,14 +362,18 @@ export function HomePage({ locale }: { locale: Locale }) {
 
       <VatCalculator locale={locale} />
 
-      <section className={`${twFaq} ${twSectionBlock} ${twSectionShell}`}>
-        <div className={`${twSectionHeading} centered`} data-reveal>
+      <section className={`${twHomeFaq} ${twSectionBlock} ${twSectionShell}`}>
+        <div className={twSectionHeading} data-reveal>
           <span className={twEyebrow}>{de ? "Häufige Fragen" : "Frequently asked questions"}</span>
           <h2>
             {de
               ? "Was Unternehmen vor dem Start wissen wollen."
               : "What businesses ask before they start."}
           </h2>
+          <p className="faq-contact">
+            {de ? "Ihre Frage ist nicht dabei? " : "Didn't find your question? "}
+            <Link href={`/${locale}/contact`}>{de ? "Schreiben Sie uns" : "Get in touch"}</Link>
+          </p>
         </div>
         <FaqAccordion items={homeFaq} />
       </section>

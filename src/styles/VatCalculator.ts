@@ -1,4 +1,4 @@
-export const twVatCalculator = "max-w-[1120px]";
+export const twVatCalculator = "";
 
 export const twVatCalculatorPartBreakdown = [
   "m-0 p-[24px_28px] grid grid-cols-[repeat(3,1fr)] [align-content:center] gap-[13px] [&_div]:min-w-0",

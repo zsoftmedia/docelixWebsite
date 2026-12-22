@@ -5,7 +5,7 @@ export const twFinalCta = [
   "[box-shadow:0_24px_60px_rgba(17,49,75,.08)]",
   "[&_h2]:max-w-[560px] [&_h2]:m-[14px_0] [&_h2]:text-brand-navy [&_p]:max-w-[520px] [&_p]:m-0 [&_p]:text-[#4d6275]",
   "down-1100:grid-cols-[minmax(0,1fr)_minmax(0,.85fr)] down-900:grid-cols-[1fr] down-900:p-[48px_40px_0] down-900:gap-9",
-  "down-680:w-[calc(100%_-_24px)] down-680:p-[40px_24px] down-680:[&_h2]:text-[2.1rem]",
+  "down-680:p-[40px_24px] down-680:[&_h2]:text-[2.1rem]",
 ].join(" ");
 
 export const twCtaCopy = "pb-[56px] down-900:pb-0";

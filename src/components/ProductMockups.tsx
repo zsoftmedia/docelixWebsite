@@ -49,7 +49,7 @@ export function FeatureVisual({ type, locale }: { type: string; locale: "de" | "
       alt={locale === "de" ? "Docelix Registrierkassen-Einrichtung mit RKSV-Belegdrucker und österreichischem Design" : "Docelix cash-register setup with an RKSV receipt printer and Austrian design"}
       width={1752}
       height={897}
-      sizes="(max-width: 900px) 100vw, 1180px"
+      sizes="(max-width: 900px) 100vw, 1280px"
     />
     <figcaption>{locale === "de" ? "Docelix Registrierkasse · RKSV- und FinanzOnline-Einrichtung" : "Docelix cash register · RKSV and FinanzOnline setup"}</figcaption>
   </figure>;

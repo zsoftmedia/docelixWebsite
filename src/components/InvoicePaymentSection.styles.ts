@@ -1,9 +1,8 @@
 const styles = {
   section: [
-    "w-[min(1280px,_calc(100%_-_160px))] mx-auto [margin-block:var(--space-section)] grid grid-cols-[minmax(0,_28fr)_minmax(0,_31fr)]",
-    "gap-x-[100px] items-start text-[#132d40] down-1279:w-[calc(100%_-_64px)] down-1279:gap-x-[48px]",
-    "down-960:grid-cols-[1fr] down-960:w-[min(700px,_calc(100%_-_48px))] down-960:gap-10",
-    "down-540:w-[calc(100%_-_32px)] down-540:gap-8",
+    "w-[var(--page)] mx-auto [margin-block:var(--space-section)] grid grid-cols-[minmax(0,_28fr)_minmax(0,_31fr)]",
+    "gap-x-[100px] items-start text-[#132d40] down-1279:gap-x-[48px]",
+    "down-960:grid-cols-[1fr] down-960:gap-10 down-540:gap-8",
   ].join(" "),
   eyebrow: "block text-[12px] leading-[1.4] font-bold",
   copy: [

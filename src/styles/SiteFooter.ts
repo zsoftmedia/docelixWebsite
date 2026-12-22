@@ -19,4 +19,4 @@ export const twFooterGrid = [
   "down-680:gap-10 down-680:[&_>_div:last-child]:[grid-column:auto]",
 ].join(" ");
 
-export const twSiteFooter = "p-[56px_max(24px,_calc((100%_-_1180px)/2))_24px] text-brand-ink bg-brand-warm [border-top:1px_solid_theme(colors.brand.line)]";
+export const twSiteFooter = "p-[56px_calc((100%_-_var(--page))/2)_24px] text-brand-ink bg-brand-warm [border-top:1px_solid_theme(colors.brand.line)]";

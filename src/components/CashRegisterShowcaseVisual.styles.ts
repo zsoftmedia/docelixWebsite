@@ -2,13 +2,13 @@ const card = "bg-white [border:1px_solid_#e1e8ef] [box-shadow:0_16px_40px_rgba(1
 
 const styles = {
   panel: [
-    "relative isolate overflow-hidden min-h-[620px] grid [place-items:center] p-[clamp(28px,4vw,56px)]",
+    "relative isolate overflow-hidden min-h-[520px] grid [place-items:center] p-[clamp(28px,4vw,56px)]",
     "[background:radial-gradient(ellipse_70%_55%_at_15%_100%,rgba(240,100,49,.14),transparent_70%),radial-gradient(ellipse_60%_50%_at_90%_0%,rgba(23,93,204,.14),transparent_70%),linear-gradient(150deg,#f5f9ff_0%,#ebf2fc_100%)]",
     // Faint grid, same language as the hero background.
     "[&::before]:[content:''] [&::before]:absolute [&::before]:inset-0 [&::before]:z-[-1] [&::before]:opacity-[.5]",
     "[&::before]:[background:linear-gradient(90deg,rgba(11,43,74,.05)_1px,transparent_1px)_0_0/56px_56px,linear-gradient(rgba(11,43,74,.05)_1px,transparent_1px)_0_0/56px_56px]",
     "[&::before]:[mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_80%)]",
-    "down-900:min-h-[520px] down-680:min-h-0 down-680:p-[22px_16px]",
+    "down-900:min-h-[460px] down-680:min-h-0 down-680:p-[22px_16px]",
   ].join(" "),
   // The cards are positioned against this stage, so they stay with the screenshot at any panel height.
   stage: "media-reveal relative w-full max-w-[640px] pt-[22px] pb-[112px] down-1100:pb-[104px] down-680:pt-4 down-680:pb-[64px]",

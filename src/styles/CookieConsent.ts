@@ -15,7 +15,7 @@ export const twCookieActionVariantSecondary = [
 
 export const twCookieBanner = [
   "fixed inset-x-0 bottom-0 z-[500] bg-brand-navy text-white [box-shadow:0_-4px_20px_rgba(11,43,74,.1)]",
-  "grid grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-5 px-[max(24px,calc((100%_-_1280px)/2))]",
+  "grid grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-5 px-[calc((100%_-_var(--page))/2)]",
   "pt-5 pb-[calc(20px_+_env(safe-area-inset-bottom))] max-h-[85dvh] overflow-y-auto",
   "down-900:grid-cols-[40px_minmax(0,1fr)] down-900:gap-3 down-680:grid-cols-1 down-680:px-4 down-680:pt-4",
 ].join(" ");

@@ -11,7 +11,7 @@ export function FaqAccordion({ items, defaultOpen = 0 }: { items: ReadonlyArray<
   const baseId = useId();
 
   return (
-    <div className="mx-auto grid w-full max-w-[860px] gap-3">
+    <div className="faq-list mx-auto grid w-full max-w-[860px] gap-3">
       {items.map(([question, answer], index) => {
         const isOpen = open === index;
         const buttonId = `${baseId}-q${index}`;

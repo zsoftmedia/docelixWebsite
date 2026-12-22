@@ -13,7 +13,7 @@ const figtree = localFont({
 export const documentClasses = [
   figtree.className,
   "scroll-smooth [&_*]:box-border",
-  "[--page:min(1180px,calc(100%_-_48px))] down-900:[--page:min(700px,calc(100%_-_36px))] down-680:[--page:calc(100%_-_32px)]",
+  "[--page:min(1280px,calc(100%_-_48px))] down-900:[--page:min(700px,calc(100%_-_36px))] down-680:[--page:calc(100%_-_32px)]",
   "[--radius:18px] [--shadow:0_24px_70px_rgba(22,52,80,.13)]",
   "[:where(&)_a]:text-inherit [:where(&)_a]:no-underline",
   "[:where(&)_:is(a,button)]:[-webkit-tap-highlight-color:transparent]",
