@@ -16,7 +16,7 @@ export function HeroDashboardVisual({ locale }: { locale: Locale }) {
   const paidShare = percent(invoiceSummary.paidCents / invoiceSummary.totalCents);
   return <div className={s.visual}>
     <div className={s.screen}>
-      <Image src={dashboard} alt={de ? 'Docelix-Rechnungsübersicht mit Beispieldaten und geänderten Kundennamen' : 'Docelix invoice workspace with sample invoices and replaced customer names'} priority sizes="(max-width: 680px) calc(100vw - 48px), (max-width: 1456px) 80vw, 1165px" />
+      <Image src={dashboard} alt={de ? 'Docelix-Rechnungsübersicht mit Beispieldaten und geänderten Kundennamen' : 'Docelix invoice workspace with sample invoices and replaced customer names'} preload fetchPriority="high" sizes="(max-width: 680px) calc(100vw - 48px), (max-width: 1456px) 80vw, 1165px" />
     </div>
     <div className={s.outstanding}><span className={s.up} aria-hidden="true"><Icon name="arrow" size={15} className="-rotate-90"/></span><span><span>{de ? 'Ausstehend' : 'Outstanding'}</span><strong>{money(outstandingCents)}</strong></span></div>
     <div className={`${s.income} ${s.left}`}>
