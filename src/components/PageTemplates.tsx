@@ -11,7 +11,6 @@ import {
 import {
   twCapabilityGrid,
   twCapabilitySection,
-  twContentReview,
   twDetailProcess,
   twDetailVisual,
   twEvidenceNote,
@@ -20,6 +19,7 @@ import {
   twFeatureStory,
   twFeatureStoryContent,
   twFeatureStoryImage,
+  twStoryIndex,
   twFeatureStoryInner,
   twFeatureStoryVariantReverse,
   twHumanNote,
@@ -29,14 +29,13 @@ import {
   twRelatedFeatures,
 } from "@/styles/PageTemplates";
 import Link from "next/link";
-import Image from "next/image";
 import type { Locale } from "@/lib/site";
-import { copy, getFeatures, type Availability } from "@/lib/content";
+import { copy, getFeatures } from "@/lib/content";
 import { FinalCTA } from "./FinalCTA";
-import { featureUseCaseImages } from "@/lib/featureUseCaseImages";
+import { ProductVisual } from "./ProductVisual";
 import { Icon } from "./Icon";
 import { FeatureVisual } from "./ProductMockups";
-import { AvailabilityBadge } from "./AvailabilityBadge";
+import { FaqAccordion } from "./FaqAccordion";
 
 export function PageHero({
   eyebrow,
@@ -44,20 +43,17 @@ export function PageHero({
   text,
   locale,
   actions = true,
-  status,
 }: {
   eyebrow: string;
   title: string;
   text: string;
   locale: Locale;
   actions?: boolean;
-  status?: Availability;
 }) {
   return (
     <section className={`${twPageHero} ${twSectionShell}`}>
       <div className={twPageHeroKicker}>
         <span className={twEyebrow}>{eyebrow}</span>
-        {status && <AvailabilityBadge locale={locale} status={status} />}
       </div>
       <h1>{title}</h1>
       <p>{text}</p>
@@ -92,8 +88,8 @@ export function FeatureOverview({ locale }: { locale: Locale }) {
         }
         text={
           de
-            ? "Entdecken Sie, wie Docelix Verkauf, die geplante Registrierkasse, Einkauf, Inventar, Buchhaltung, Steuern und Automation verbindet."
-            : "Explore how Docelix connects sales, the planned cash register, purchases, inventory, accounting, tax, and automation."
+            ? "Entdecken Sie, wie Docelix Verkauf, die Registrierkasse, Einkauf, Inventar, Buchhaltung, Steuern und Automation verbindet."
+            : "Explore how Docelix connects sales, the cash register, purchases, inventory, accounting, tax, and automation."
         }
       />
       <section className={twFeatureStories}>
@@ -108,26 +104,12 @@ export function FeatureOverview({ locale }: { locale: Locale }) {
           >
             <div className={`${twSectionShell} ${twFeatureStoryInner}`}>
               <div className={twFeatureStoryImage}>
-                <Image
-                  src={featureUseCaseImages[feature.slug]}
-                  alt={
-                    de
-                      ? `${feature.title}: Menschen im Arbeitsalltag`
-                      : `${feature.title}: people at work`
-                  }
-                  fill
-                  sizes="(max-width: 900px) 100vw, 50vw"
-                  priority={index < 2}
-                />
-                <span>{String(index + 1).padStart(2, "0")}</span>
+                <ProductVisual slug={feature.slug} locale={locale} priority={index < 2} />
               </div>
               <div className={twFeatureStoryContent}>
                 <div className={twFeatureKicker}>
+                  <span className={twStoryIndex} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                   <span className={twEyebrow}>{feature.eyebrow}</span>
-                  <AvailabilityBadge
-                    locale={locale}
-                    status={feature.availability}
-                  />
                 </div>
                 <h2>{feature.headline}</h2>
                 <p>{feature.description}</p>
@@ -173,9 +155,13 @@ export function FeatureDetail({
     )
     .slice(0, 3);
   const capabilityIcons =
-    feature.slug === "incoming-invoices"
+    feature.slug === "purchase-invoices"
       ? ["mail", "scan", "shield", "mobile"]
-      : ["file", "spark", "chart", "shield"];
+      : feature.slug === "mobile"
+        ? ["scan", "check", "bell", "shield"]
+        : ["file", "spark", "chart", "shield"];
+  // Evidence is internal review metadata; only the unreleased mobile apps show it, as a note about launch.
+  const launchNote = feature.slug === "mobile";
   return (
     <main>
       <PageHero
@@ -183,7 +169,6 @@ export function FeatureDetail({
         eyebrow={feature.eyebrow}
         title={feature.headline}
         text={feature.description}
-        status={feature.availability}
       />
       <section className={`${twDetailVisual} ${twSectionShell}`}>
         <FeatureVisual type={feature.slug} locale={locale} />
@@ -228,18 +213,7 @@ export function FeatureDetail({
               <span>
                 <Icon name={capabilityIcons[i] as any} />
               </span>
-              {feature.capabilityStatuses?.[i] && (
-                <AvailabilityBadge
-                  locale={locale}
-                  status={feature.capabilityStatuses[i]}
-                />
-              )}
               <h3>{item}</h3>
-              <p>
-                {de
-                  ? "Klar in den Ablauf integriert und für die tägliche Arbeit ausgelegt."
-                  : "Integrated into the workflow and designed for day-to-day work."}
-              </p>
             </div>
           ))}
         </div>
@@ -252,12 +226,12 @@ export function FeatureDetail({
             <p>{feature.note}</p>
           </div>
         </div>
-        <div className={twEvidenceNote}>
-          <span className={twEyebrow}>
-            {de ? "Produktnachweis" : "Product evidence"}
-          </span>
-          <p>{feature.evidence}</p>
-        </div>
+        {launchNote && (
+          <div className={twEvidenceNote}>
+            <span className={twEyebrow}>{de ? "Bis zum Start" : "Until launch"}</span>
+            <p>{feature.evidence}</p>
+          </div>
+        )}
       </section>
       <section className={`${twRelatedFeatures} ${twSectionShell}`}>
         <span className={twEyebrow}>
@@ -270,23 +244,11 @@ export function FeatureDetail({
                 <Icon name={item.icon as any} />
               </span>
               <strong>{item.title}</strong>
-              <AvailabilityBadge locale={locale} status={item.availability} />
               <Icon name="arrow" size={17} />
             </Link>
           ))}
         </div>
       </section>
-      <div className={`${twContentReview} ${twSectionShell}`}>
-        <span>
-          {de ? "Inhalt verantwortlich" : "Content owner"}: {feature.owner}
-        </span>
-        <span>
-          {de ? "Fachlich geprüft durch" : "Reviewed by"}: {feature.reviewer}
-        </span>
-        <span>
-          {de ? "Zuletzt geprüft" : "Last reviewed"}: {feature.lastReviewed}
-        </span>
-      </div>
       <FAQ locale={locale} />
       <FinalCTA locale={locale} />
     </main>
@@ -330,17 +292,8 @@ function FAQ({ locale }: { locale: Locale }) {
         <span className={twEyebrow}>FAQ</span>
         <h2>{de ? "Häufige Fragen" : "Common questions"}</h2>
       </div>
-      <div>
-        {items.map(([q, a], i) => (
-          <details key={q} open={i === 0}>
-            <summary>
-              {q}
-              <span>+</span>
-            </summary>
-            <p>{a}</p>
-          </details>
-        ))}
-      </div>
+      <FaqAccordion items={items} />
     </section>
   );
 }
+

@@ -1,11 +1,9 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
-import { getFeature } from '@/lib/content';
 import type { Locale } from '@/lib/site';
 import { toolkitContent } from '@/lib/toolkitContent';
 
-import { AvailabilityBadge } from './AvailabilityBadge';
 import { Icon, type IconName } from './Icon';
 import s from './ToolkitSection.styles';
 
@@ -36,13 +34,11 @@ export function ToolkitSection({ locale }: { locale: Locale }) {
       maximumFractionDigits: cents ? 2 : 0,
     }).format(amount);
   const href = (slug: string) => `/${locale}/features/${slug}`;
-  const badge = (slug: string) => <AvailabilityBadge locale={locale} status={getFeature(locale, slug)?.availability || 'in-development'} />;
-  const header = (icon: IconName, slug: string) => (
+  const header = (icon: IconName) => (
     <div className={s.cardHeader}>
       <span className={s.icon}>
         <Icon name={icon} size={20} />
       </span>
-      {badge(slug)}
     </div>
   );
   const pill = (tone: 'green' | 'orange' | 'blue', label: ReactNode) => <span className={`${s.pill} ${s[tone]}`}>{label}</span>;
@@ -67,7 +63,7 @@ export function ToolkitSection({ locale }: { locale: Locale }) {
       <div className={s.grid} data-reveal-group>
         <article className={`${s.card} ${s.quotes}`}>
           <div className={s.quoteCopy}>
-            {header('file', 'documents')}
+            {header('file')}
             <h3 className={s.titleLarge}>{c.quotes.title}</h3>
             <p className={s.text}>{c.quotes.description}</p>
             <ul className={s.points}>
@@ -127,7 +123,7 @@ export function ToolkitSection({ locale }: { locale: Locale }) {
         </article>
 
         <article className={`${s.card} ${s.small}`}>
-          {header('clock', 'payment-management')}
+          {header('clock')}
           <h3 className={s.title}>
             <Link href={href('payment-management')}>{c.payments.title}</Link>
           </h3>
@@ -150,9 +146,9 @@ export function ToolkitSection({ locale }: { locale: Locale }) {
         </article>
 
         <article className={`${s.card} ${s.small}`}>
-          {header('scan', 'incoming-invoices')}
+          {header('scan')}
           <h3 className={s.title}>
-            <Link href={href('incoming-invoices')}>{c.incoming.title}</Link>
+            <Link href={href('purchase-invoices')}>{c.incoming.title}</Link>
           </h3>
           <p className={s.text}>{c.incoming.description}</p>
           <div className={`${s.stage} ${s.capture}`} aria-hidden="true">
@@ -179,7 +175,7 @@ export function ToolkitSection({ locale }: { locale: Locale }) {
 
         <article className={`${s.card} ${s.banking}`}>
           <div className={s.splitCopy}>
-            {header('bank', 'banking-accounting')}
+            {header('bank')}
             <h3 className={s.titleMedium}>{c.banking.title}</h3>
             <p className={s.text}>{c.banking.description}</p>
             <Link className={s.explore} href={href('banking-accounting')}>
@@ -206,7 +202,7 @@ export function ToolkitSection({ locale }: { locale: Locale }) {
         </article>
 
         <article className={`${s.card} ${s.small}`}>
-          {header('users', 'teams-integrations')}
+          {header('users')}
           <h3 className={s.title}>
             <Link href={href('teams-integrations')}>{c.teams.title}</Link>
           </h3>
@@ -227,7 +223,7 @@ export function ToolkitSection({ locale }: { locale: Locale }) {
 
         <article className={`${s.card} ${s.register}`}>
           <div className={s.splitCopy}>
-            {header('register', 'cash-register')}
+            {header('register')}
             <h3 className={s.titleMedium}>{c.register.title}</h3>
             <p className={s.text}>{c.register.description}</p>
             <Link className={s.explore} href={href('cash-register')}>

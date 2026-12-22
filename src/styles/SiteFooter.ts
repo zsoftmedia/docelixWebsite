@@ -4,14 +4,14 @@ export const twFooterBadge = [
 ].join(" ");
 
 export const twFooterBottom = [
-  "mt-[48px] pt-[22px] flex justify-between text-[#6b7d8d] [border-top:1px_solid_theme(colors.brand.line)]",
+  "mt-[48px] pt-[22px] flex justify-between text-[#5f7082] [border-top:1px_solid_theme(colors.brand.line)]",
   "text-[.68rem] down-680:gap-[15px] down-680:flex-col",
 ].join(" ");
 
 export const twFooterBrand = "[&_p]:max-w-[320px] [&_p]:m-[22px_0] [&_p]:text-[#5f7082] [&_p]:text-[.86rem] down-680:[grid-column:1/-1]";
 
 export const twFooterGrid = [
-  "grid grid-cols-[2fr_1fr_1fr_1fr] gap-[60px] [&_h3]:m-[8px_0_20px] [&_h3]:text-[#7a8b99] [&_h3]:text-[.7rem]",
+  "grid grid-cols-[2fr_1fr_1fr_1fr] gap-[60px] [&_h3]:m-[8px_0_20px] [&_h3]:text-[#5f7082] [&_h3]:text-[.7rem]",
   "[&_h3]:tracking-[.12em] [&_h3]:uppercase [&_>_div:not(:first-child)_a]:w-fit",
   "[&_>_div:not(:first-child)_a]:m-[13px_0] [&_>_div:not(:first-child)_a]:block",
   "[&_>_div:not(:first-child)_a]:text-[#30495f] [&_>_div:not(:first-child)_a]:text-[.78rem] [&_a:hover]:text-brand-blue",

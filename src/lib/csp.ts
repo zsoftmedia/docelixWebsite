@@ -24,11 +24,12 @@ const analyticsOrigin = plausibleDomain ? origin(plausibleHost) : null;
 
 /**
  * Where Google tags send data once a visitor has consented (src/components/GoogleTagManager.tsx): Tag Manager itself,
- * Google Analytics 4 (regional endpoints) and Google Ads conversions. The scripts need no entry: 'strict-dynamic' trusts
+ * Google Analytics 4 (regional endpoints, and the bare analytics.google.com host, which a "*." entry does not cover) and
+ * Google Ads conversions. The scripts need no entry: 'strict-dynamic' trusts
  * scripts that the nonce-carrying loader adds.
  */
 const googleTagOrigins = gtmId
-  ? ["https://*.googletagmanager.com", "https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.g.doubleclick.net", "https://www.google.com"]
+  ? ["https://*.googletagmanager.com", "https://*.google-analytics.com", "https://*.analytics.google.com", "https://analytics.google.com", "https://*.g.doubleclick.net", "https://www.google.com"]
   : [];
 /** Google Ads may measure conversions in a hidden frame; Tag Manager's preview mode is a frame too. */
 const googleTagFrames = gtmId ? ["https://td.doubleclick.net", "https://www.googletagmanager.com"] : [];

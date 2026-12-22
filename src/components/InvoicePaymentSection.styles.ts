@@ -47,7 +47,7 @@ const styles = {
     "flex-col items-end gap-[7px] whitespace-nowrap down-540:[&_strong]:text-[14px]",
   ].join(" "),
   status: [
-    "min-w-[78px] rounded-full p-[5px_12px] text-center text-[10px] font-bold leading-[1.4] uppercase",
+    "min-w-[78px] rounded-full p-[5px_12px] text-center text-[11px] font-bold leading-[1.4] uppercase",
     "down-540:min-w-[68px] down-540:text-[9px] down-540:[padding-inline:8px]",
   ].join(" "),
   paid: "text-[#047953] bg-[#e0f4eb]",

@@ -1,32 +1,22 @@
 export const twAudienceGrid = [
-  "grid grid-cols-[repeat(2,1fr)] [border-top:1px_solid_theme(colors.brand.line)] [border-left:1px_solid_theme(colors.brand.line)]",
+  "grid grid-cols-[repeat(3,1fr)] [border-top:1px_solid_theme(colors.brand.line)] [border-left:1px_solid_theme(colors.brand.line)]",
   "[&_>_a]:min-h-[190px] [&_>_a]:p-[30px] [&_>_a]:flex [&_>_a]:gap-[25px]",
   "[&_>_a]:[border-right:1px_solid_theme(colors.brand.line)] [&_>_a]:[border-bottom:1px_solid_theme(colors.brand.line)]",
   "[&_>_a]:[transition:background_.2s] [&_>_a:hover]:bg-brand-warm [&_h3]:text-brand-navy [&_p]:max-w-[380px]",
   "[&_p]:m-[9px_0_20px] [&_p]:text-[.84rem] [&_div_>_span]:flex [&_div_>_span]:items-center",
   "[&_div_>_span]:gap-[7px] [&_div_>_span]:text-brand-blue [&_div_>_span]:text-[.78rem] [&_div_>_span]:font-[750]",
-  "down-900:grid-cols-[1fr] down-680:[&_>_a]:p-[24px_20px]",
-].join(" ");
-
-export const twBenefitNumber = "text-brand-orange-text text-[.7rem] font-[850] tracking-[.1em]";
-
-export const twBenefitStrip = [
-  "p-[32px_0] grid grid-cols-[repeat(3,1fr)] [border-top:1px_solid_theme(colors.brand.line)]",
-  "[border-bottom:1px_solid_theme(colors.brand.line)] [&_>_div]:p-[0_32px] [&_>_div]:flex [&_>_div]:gap-[18px]",
-  "[&_>_div]:[border-right:1px_solid_theme(colors.brand.line)] [&_>_div:first-child]:pl-0 [&_>_div:last-child]:[border-right:0]",
-  "[&_h2]:mb-1.5 [&_h2]:text-[1rem] [&_h2]:tracking-[-.01em] [&_p]:m-0 [&_p]:text-[.79rem] [&_p]:leading-[1.5]",
-  "down-900:grid-cols-[1fr] down-900:[&_>_div]:p-[22px_0] down-900:[&_>_div]:[border-right:0]",
-  "down-900:[&_>_div]:[border-bottom:1px_solid_theme(colors.brand.line)] down-900:[&_>_div:last-child]:[border-bottom:0]",
+  "down-1200:grid-cols-[repeat(2,1fr)] down-900:grid-cols-[1fr] down-680:[&_>_a]:p-[24px_20px]",
 ].join(" ");
 
 export const twBusinessShowcase = [
-  "w-[min(1440px,_calc(100%_-_48px))] min-h-[620px] mx-auto mb-0 mt-[var(--space-section)] grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)]",
+  "w-[min(1440px,_calc(100%_-_48px))] min-h-[620px] mx-auto my-[var(--space-section)] grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)]",
   "overflow-hidden bg-[#f7f8f5] [border:1px_solid_theme(colors.brand.line)] rounded-[24px]",
   "[box-shadow:0_28px_80px_rgba(17,49,75,.12)] down-900:w-[var(--page)] down-900:min-h-0",
   "down-900:grid-cols-[1fr] down-680:w-[calc(100%_-_24px)] down-680:rounded-[18px]",
 ].join(" ");
 
-export const twBusinessShowcasePartActions = "flex flex-wrap gap-3 down-680:items-stretch down-680:flex-col down-680:[&_.button]:w-full";
+export const twBusinessShowcasePartActions =
+  "flex flex-wrap gap-3 down-680:items-stretch down-680:flex-col down-680:[&_.button]:w-full";
 
 export const twBusinessShowcasePartContent = [
   "p-[clamp(56px,6vw,92px)] flex flex-col justify-center [&_h2]:max-w-[610px] [&_h2]:m-[15px_0_22px]",
@@ -40,27 +30,21 @@ export const twBusinessShowcasePartContent = [
 ].join(" ");
 
 export const twHero = [
-  "hero min-h-[auto] pt-[clamp(40px,_4.5vw,_64px)] pb-[56px] grid grid-cols-[1fr] [justify-items:center]",
-  "items-start gap-10 [&_h1]:max-w-[52rem] [&_h1]:m-[24px_auto_18px] [&_h1]:[font-family:inherit]",
-  "[&_h1]:text-[clamp(2rem,_5.6vw,_3.875rem)] [&_h1]:font-bold [&_h1]:leading-[1.1] [&_h1]:tracking-[-.035em]",
+  "hero min-h-[auto] pt-[var(--space-page-top)] grid grid-cols-[1fr] [justify-items:center]",
+  "items-start gap-4 [&_h1]:m-[0_auto_18px] [&_h1]:[font-family:inherit]",
+  "[&_h1]:text-[clamp(2rem,_6vw,_4.5rem)] [&_h1]:font-bold [&_h1]:leading-[1.1] [&_h1]:tracking-[-.035em]",
   "[&_h1]:text-balance [&_h1]:[overflow-wrap:anywhere] [&_h1]:text-brand-navy down-1150:grid-cols-[1fr]",
-  "down-1150:overflow-hidden down-900:min-h-[auto] down-680:pt-10 down-680:pb-12",
-  "down-680:gap-[35px] down-680:[&_h1]:m-[20px_auto_16px] down-680:[&_h1]:text-[clamp(1.875rem,_8vw,_2.65rem)]",
+  "down-1150:overflow-hidden down-900:min-h-[auto]",
+  "down-680:gap-3 down-680:[&_h1]:text-[clamp(1.5rem,_8.1vw,_3rem)]",
 ].join(" ");
 
 export const twHeroActions = [
-  "hero-actions mt-8 flex flex-wrap justify-center gap-3 [&_.button]:min-h-[52px]",
+  "hero-actions mt-7 flex flex-wrap justify-center gap-3 [&_.button]:min-h-[52px]",
   "[&_.button]:[padding-inline:24px] [&_.button]:rounded-[12px] [&_.button]:text-[.975rem]",
   "[&_.button--secondary]:border-[#becdda] [&_.button--secondary]:text-brand-navy",
   "[&_.button--secondary]:[box-shadow:0_2px_5px_#0b2b4a09]",
   "[&_.button:focus-visible]:[outline:3px_solid_theme(colors.brand.blue)] [&_.button:focus-visible]:[outline-offset:4px]",
   "down-680:items-center down-680:flex-col down-680:[&_.button]:w-auto down-680:[&_.button]:max-w-full",
-].join(" ");
-
-export const twHeroAssurance = [
-  "mt-[22px] flex flex-wrap justify-center gap-6 text-[#40566b] text-[.875rem] font-semibold [&_span]:flex",
-  "[&_span]:items-center [&_span]:gap-[7px] [&_svg]:text-brand-green down-680:gap-3 down-680:flex-col",
-  "down-680:items-center",
 ].join(" ");
 
 export const twHeroCopy = [
@@ -72,7 +56,7 @@ export const twHeroCopy = [
 ].join(" ");
 
 export const twHeroOffer = [
-  "inline-flex items-center gap-2 p-[7px_15px] [border:1px_solid_#b9dccf] rounded-full bg-[#eef8f4] text-[#096653]",
+  "inline-flex mb-5 items-center gap-2 p-[6px_14px] [border:1px_solid_#b9dccf] rounded-full bg-[#eef8f4] text-[#096653]",
   "text-balance leading-[1.4] text-[.86rem] font-bold no-underline [transition:background_.2s,_border-color_.2s]",
   "hover:bg-[#e1f3ec] hover:border-brand-green focus-visible:[outline:3px_solid_theme(colors.brand.blue)]",
   "focus-visible:[outline-offset:3px]",
@@ -80,20 +64,8 @@ export const twHeroOffer = [
 
 export const twHomeHero = [
   "[background:radial-gradient(ellipse_58%_570px_at_50%_230px,_#fffaf7_12%,_transparent_100%),_linear-gradient(90deg,_rgba(11,43,74,.035)_1px,_transparent_1px)_center_top_/_clamp(48px,_5vw,_84px)_880px_repeat-x,_#fff0e9]",
-  "[&_.hero]:w-[min(1456px,_100%)] [&_.hero]:pb-0 [&_.hero-copy]:w-[min(1120px,_calc(100%_-_48px))]",
+  "[&_.hero]:w-[min(1456px,_100%)] [&_.hero-copy]:w-[min(1120px,_calc(100%_-_48px))]",
   "down-680:[&_.hero-copy]:w-[calc(100%_-_32px)]",
-].join(" ");
-
-export const twOperationIcon = "w-[38px] h-[38px] grid [place-items:center] text-brand-blue bg-brand-blue-soft rounded-[9px]";
-
-export const twOperationsGrid = [
-  "grid grid-cols-[repeat(2,1fr)] [border-top:1px_solid_theme(colors.brand.line)] [border-left:1px_solid_theme(colors.brand.line)]",
-  "[&_>_a]:min-h-[88px] [&_>_a]:p-[18px_20px] [&_>_a]:grid [&_>_a]:grid-cols-[38px_1fr_auto_18px]",
-  "[&_>_a]:items-center [&_>_a]:gap-[13px] [&_>_a]:[border-right:1px_solid_theme(colors.brand.line)]",
-  "[&_>_a]:[border-bottom:1px_solid_theme(colors.brand.line)] [&_>_a]:[transition:background_.2s_ease]",
-  "[&_>_a:hover]:bg-brand-warm [&_strong]:text-[.8rem] [&_strong]:leading-[1.4] [&_>_a_>_svg]:text-brand-blue",
-  "down-900:grid-cols-[1fr] down-680:[&_>_a]:grid-cols-[34px_1fr_auto] down-680:[&_>_a]:[padding-inline:14px]",
-  "down-680:[&_>_a_>_svg]:hidden down-680:[&_strong]:text-[.74rem]",
 ].join(" ");
 
 export const twReviewNote = [
@@ -105,21 +77,23 @@ export const twReviewNote = [
 export const twSpotlightCopy = [
   "[&_h2]:m-[15px_0_20px] [&_h2]:text-brand-navy [&_>_p]:text-[#4d6275] [&_ol]:m-[30px_0]",
   "[&_ol]:p-0 [&_ol]:grid [&_ol]:grid-cols-[repeat(2,1fr)] [&_ol]:gap-3 [&_ol]:list-none [&_li]:flex",
-  "[&_li]:items-center [&_li]:gap-2.5 [&_li]:text-[#30495f] [&_li]:text-[.8rem] [&_li]:font-semibold [&_li_span]:w-[25px]",
-  "[&_li_span]:h-[25px] [&_li_span]:grid [&_li_span]:[place-items:center] [&_li_span]:text-brand-blue",
-  "[&_li_span]:bg-white [&_li_span]:[border:1px_solid_#cfdff3] [&_li_span]:rounded-[50%] [&_li_span]:text-[.62rem]",
+  "[&_li]:items-center [&_li]:gap-2.5 [&_li]:text-[#30495f] [&_li]:text-[.8rem] [&_li]:font-semibold [&_li_span]:w-[26px]",
+  "[&_li_span]:h-[26px] [&_li_span]:grid [&_li_span]:[place-items:center] [&_li_span]:text-brand-blue",
+  "[&_li_span]:bg-white [&_li_span]:[border:1px_solid_#cfdff3] [&_li_span]:rounded-[50%] [&_li_span]:text-[.72rem]",
   "[&_li_span]:font-[750] down-1150:max-w-[700px] down-680:[&_h2]:text-[2.25rem]",
   "down-680:[&_ol]:grid-cols-[1fr_1fr]",
 ].join(" ");
 
-export const twSpotlightGrid = "grid grid-cols-[.75fr_1.25fr] items-center gap-[70px] down-1150:grid-cols-[1fr] down-680:gap-[45px]";
+export const twSpotlightGrid =
+  "grid grid-cols-[.75fr_1.25fr] items-center gap-[70px] down-1150:grid-cols-[1fr] down-680:gap-[45px]";
 
 export const twSpotlightSection = [
   "overflow-hidden text-brand-ink [border-block:1px_solid_#e1ebf6]",
   "[background:radial-gradient(ellipse_50%_60%_at_85%_40%,rgba(23,93,204,.08),transparent_70%),linear-gradient(180deg,#f5f9ff_0%,#edf4fd_100%)]",
 ].join(" ");
 
-export const twSpotlightVisual = "down-680:[margin-inline:-10px] down-680:overflow-hidden";
+export const twSpotlightVisual =
+  "down-680:[margin-inline:-10px] down-680:overflow-hidden";
 
 export const twWorkflowSection = [
   "bg-brand-warm scroll-mt-[130px] down-1250:scroll-mt-[100px]",
@@ -137,4 +111,18 @@ export const twWorkflowSteps = [
   "down-900:[&_li]:pl-[55px] down-900:[&_li]:justify-start down-900:[&_li_>_span]:absolute",
   "down-900:[&_li_>_span]:left-0 down-900:[&_i]:w-[1px] down-900:[&_i]:h-auto down-900:[&_i]:top-[42px]",
   "down-900:[&_i]:bottom-0 down-900:[&_i]:left-[19px] down-900:[&_i]:right-auto down-900:[&_i]:bg-[#c8d5df]",
+].join(" ");
+
+/** Four Austria-specific facts directly under the hero. */
+export const twTrustStrip = [
+  "grid grid-cols-[repeat(4,1fr)] py-[clamp(20px,2vw,26px)] [border-bottom:1px_solid_theme(colors.brand.line)]",
+  "[&_>_div]:p-[0_26px] [&_>_div]:[border-right:1px_solid_theme(colors.brand.line)]",
+  "[&_>_div:first-child]:pl-0 [&_>_div:last-child]:pr-0 [&_>_div:last-child]:[border-right:0]",
+  "[&_span]:w-[38px] [&_span]:h-[38px] [&_span]:grid [&_span]:[place-items:center] [&_span]:rounded-[9px]",
+  "[&_span]:text-brand-blue [&_span]:bg-brand-blue-soft",
+  "[&_h2]:m-[14px_0_6px] [&_h2]:text-[.95rem] [&_h2]:leading-[1.3] [&_h2]:tracking-[-.01em] [&_h2]:text-brand-navy",
+  "[&_p]:m-0 [&_p]:text-[.79rem] [&_p]:leading-[1.5] [&_p]:text-brand-muted",
+  "down-900:grid-cols-[repeat(2,1fr)] down-900:gap-y-7 down-900:[&_>_div:nth-child(2)]:pr-0",
+  "down-900:[&_>_div:nth-child(2)]:[border-right:0] down-900:[&_>_div:nth-child(3)]:pl-0",
+  "down-680:grid-cols-[1fr] down-680:[&_>_div]:p-0 down-680:[&_>_div]:[border-right:0]",
 ].join(" ");

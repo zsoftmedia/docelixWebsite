@@ -6,10 +6,11 @@ import {
   twDesktopOnly,
   twHeaderActions,
   twHeaderInner,
-  twMegaColumn,
+  twMegaAside,
+  twMegaColumns,
+  twMegaFooter,
   twMegaGroup,
-  twMegaIntro,
-  twMegaLinks,
+  twMegaItem,
   twMegaMenu,
   twMobileMenuButton,
   twMobileNav,
@@ -31,6 +32,7 @@ import { Logo } from "./Logo";
 
 export function SiteHeader({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
+  const [menuDismissed, setMenuDismissed] = useState(false);
   const pathname = usePathname();
   const de = locale === "de";
   const current = pathname === `/${locale}` ? "features" : pathname.split("/")[2];
@@ -40,25 +42,60 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const bookDemo = de ? "Demo buchen" : "Book a demo";
   const c = copy[locale];
   const features = getFeatures(locale);
-  const groupNames = locale === "de" ? {
-    invoicing: "Verkauf & Zahlungen", "cash-register": "Registrierkasse", "e-invoicing": "E-Rechnungen", "banking-accounting": "Banking & Buchhaltung", "incoming-documents": "Einkauf & Eingangsbelege", "tax-reporting": "Steuern & Berichte", "automation-control": "Freigaben & Kontrolle", mobile: "Mobile"
-  } : {
-    invoicing: "Sales & payments", "cash-register": "Cash register", "e-invoicing": "E-invoicing", "banking-accounting": "Banking & accounting", "incoming-documents": "Purchases & incoming documents", "tax-reporting": "Tax & reporting", "automation-control": "Approvals & control", mobile: "Mobile"
+  // Three task-based groups; each link carries a one-line summary so visitors can choose before clicking.
+  const menuGroups: Array<[string, string[]]> = de
+    ? [["Verkaufen", ["documents", "e-invoicing", "payment-management", "cash-register"]], ["Einkauf & Buchhaltung", ["purchase-invoices", "banking-accounting", "assets"]], ["Steuern & Zusammenarbeit", ["tax", "finance", "teams-integrations", "mobile"]]]
+    : [["Sell", ["documents", "e-invoicing", "payment-management", "cash-register"]], ["Purchasing & accounting", ["purchase-invoices", "banking-accounting", "assets"]], ["Tax & collaboration", ["tax", "finance", "teams-integrations", "mobile"]]];
+  const summaries: Record<string, [string, string]> = {
+    documents: ["Erstellen und als PDF senden", "Create and send as PDF"],
+    "e-invoicing": ["ZUGFeRD, UBL und PEPPOL", "ZUGFeRD, UBL, and PEPPOL"],
+    "payment-management": ["Fälligkeiten und Erinnerungen", "Due dates and reminders"],
+    "cash-register": ["RKSV-signierte Belege", "RKSV-signed receipts"],
+    "purchase-invoices": ["Per E-Mail oder Upload", "By email or upload"],
+    "banking-accounting": ["Abgleichen und buchen", "Reconcile and post"],
+    assets: ["Anlagen und Abschreibung", "Assets and depreciation"],
+    tax: ["UVA und Jahressteuern", "VAT returns and annual taxes"],
+    finance: ["Cashflow, GuV, offene Posten", "Cash flow, P&L, open items"],
+    "teams-integrations": ["Rollen, Freigaben und E-Mail", "Roles, approvals, and email"],
+    mobile: ["Docelix für unterwegs", "Docelix on the go"],
   };
-  const menuColumns = [
-    ["invoicing", "cash-register", "incoming-documents"],
-    ["e-invoicing", "banking-accounting", "mobile"],
-    ["tax-reporting", "automation-control"]
-  ];
+  const featureBySlug = new Map(features.map((feature) => [feature.slug, feature]));
   return <header className={`${twSiteHeader} ${twSiteHeaderVariantPill}`}>
     <div className={twHeaderInner}>
       <Logo locale={locale} />
       <nav className={twDesktopNav} aria-label={de ? "Hauptnavigation" : "Main navigation"}>
-        <div className={twNavDropdown}>
-          <Link className={navClass("features")} aria-current={current === "features" && pathname !== `/${locale}` ? "page" : undefined} href={`/${locale}/features`}>{c.nav.features}<Icon className={twNavChevron} name="chevron" size={16}/></Link>
+        <div className={twNavDropdown} data-dismissed={menuDismissed} onClick={(event) => {
+          if (event.target instanceof Element && event.target.closest("a")) setMenuDismissed(true);
+        }}>
+          <Link onMouseEnter={() => setMenuDismissed(false)} onFocus={() => setMenuDismissed(false)} className={navClass("features")} aria-current={current === "features" && pathname !== `/${locale}` ? "page" : undefined} href={`/${locale}/features`}>{c.nav.features}<Icon className={twNavChevron} name="chevron" size={16}/></Link>
           <div className={twMegaMenu}>
-            <div className={twMegaIntro}><span className={twEyebrow}>{c.features.eyebrow}</span><strong>{c.features.title}</strong><Link href={`/${locale}/features`}>{c.features.link} <Icon name="arrow" size={16}/></Link></div>
-            <div className={twMegaLinks}>{menuColumns.map((groups, columnIndex) => <div className={twMegaColumn} key={columnIndex}>{groups.map((group) => <div className={twMegaGroup} key={group}><span>{groupNames[group as keyof typeof groupNames]}</span>{features.filter((feature) => feature.group === group).map((feature) => <Link href={`/${locale}/features/${feature.slug}`} key={feature.slug}><span className="icon-box"><Icon name={feature.icon as any}/></span><strong>{feature.title}</strong></Link>)}</div>)}</div>)}</div>
+            <div className={twMegaColumns}>
+              {menuGroups.map(([label, slugs]) => <div className={twMegaGroup} key={label}>
+                <span>{label}</span>
+                {slugs.map((slug) => featureBySlug.get(slug)).filter((feature) => feature !== undefined).map((feature) => <Link className={twMegaItem} href={`/${locale}/features/${feature.slug}`} key={feature.slug}>
+                  <span className="icon-box group-hover/item:!bg-[#084068] group-hover/item:!border-[#084068] group-hover/item:!text-white"><Icon name={feature.icon as any} size={19}/></span>
+                  <span><strong>{feature.title}</strong><small>{summaries[feature.slug]?.[de ? 0 : 1]}</small></span>
+                  <Icon className="item-arrow group-hover/item:!opacity-100 group-hover/item:![transform:translateX(0)] group-focus-visible/item:!opacity-100" name="arrow" size={16}/>
+                </Link>)}
+              </div>)}
+            </div>
+            <div className={twMegaAside}>
+              <span className={twEyebrow}>{de ? "Persönliche Demo" : "Personal demo"}</span>
+              <strong>{de ? "Docelix mit Ihren eigenen Abläufen sehen." : "See Docelix with your own workflows."}</strong>
+              <p>{de ? "Wir zeigen Ihnen die Bereiche, die für Ihr Unternehmen wirklich relevant sind." : "We show you the areas that matter to your business."}</p>
+              <ul>
+                <li><Icon name="check" size={15}/>{de ? "Für Österreich entwickelt" : "Built for Austria"}</li>
+                <li><Icon name="check" size={15}/>{de ? "Persönliche Einführung" : "Personal onboarding"}</li>
+              </ul>
+              <Link className={`${twButton} ${twButtonVariantSmall} mt-auto justify-center w-full min-h-[46px] !bg-[#c84712] hover:!bg-[#a93b0e] !shadow-none`} href={`/${locale}/demo`}>{bookDemo}<Icon name="arrow" size={16}/></Link>
+            </div>
+            <div className={twMegaFooter}>
+              <span>{de ? "Alle Werkzeuge in einem Workspace – vom Angebot bis zur UVA." : "Every tool in one workspace, from the first quote to the VAT return."}</span>
+              <nav aria-label={de ? "Weitere Links" : "More links"}>
+                <Link href={`/${locale}/features`}>{de ? "Alle Funktionen" : "All features"}<Icon name="arrow" size={14}/></Link>
+                <Link href={`/${locale}/pricing`}>{de ? "Preise vergleichen" : "Compare pricing"}<Icon name="arrow" size={14}/></Link>
+              </nav>
+            </div>
           </div>
         </div>
         <Link className={navClass("solutions")} aria-current={current === "solutions" ? "page" : undefined} href={`/${locale}/solutions`}>{whoFor}</Link>

@@ -1,23 +1,19 @@
 import {
   twAudienceGrid,
-  twBenefitNumber,
-  twBenefitStrip,
   twBusinessShowcase,
   twBusinessShowcasePartActions,
   twBusinessShowcasePartContent,
   twHero,
   twHeroActions,
-  twHeroAssurance,
   twHeroCopy,
   twHeroOffer,
   twHomeHero,
-  twOperationIcon,
-  twOperationsGrid,
   twReviewNote,
   twSpotlightCopy,
   twSpotlightGrid,
   twSpotlightSection,
   twSpotlightVisual,
+  twTrustStrip,
   twWorkflowSection,
   twWorkflowSteps,
 } from "@/styles/HomePage";
@@ -35,13 +31,13 @@ import {
 } from "@/styles/shared";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import { copy, operationalFeatures } from "@/lib/content";
+import { copy } from "@/lib/content";
 import { activeFreeStartupOffer, offerLastDay } from "@/lib/freeStartupOffer";
 import { appRegisterUrl, siteUrl, type Locale } from "@/lib/site";
 import { solutionIcon } from "@/lib/solutionIcons";
-import { AvailabilityBadge } from "./AvailabilityBadge";
+import { FaqAccordion } from "./FaqAccordion";
 import { FinalCTA } from "./FinalCTA";
-import { Icon } from "./Icon";
+import { Icon, type IconName } from "./Icon";
 import { IntegrationPreview } from "./IntegrationsPage";
 import { VatCalculator } from "./VatCalculator";
 import { InvoicePaymentSection } from "./InvoicePaymentSection";
@@ -60,55 +56,71 @@ export function HomePage({ locale }: { locale: Locale }) {
     ? [
         [
           "Welche E-Rechnungsformate unterstützt Docelix?",
-          "Die Beta umfasst PDF, ZUGFeRD PDF und XML, Standard UBL XML sowie B2G PEPPOL UBL als Download. Eine direkte Übertragung ist nicht allgemein bestätigt.",
+          "Docelix erzeugt Rechnungen als PDF, ZUGFeRD (PDF und XML), Standard-UBL-XML sowie PEPPOL UBL für öffentliche Auftraggeber (B2G).",
         ],
         [
-          "Kann Docelix Bankdaten importieren und abstimmen?",
-          "Bankauszugsimport, Transaktionsprüfung und Ledger-Zuordnung sind als Beta gekennzeichnet. Konkrete Banken, Formate und Kontotypen müssen vor Aktivierung bestätigt werden.",
+          "Kann ich Kontoauszüge importieren und abgleichen?",
+          "Ja. Sie importieren Kontoauszüge, ordnen Transaktionen Rechnungen und Konten zu und prüfen jede Buchung, bevor sie ins Hauptbuch übernommen wird.",
         ],
         [
           "Unterstützt Docelix doppelte Buchführung?",
-          "Docelix enthält Ledger- und Journalfunktionen für doppelte Buchführung. Die Beta erfordert eine passende Einrichtung und fachliche Prüfung.",
+          "Ja. Docelix führt Hauptbuch und Journal nach den Regeln der doppelten Buchführung, mit einem Kontenplan für österreichische Unternehmen. Ihre Steuerberatung kann direkt im selben Workspace mitarbeiten.",
         ],
         [
           "Kann ich Rechnungen freigeben und Zahlungserinnerungen versenden?",
-          "Zahlungserinnerungen und Überfällig-Status sind verfügbar. Ein- und Ausgangsfreigaben sind als Beta ausgewiesen und hängen von Rollen und Konfiguration ab.",
+          "Ja. Ausgangs- und Eingangsrechnungen lassen sich je nach Rolle vor dem Versand bzw. der Verarbeitung freigeben. Überfällige Rechnungen sehen Sie sofort, und Zahlungserinnerungen versenden Sie mit wenigen Klicks.",
         ],
         [
-          "Reicht Docelix Steuererklärungen automatisch ein?",
-          "Nein. Docelix unterstützt die Vorbereitung und Prüfung von USt.- und Körperschaftsteuerinformationen. Eine direkte Einreichung ist nicht als allgemein verfügbar bestätigt.",
+          "Wie unterstützt Docelix bei der Umsatzsteuer?",
+          "Docelix rechnet mit den österreichischen Steuersätzen, berücksichtigt die Kleinunternehmerregelung und bereitet die Werte der Umsatzsteuervoranmeldung (UVA) direkt aus Ihren Buchungen vor – zur Prüfung durch Sie oder Ihre Steuerberatung.",
         ],
         [
-          "Gibt es Docelix für Android und iOS?",
-          "Mobile Apps sind angekündigt, aber noch nicht allgemein verfügbar. Funktionsumfang und Startdatum werden erst nach Produktfreigabe veröffentlicht.",
+          "Wie funktioniert die Registrierkasse nach RKSV?",
+          "Die Docelix-Registrierkasse signiert jeden Beleg über fiskaly SIGN AT. Das Setup führt Sie durch die Einrichtung der Kasse und die nötigen Schritte in FinanzOnline.",
         ],
       ]
     : [
         [
           "Which e-invoice formats does Docelix support?",
-          "The beta covers PDF, ZUGFeRD PDF and XML, standard UBL XML, and B2G PEPPOL UBL downloads. Direct transmission is not confirmed as generally available.",
+          "Docelix generates invoices as PDF, ZUGFeRD (PDF and XML), standard UBL XML, and PEPPOL UBL for public-sector buyers (B2G).",
         ],
         [
-          "Can Docelix import and reconcile bank data?",
-          "Bank-statement import, transaction review, and ledger assignment are labelled Beta. Specific banks, formats, and account types must be confirmed before activation.",
+          "Can I import and reconcile bank statements?",
+          "Yes. Import your bank statements, match transactions to invoices and accounts, and review every posting before it reaches the ledger.",
         ],
         [
           "Does Docelix support double-entry bookkeeping?",
-          "Docelix includes ledger and journal workflows for double-entry bookkeeping. The beta requires appropriate setup and professional review.",
+          "Yes. Docelix keeps a general ledger and journal under double-entry rules, with a chart of accounts for Austrian businesses. Your tax adviser can work in the same workspace.",
         ],
         [
           "Can I approve invoices and send payment reminders?",
-          "Payment reminders and overdue status are available. Incoming and outgoing approvals are labelled Beta and depend on roles and configuration.",
+          "Yes. Sales and purchase invoices can be approved by role before they are sent or processed. Overdue invoices are visible at a glance, and reminders go out in a few clicks.",
         ],
         [
-          "Does Docelix automatically file tax returns?",
-          "No. Docelix supports preparation and review of VAT and corporate-tax information. Direct filing is not confirmed as generally available.",
+          "How does Docelix help with VAT?",
+          "Docelix applies Austrian VAT rates, handles the small-business exemption, and prepares your VAT return (UVA) figures directly from your postings, ready for you or your tax adviser to review.",
         ],
         [
-          "Is Docelix available for Android and iOS?",
-          "Mobile applications are announced but not generally available. Scope and release timing will be published after product approval.",
+          "How does the RKSV cash register work?",
+          "The Docelix cash register signs every receipt through fiskaly SIGN AT. Setup guides you through configuring the register and the required FinanzOnline steps.",
         ],
       ];
+  // What makes Docelix specific to Austria, shown right under the hero.
+  const trust: Array<[IconName, string, string]> = de
+    ? [
+        ["register", "Registrierkasse nach RKSV", "Belege werden über fiskaly SIGN AT signiert."],
+        ["code", "E-Rechnung", "ZUGFeRD, UBL und PEPPOL für Unternehmen und öffentliche Auftraggeber."],
+        ["percent", "Österreichische Umsatzsteuer", "Steuersätze, Kleinunternehmerregelung und UVA-Vorbereitung."],
+        ["users", "Mit Ihrer Steuerberatung", "Kontrollierter Zugriff statt Belege per E-Mail."],
+      ]
+    : [
+        ["register", "RKSV cash register", "Receipts are signed through fiskaly SIGN AT."],
+        ["code", "E-invoicing", "ZUGFeRD, UBL, and PEPPOL for businesses and public-sector buyers."],
+        ["percent", "Austrian VAT", "Tax rates, small-business exemption, and VAT return preparation."],
+        ["users", "With your tax adviser", "Controlled access instead of documents by email."],
+      ];
+  // Six solutions keep the grid even; finance teams stay on the solutions page.
+  const audience = c.audience.items.filter(([slug]) => slug !== "finance-teams");
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -170,7 +182,10 @@ export function HomePage({ locale }: { locale: Locale }) {
                 )}
               </Link>
             )}
-            <h1>{c.hero.title}</h1>
+            <h1>
+              {c.hero.title}{" "}
+              <span className="block text-[#087665]">{c.hero.highlight}</span>
+            </h1>
             <p>{c.hero.text}</p>
             {offer ? (
               <>
@@ -202,26 +217,62 @@ export function HomePage({ locale }: { locale: Locale }) {
                 </Link>
               </div>
             )}
-            <div className={twHeroAssurance}>
-              <span>
-                <Icon name="shield" size={17} />
-                {locale === "de"
-                  ? "Kontrollierte Zugriffe"
-                  : "Controlled access"}
-              </span>
-              <span>
-                <Icon name="clock" size={17} />
-                {locale === "de"
-                  ? "Persönliche Einführung"
-                  : "Personal onboarding"}
-              </span>
-            </div>
           </div>
           <HeroDashboardVisual locale={locale} />
         </div>
       </section>
 
+      <section
+        className={`${twTrustStrip} ${twSectionShell}`}
+        aria-label={de ? "Für Österreich entwickelt" : "Built for Austria"}
+        data-reveal-group
+      >
+        {trust.map(([icon, title, text]) => (
+          <div key={title}>
+            <span aria-hidden="true">
+              <Icon name={icon} size={19} />
+            </span>
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </div>
+        ))}
+      </section>
+
       <ToolkitSection locale={locale} />
+
+      <InvoicePaymentSection locale={locale} />
+
+      <section className={`${twSpotlightSection} ${twSectionBlock}`}>
+        <div className={`${twSectionShell} ${twSpotlightGrid}`}>
+          <div className={twSpotlightCopy} data-reveal>
+            <span className={twEyebrow}>{c.spotlight.eyebrow}</span>
+            <h2>{c.spotlight.title}</h2>
+            <p>{c.spotlight.text}</p>
+            <ol>
+              {c.spotlight.steps.map((step, i) => (
+                <li key={step}>
+                  <span>{i + 1}</span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+            <div className={twReviewNote}>
+              <Icon name="shield" size={22} />
+              <p>{c.spotlight.note}</p>
+            </div>
+            <Link
+              className={twTextArrow}
+              href={`/${locale}/features/purchase-invoices`}
+            >
+              {c.features.link}
+              <Icon name="arrow" size={18} />
+            </Link>
+          </div>
+          <div className={twSpotlightVisual} data-reveal>
+            <InvoiceReviewMockup locale={locale} />
+          </div>
+        </div>
+      </section>
 
       <section
         className={twBusinessShowcase}
@@ -254,26 +305,6 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <InvoicePaymentSection locale={locale} />
-
-      <VatCalculator locale={locale} />
-
-      <section
-        className={`${twBenefitStrip} ${twSectionShell}`}
-        aria-label={locale === "de" ? "Vorteile" : "Benefits"}
-        data-reveal-group
-      >
-        {c.benefits.map(([title, text], index) => (
-          <div key={title}>
-            <span className={twBenefitNumber}>0{index + 1}</span>
-            <div>
-              <h2>{title}</h2>
-              <p>{text}</p>
-            </div>
-          </div>
-        ))}
-      </section>
-
       <section className={`${twWorkflowSection} ${twSectionBlock}`} id="how-it-works">
         <div className={twSectionShell}>
           <div className={`${twSectionHeading} ${twSectionHeadingVariantSplit}`} data-reveal>
@@ -295,84 +326,6 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className={`${twSpotlightSection} ${twSectionBlock}`}>
-        <div className={`${twSectionShell} ${twSpotlightGrid}`}>
-          <div className={twSpotlightCopy} data-reveal>
-            <span className={twEyebrow}>{c.spotlight.eyebrow}</span>
-            <h2>{c.spotlight.title}</h2>
-            <p>{c.spotlight.text}</p>
-            <ol>
-              {c.spotlight.steps.map((step, i) => (
-                <li key={step}>
-                  <span>{i + 1}</span>
-                  {step}
-                </li>
-              ))}
-            </ol>
-            <div className={twReviewNote}>
-              <Icon name="shield" size={22} />
-              <p>{c.spotlight.note}</p>
-            </div>
-            <Link
-              className={twTextArrow}
-              href={`/${locale}/features/incoming-invoices`}
-            >
-              {c.features.link}
-              <Icon name="arrow" size={18} />
-            </Link>
-          </div>
-          <div className={twSpotlightVisual} data-reveal>
-            <InvoiceReviewMockup locale={locale} />
-          </div>
-        </div>
-      </section>
-
-      <section className={`${twSectionBlock} ${twSectionShell}`}>
-        <div className={`${twSectionHeading} ${twSectionHeadingVariantSplit}`} data-reveal>
-          <div>
-            <span className={twEyebrow}>
-              {de ? "Operative Funktionen" : "Operational capabilities"}
-            </span>
-            <h2>
-              {de
-                ? "Kleine Schritte, die den Finanzalltag zusammenhalten."
-                : "The practical steps that keep finance work moving."}
-            </h2>
-          </div>
-          <p>
-            {de
-              ? "Jede Funktion verweist auf ihren Arbeitsbereich und zeigt transparent, ob sie verfügbar, in Beta oder in Entwicklung ist."
-              : "Every capability links to its workspace and clearly shows whether it is available, in beta, or in development."}
-          </p>
-        </div>
-        <div className={twOperationsGrid} data-reveal>
-          {operationalFeatures[locale].map(([slug, title, status], index) => (
-            <Link key={`${slug}-${index}`} href={`/${locale}/features/${slug}`}>
-              <span className={twOperationIcon}>
-                <Icon
-                  name={
-                    [
-                      "mail",
-                      "code",
-                      "check",
-                      "scan",
-                      "bell",
-                      "clock",
-                      "register",
-                      "mobile",
-                    ][index] as any
-                  }
-                  size={19}
-                />
-              </span>
-              <strong>{title}</strong>
-              <AvailabilityBadge locale={locale} status={status} />
-              <Icon name="arrow" size={17} />
-            </Link>
-          ))}
-        </div>
-      </section>
-
       <IntegrationPreview locale={locale} />
 
       <section className={`${twSectionBlock} ${twSectionShell}`}>
@@ -388,7 +341,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           </p>
         </div>
         <div className={twAudienceGrid} data-reveal>
-          {c.audience.items.map(([slug, title, text]) => (
+          {audience.map(([slug, title, text]) => (
             <Link href={`/${locale}/solutions/${slug}`} key={slug}>
               <span className={twAudienceSymbol} aria-hidden="true">
                 <Icon name={solutionIcon(slug)} size={21} />
@@ -405,26 +358,19 @@ export function HomePage({ locale }: { locale: Locale }) {
           ))}
         </div>
       </section>
+
+      <VatCalculator locale={locale} />
+
       <section className={`${twFaq} ${twSectionBlock} ${twSectionShell}`}>
         <div className={`${twSectionHeading} centered`} data-reveal>
-          <span className={twEyebrow}>{de ? "Produkt-FAQ" : "Product FAQ"}</span>
+          <span className={twEyebrow}>{de ? "Häufige Fragen" : "Frequently asked questions"}</span>
           <h2>
             {de
-              ? "Klare Antworten zu wichtigen Finanzabläufen."
-              : "Clear answers about essential finance workflows."}
+              ? "Was Unternehmen vor dem Start wissen wollen."
+              : "What businesses ask before they start."}
           </h2>
         </div>
-        <div>
-          {homeFaq.map(([question, answer], index) => (
-            <details key={question} open={index === 0}>
-              <summary>
-                {question}
-                <span>+</span>
-              </summary>
-              <p>{answer}</p>
-            </details>
-          ))}
-        </div>
+        <FaqAccordion items={homeFaq} />
       </section>
       <FinalCTA locale={locale} />
       <ScrollReveal />

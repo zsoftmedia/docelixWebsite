@@ -71,8 +71,8 @@ export const twIntegrationHubNote = [
 ].join(" ");
 
 export const twIntegrationPreviewGrid = [
-  "m-0 p-0 list-none grid grid-cols-2 gap-4 [&_>_li]:flex",
-  "down-680:grid-cols-1 down-680:gap-3",
+  "m-0 p-0 list-none grid grid-cols-2 gap-4 [&_>_li]:flex [&_>_li:last-child:nth-child(odd)]:col-span-2",
+  "down-680:grid-cols-1 down-680:gap-3 down-680:[&_>_li:last-child:nth-child(odd)]:col-span-1",
 ].join(" ");
 
 export const twIntegrationMiniCard = [
@@ -80,7 +80,6 @@ export const twIntegrationMiniCard = [
   "rounded-[16px] [border:1px_solid_theme(colors.brand.line)] [box-shadow:0_1px_2px_rgba(16,37,59,.04)]",
   "[transition:border-color_var(--motion-fast)] hover:[border-color:#c5d5ea]",
   "focus-visible:[outline:3px_solid_theme(colors.brand.blue)] focus-visible:[outline-offset:3px]",
-  "[&_.availability]:self-start [&_.availability]:text-[.66rem]",
   "[&_>_span:first-child]:w-11 [&_>_span:first-child]:h-11",
 ].join(" ");
 

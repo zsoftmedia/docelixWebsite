@@ -33,9 +33,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 
-import type { Availability } from "@/lib/content";
 import type { Locale } from "@/lib/site";
-import { AvailabilityBadge } from "./AvailabilityBadge";
 import { FinalCTA } from "./FinalCTA";
 import { Icon, type IconName } from "./Icon";
 import { PageHero } from "./PageTemplates";
@@ -43,13 +41,14 @@ import { PageHero } from "./PageTemplates";
 type Integration = {
   name: string;
   icon: IconName;
-  status: Availability;
+  /** Not live yet: listed on the integrations page, kept out of the home-page preview. */
+  planned?: boolean;
   category: string;
   description: string;
   capabilities: string[];
   accent: string;
   solutionHref?: string;
-  availabilityNote?: string;
+  note?: string;
 };
 
 const integrations: Record<Locale, Integration[]> = {
@@ -57,18 +56,16 @@ const integrations: Record<Locale, Integration[]> = {
     {
       name: "Stripe",
       icon: "card",
-      status: "beta",
       category: "Zahlungen & Abrechnung",
       description: "Stripe-Rechnungen synchronisieren, vor der Übernahme prüfen und ihren Status in Docelix weiterverarbeiten.",
       capabilities: ["Manuelle Rechnungssynchronisierung", "Prüfung vor Übernahme", "Import- und Synchronisationsstatus"],
       accent: "stripe",
       solutionHref: "/solutions/saas-online-sales",
-      availabilityNote: "Der Stripe-Rechnungsimport ist Beta. Importierte Datensätze werden erst nach Prüfung in Docelix übernommen.",
+      note: "Importierte Datensätze werden erst nach Ihrer Prüfung in Docelix übernommen.",
     },
     {
       name: "Google Gmail",
       icon: "mail",
-      status: "beta",
       category: "E-Mail",
       description: "Geschäftliche E-Mails und Rechnungsanhänge kontrolliert in Docelix verarbeiten.",
       capabilities: ["Rechnungsimport", "Anhänge", "E-Mail-Versand"],
@@ -77,7 +74,6 @@ const integrations: Record<Locale, Integration[]> = {
     {
       name: "Microsoft 365",
       icon: "mail",
-      status: "beta",
       category: "E-Mail",
       description: "Outlook verbinden, Nachrichten importieren sowie E-Mails senden und beantworten.",
       capabilities: ["Outlook-Import", "Senden & Antworten", "Anhänge"],
@@ -86,7 +82,6 @@ const integrations: Record<Locale, Integration[]> = {
     {
       name: "Eigene Firmen-E-Mail",
       icon: "mail",
-      status: "beta",
       category: "E-Mail",
       description: "Eine konfigurierte Absenderadresse für dokumentierte Geschäftskommunikation verwenden.",
       capabilities: ["Eigene Absenderadresse", "Dokumentenversand", "Konfigurierbarer Zugang"],
@@ -95,7 +90,6 @@ const integrations: Record<Locale, Integration[]> = {
     {
       name: "fiskaly & FinanzOnline",
       icon: "register",
-      status: "available",
       category: "Registrierkasse & RKSV",
       description: "Signatur- und Fiskalabläufe für die österreichische Docelix-Registrierkasse.",
       capabilities: ["RKSV-Signatur", "Kassenstatus", "FinanzOnline-Abläufe"],
@@ -104,25 +98,25 @@ const integrations: Record<Locale, Integration[]> = {
     {
       name: "QuickBooks Online",
       icon: "bank",
-      status: "in-development",
+      planned: true,
       category: "Finanzsysteme",
-      description: "Eine kontrollierte Verbindung für den Austausch ausgewählter Finanzdaten ist in Entwicklung.",
+      description: "Ausgewählte Finanzdaten künftig kontrolliert mit QuickBooks Online austauschen.",
       capabilities: ["Autorisierung", "Kontrollierter Import", "Synchronisationsstatus"],
       accent: "quickbooks",
     },
     {
       name: "Xero",
       icon: "chart",
-      status: "in-development",
+      planned: true,
       category: "Finanzsysteme",
-      description: "Eine optionale Verbindung für strukturierte Finanzabläufe wird vorbereitet.",
+      description: "Strukturierte Finanzdaten künftig optional mit Xero abgleichen.",
       capabilities: ["Autorisierung", "Datenaustausch", "Prüfbarer Status"],
       accent: "xero",
     },
     {
       name: "Shopify",
       icon: "box",
-      status: "in-development",
+      planned: true,
       category: "Commerce",
       description: "Verkaufs- und Zahlungsdaten künftig in kontrollierte Docelix-Abläufe übernehmen.",
       capabilities: ["Shop-Verbindung", "Verkaufsdaten", "Abstimmungsablauf"],
@@ -133,18 +127,16 @@ const integrations: Record<Locale, Integration[]> = {
     {
       name: "Stripe",
       icon: "card",
-      status: "beta",
       category: "Payments & billing",
       description: "Synchronise Stripe invoices, review them before acceptance, and process their status in Docelix.",
       capabilities: ["Manual invoice synchronization", "Review before acceptance", "Import and synchronization status"],
       accent: "stripe",
       solutionHref: "/solutions/saas-online-sales",
-      availabilityNote: "Stripe invoice import is in Beta. Imported records enter Docelix only after review.",
+      note: "Imported records enter Docelix only after your review.",
     },
     {
       name: "Google Gmail",
       icon: "mail",
-      status: "beta",
       category: "Email",
       description: "Process business email and invoice attachments through controlled Docelix workflows.",
       capabilities: ["Invoice import", "Attachments", "Email delivery"],
@@ -153,7 +145,6 @@ const integrations: Record<Locale, Integration[]> = {
     {
       name: "Microsoft 365",
       icon: "mail",
-      status: "beta",
       category: "Email",
       description: "Connect Outlook to import messages and send or reply to business email.",
       capabilities: ["Outlook import", "Send & reply", "Attachments"],
@@ -162,7 +153,6 @@ const integrations: Record<Locale, Integration[]> = {
     {
       name: "Custom business email",
       icon: "mail",
-      status: "beta",
       category: "Email",
       description: "Use a configured sender address for documented business communications.",
       capabilities: ["Custom sender", "Document delivery", "Configurable access"],
@@ -171,7 +161,6 @@ const integrations: Record<Locale, Integration[]> = {
     {
       name: "fiskaly & FinanzOnline",
       icon: "register",
-      status: "available",
       category: "Cash register & RKSV",
       description: "Signing and fiscal workflows for the Austrian Docelix cash register.",
       capabilities: ["RKSV signing", "Register status", "FinanzOnline workflows"],
@@ -180,25 +169,25 @@ const integrations: Record<Locale, Integration[]> = {
     {
       name: "QuickBooks Online",
       icon: "bank",
-      status: "in-development",
+      planned: true,
       category: "Financial systems",
-      description: "A controlled connection for exchanging selected financial data is in development.",
+      description: "Exchange selected financial data with QuickBooks Online in the future, under your control.",
       capabilities: ["Authorisation", "Controlled import", "Sync status"],
       accent: "quickbooks",
     },
     {
       name: "Xero",
       icon: "chart",
-      status: "in-development",
+      planned: true,
       category: "Financial systems",
-      description: "An optional connection for structured finance workflows is being prepared.",
+      description: "Optionally align structured finance data with Xero in the future.",
       capabilities: ["Authorisation", "Data exchange", "Reviewable status"],
       accent: "xero",
     },
     {
       name: "Shopify",
       icon: "box",
-      status: "in-development",
+      planned: true,
       category: "Commerce",
       description: "Bring sales and payment data into controlled Docelix workflows in the future.",
       capabilities: ["Store connection", "Sales data", "Reconciliation workflow"],
@@ -219,7 +208,7 @@ const hubSpokes = [
 
 export function IntegrationPreview({ locale }: { locale: Locale }) {
   const de = locale === "de";
-  const featured = integrations[locale].slice(0, hubSpokes.length);
+  const featured = integrations[locale].filter((integration) => !integration.planned).slice(0, hubSpokes.length);
 
   return <section className={`${twIntegrationPreview} ${twSectionBlock}`}>
     <div className={twSectionShell}>
@@ -267,7 +256,6 @@ export function IntegrationPreview({ locale }: { locale: Locale }) {
             <Link className={`${twIntegrationMiniCard} card-lift`} href={`/${locale}/integrations#${integration.accent}`}>
               <span className={`${twIntegrationMark} integration-mark--${integration.accent}`}><Icon name={integration.icon} size={20}/></span>
               <span className={twIntegrationMiniTitle}><strong>{integration.name}</strong><small>{integration.category}</small></span>
-              <AvailabilityBadge locale={locale} status={integration.status}/>
               <span className={twIntegrationMiniText}>{integration.description}</span>
             </Link>
           </li>)}
@@ -285,15 +273,15 @@ export function IntegrationsPage({ locale }: { locale: Locale }) {
       locale={locale}
       eyebrow={de ? "Integrationen" : "Integrations"}
       title={de ? "Ihre Tools. Ein verbundener Finanzablauf." : "Your tools. One connected finance workflow."}
-      text={de ? "Verbinden Sie Docelix mit Zahlungs-, E-Mail-, Finanz- und Fiskalsystemen. Der Status jeder Verbindung zeigt transparent, was verfügbar, in Beta oder noch in Entwicklung ist." : "Connect Docelix with payment, email, financial, and fiscal systems. Each connection has a clear status showing what is available, in beta, or still in development."}
+      text={de ? "Verbinden Sie Docelix mit Zahlungs-, E-Mail-, Finanz- und Fiskalsystemen – sicher autorisiert und jederzeit wieder trennbar." : "Connect Docelix with payment, email, financial, and fiscal systems: securely authorised and easy to disconnect at any time."}
     />
 
     <section className={`${twIntegrationsSection} ${twSectionShell} ${twSectionBlock}`}>
       <div className={twIntegrationStatusNote}>
         <Icon name="shield" size={24}/>
         <div>
-          <strong>{de ? "Transparente Verfügbarkeit" : "Transparent availability"}</strong>
-          <p>{de ? "Integrationen können von Paket, Anbieterfreigabe, Berechtigungen und individueller Einrichtung abhängen. Geplante Verbindungen werden erst nach technischer und fachlicher Prüfung als verfügbar markiert." : "Integrations may depend on plan, provider approval, permissions, and individual setup. Planned connections are marked available only after technical and professional review."}</p>
+          <strong>{de ? "Abgestimmt auf Ihre Einrichtung" : "Tailored to your setup"}</strong>
+          <p>{de ? "Welche Integrationen Sie nutzen, hängt von Ihrem Paket, den Berechtigungen und Ihrer Einrichtung ab. Wir unterstützen Sie gerne bei der Auswahl." : "Which integrations you use depends on your plan, permissions, and setup. We are happy to help you choose."}</p>
         </div>
       </div>
 
@@ -301,13 +289,12 @@ export function IntegrationsPage({ locale }: { locale: Locale }) {
         {integrations[locale].map((integration) => <article className={twIntegrationCard} id={integration.accent} key={integration.name}>
           <div className={twIntegrationCardTop}>
             <span className={`${twIntegrationMark} integration-mark--${integration.accent}`}><Icon name={integration.icon} size={24}/></span>
-            <AvailabilityBadge locale={locale} status={integration.status}/>
           </div>
           <span className={twIntegrationCategory}>{integration.category}</span>
           <h2>{integration.name}</h2>
           <p>{integration.description}</p>
           <ul>{integration.capabilities.map((capability) => <li key={capability}><Icon name="check" size={15}/>{capability}</li>)}</ul>
-          {integration.availabilityNote && <p className={twIntegrationTrademarkNote}>{integration.availabilityNote}</p>}
+          {integration.note && <p className={twIntegrationTrademarkNote}>{integration.note}</p>}
           {integration.solutionHref && <Link className={twTextArrow} href={`/${locale}${integration.solutionHref}`}>{de ? "SaaS & Online-Verkauf ansehen" : "Explore SaaS & online sales"}<Icon name="arrow" size={18}/></Link>}
         </article>)}
       </div>

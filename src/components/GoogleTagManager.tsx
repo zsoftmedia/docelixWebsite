@@ -38,5 +38,6 @@ export function GoogleTagManager({ id, nonce }: { id: string; nonce?: string }) 
     d.head.appendChild(script);
   });
 })(window, document);`;
-  return <script id="gtm-bootstrap" nonce={nonce} dangerouslySetInnerHTML={{ __html: bootstrap }} />;
+  // Browsers hide the nonce attribute after parsing, so the client sees "" and React would warn.
+  return <script id="gtm-bootstrap" nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: bootstrap }} />;
 }

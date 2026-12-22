@@ -1,7 +1,7 @@
 const styles = {
   visual: [
-    "hero-visual-enter relative w-full max-w-[1456px] m-[0_auto] p-[28px_0_48px] isolate down-680:pt-[20px]",
-    "down-680:pb-[36px] [&::before]:[content:''] [&::before]:absolute [&::before]:z-[-1] [&::before]:inset-[0_6%_4%]",
+    "hero-visual-enter relative w-full max-w-[1456px] m-[0_auto] pt-4 pb-8 isolate down-680:pt-3",
+    "down-680:pb-6 [&::before]:[content:''] [&::before]:absolute [&::before]:z-[-1] [&::before]:inset-[0_6%_4%]",
     "[&::before]:pointer-events-none [&::before]:rounded-[50%]",
     "[&::before]:[background:radial-gradient(closest-side,rgba(23,93,204,.16),rgba(240,100,49,.08)_60%,transparent)]",
   ].join(" "),
@@ -41,19 +41,12 @@ const styles = {
     "down-380:w-[120px]",
   ].join(" "),
   up: [
-    "w-[26px] h-[26px] shrink-0 rounded-[50%] grid [place-items:center] bg-[#ee6024] text-[#142d43] text-[20px]",
+    "w-[26px] h-[26px] shrink-0 rounded-[50%] grid [place-items:center] bg-[#c84712] text-white text-[20px]",
     "leading-[1] down-680:w-[21px] down-680:h-[21px] down-680:text-[16px]",
   ].join(" "),
   paidShare: [
     "flex items-center gap-3 mt-2 text-[16px] down-1100:text-[14px] down-680:text-[11px] down-680:gap-[7px]",
     "down-680:mt-0.5",
-  ].join(" "),
-  avatars: [
-    "hero-float [--card-delay:800ms] absolute z-[3] right-[12%] bottom-[17%] w-[194px] h-12 rounded-full",
-    "[background-image:url('/images/home/hero-client-avatars.webp')] [background-size:100%_100%]",
-    "[background-repeat:no-repeat] [box-shadow:0_8px_24px_#142d431a] down-1100:bottom-[16%] down-1100:right-[10%]",
-    "down-680:right-[14%] down-680:bottom-[10%] down-680:[transform:scale(.75)]",
-    "down-680:[transform-origin:bottom_right] down-380:[transform:scale(.65)]",
   ].join(" "),
 } as const;
 

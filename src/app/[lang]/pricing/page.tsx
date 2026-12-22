@@ -16,8 +16,8 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
     path: '/pricing',
     title: de ? 'Preise und Funktionsvergleich' : 'Pricing and capability comparison',
     description: de
-      ? 'Docelix Pakete, Limits, Abhängigkeiten und Verfügbarkeitsstatus transparent vergleichen.'
-      : 'Compare Docelix plans, limits, dependencies, and availability status transparently.',
+      ? 'Docelix Pakete, Preise, Limits und Funktionen transparent vergleichen.'
+      : 'Compare Docelix plans, prices, limits, and features transparently.',
   });
 }
 

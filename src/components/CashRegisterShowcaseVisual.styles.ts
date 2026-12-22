@@ -34,15 +34,15 @@ const styles = {
     "[&_strong]:font-bold [&_strong]:whitespace-nowrap down-680:[&_strong]:text-[11px]",
   ].join(" "),
   signed: [
-    "inline-flex items-center gap-1 rounded-full bg-[#e0f4eb] text-[#047953] text-[10px] font-bold p-[3px_8px]",
-    "whitespace-nowrap down-680:text-[9px] down-680:p-[2px_6px]",
+    "inline-flex items-center gap-1 rounded-full bg-[#e0f4eb] text-[#047953] text-[11px] font-bold p-[3px_8px]",
+    "whitespace-nowrap down-680:text-[11px] down-680:p-[2px_6px]",
   ].join(" "),
   lines: [
     "list-none m-0 p-[10px_0] grid gap-1.5 text-[12px] text-[#41566b] [&_li]:flex [&_li]:justify-between",
     "[&_li]:gap-3 down-680:hidden",
   ].join(" "),
   receiptFoot: [
-    "flex items-end justify-between gap-3 pt-2.5 [border-top:1px_dashed_#d6dee6] [&_small]:block [&_small]:text-[10px]",
+    "flex items-end justify-between gap-3 pt-2.5 [border-top:1px_dashed_#d6dee6] [&_small]:block [&_small]:text-[11px]",
     "[&_small]:text-[#5f7082] [&_strong]:text-[20px] [&_strong]:leading-[1.1] [&_strong]:tracking-[-.02em]",
     "down-680:[&_strong]:text-[16px] down-680:[border-top:0]",
   ].join(" "),

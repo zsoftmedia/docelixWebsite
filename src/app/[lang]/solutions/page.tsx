@@ -13,13 +13,13 @@ import {
 } from "@/styles/solutions";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageTemplates";
 import { solutionData } from "@/lib/content";
-import { solutionImages } from "@/lib/solutionImages";
+import { solutionVisuals } from "@/lib/solutionVisuals";
+import { ProductVisual } from "@/components/ProductVisual";
 import { isLocale, locales, type Locale } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { solutionIcon } from "@/lib/solutionIcons";
@@ -45,8 +45,7 @@ export default function SolutionsPage({ params }: { params: { lang: string } }) 
       <div><span className={twEyebrow}>{de ? "Passend zu Ihrem Geschäft" : "Built around your business"}</span><h2>{de ? "Wählen Sie den Ablauf, der heute am meisten Arbeit spart." : "Choose the workflow that saves you the most work today."}</h2></div>
       <div className={twSolutionsShowcase}>{solutionSlugs.map((slug, index) => {
         const [eyebrow, title, text] = solutionData[locale][slug];
-        const imageAlt = de ? `${title}: Menschen bei der Arbeit` : `${title}: people at work`;
-        return <Link className={twSolutionShowcaseCard} href={`/${locale}/solutions/${slug}`} key={slug}><div className={twSolutionShowcaseImage}><Image src={solutionImages[slug]} alt={imageAlt} fill sizes="(max-width: 760px) 100vw, 50vw" priority={index < 2}/><span className={twAudienceSymbol} aria-hidden="true"><Icon name={solutionIcon(slug)} size={21}/></span></div><div className={twSolutionShowcaseCopy}><small className={twEyebrow}>{eyebrow}</small><h3>{title}</h3><p>{text}</p><span>{de ? "Lösung ansehen" : "Explore solution"}<Icon name="arrow" size={16}/></span></div></Link>;
+        return <Link className={twSolutionShowcaseCard} href={`/${locale}/solutions/${slug}`} key={slug}><div className={twSolutionShowcaseImage} aria-hidden="true"><div className="solution-peek"><ProductVisual slug={solutionVisuals[slug].slug} coded={solutionVisuals[slug].coded} locale={locale} priority={index < 2}/></div><span className={twAudienceSymbol}><Icon name={solutionIcon(slug)} size={21}/></span></div><div className={twSolutionShowcaseCopy}><small className={twEyebrow}>{eyebrow}</small><h3>{title}</h3><p>{text}</p><span>{de ? "Lösung ansehen" : "Explore solution"}<Icon name="arrow" size={16}/></span></div></Link>;
       })}</div>
     </section>
     <FinalCTA locale={locale}/>

@@ -3,14 +3,14 @@
 
 /*
  * Vertical rhythm, one place for the whole site.
- * --space-section: padding/margin of a content section (was 112px desktop / 85px / 70px).
- * --space-page-top: first block of a page below the header (was 85–120px).
- * --space-page-end: last block of a page before the footer (was 100–130px).
+ * --space-section: padding/margin of a content section.
+ * --space-page-top: first block of a page below the header.
+ * --space-page-end: last block of a page before the footer.
  */
 :root {
-  --space-section: clamp(56px, 6vw, 84px);
-  --space-page-top: clamp(40px, 5vw, 72px);
-  --space-page-end: clamp(56px, 6vw, 84px);
+  --space-section: clamp(36px, 4vw, 56px);
+  --space-page-top: clamp(28px, 3.5vw, 48px);
+  --space-page-end: var(--space-section);
 }
 
 /* Motion tokens shared by the homepage animations. */

@@ -3,7 +3,7 @@ export const toolkitContent = {
   en: {
     eyebrow: 'THE TOOLKIT',
     title: 'Six tools. One workspace.',
-    intro: 'Each tool shows its current status, so you always know what is ready today.',
+    intro: 'Everything you need to run the finance side of your business, from the first quote to the cash register.',
     quotes: {
       title: 'Quotes & invoices',
       description: 'Reuse customer and article data, create quotes and invoices, and send reviewed documents through a connected company email.',
@@ -11,13 +11,13 @@ export const toolkitContent = {
       link: 'Explore quotes & invoices',
     },
     payments: { title: 'Payments & reminders', description: 'Track the status of your invoices and send payment reminders.' },
-    incoming: { title: 'Incoming invoices', description: 'Upload supplier invoices and review captured values against the original.' },
+    incoming: { title: 'Purchase invoices', description: 'Upload supplier invoices and review captured values against the original.' },
     banking: {
       title: 'Banking & accounting',
       description: 'Import supported account data, review transactions and prepare postings for a structured financial workflow.',
       link: 'Explore banking',
     },
-    teams: { title: 'Teams, approvals & email', description: 'Work with suitable roles, access rights and selected email integrations.', note: 'Invoice approvals are Beta' },
+    teams: { title: 'Teams, approvals & email', description: 'Work with suitable roles, access rights and selected email integrations.', note: 'Invoice approvals by role' },
     register: {
       title: 'Austrian cash register',
       description: 'Docelix provides a point-of-sale area that connects sales, receipts and financial workflows.',
@@ -57,7 +57,7 @@ export const toolkitContent = {
   de: {
     eyebrow: 'DIE WERKZEUGE',
     title: 'Sechs Werkzeuge. Ein Workspace.',
-    intro: 'Jedes Werkzeug zeigt seinen aktuellen Status – damit Sie wissen, was heute bereits verfügbar ist.',
+    intro: 'Alles, was Sie für die Finanzseite Ihres Unternehmens brauchen – vom ersten Angebot bis zur Registrierkasse.',
     quotes: {
       title: 'Angebote & Rechnungen',
       description:
@@ -75,7 +75,7 @@ export const toolkitContent = {
     teams: {
       title: 'Teams, Freigaben & E-Mail',
       description: 'Arbeiten Sie mit passenden Rollen, Zugriffsrechten und ausgewählten E-Mail-Integrationen.',
-      note: 'Rechnungsfreigaben sind in Beta',
+      note: 'Rechnungsfreigaben nach Rolle',
     },
     register: {
       title: 'Österreichische Registrierkasse',

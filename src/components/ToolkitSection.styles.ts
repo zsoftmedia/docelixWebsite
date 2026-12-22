@@ -7,7 +7,7 @@ import { twEyebrow, twSectionHeading, twSectionHeadingVariantSplit } from "@/sty
 const cardShadow = "[box-shadow:0_1px_2px_rgba(16,37,59,.04),0_12px_32px_-18px_rgba(16,37,59,.22)]";
 
 const styles = {
-  section: "w-[var(--page)] mx-auto [margin-block:var(--space-section)] text-brand-ink [&_.availability]:text-[.66rem]",
+  section: "w-[var(--page)] mx-auto [margin-block:var(--space-section)] text-brand-ink",
   heading: `${twSectionHeading} ${twSectionHeadingVariantSplit}`,
   eyebrow: twEyebrow,
 
@@ -130,7 +130,7 @@ const styles = {
   /* Payments & reminders */
   rows: "p-2.5 flex flex-col gap-2",
 
-  /* Incoming invoices */
+  /* Purchase invoices */
   capture: "p-3",
   fileRow: [
     "flex items-center gap-2.5 p-[9px_10px] rounded-[10px] bg-white [border:1px_solid_#e8eef5]",

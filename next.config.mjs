@@ -39,6 +39,9 @@ const nextConfig = {
       // The home page is German and does not depend on the visitor's language, so the redirect is permanent (308).
       // As a temporary one (the page's redirect(), 307) Google kept "https://docelix.at/" as a separate "Page with redirect".
       { source: "/", destination: "/de", permanent: true },
+      // The feature page was renamed from "Incoming invoices" to "Purchase invoices"; keep old links and indexed URLs working.
+      { source: "/:lang(de|en)/features/incoming-invoices", destination: "/:lang/features/purchase-invoices", permanent: true },
+      { source: "/features/incoming-invoices", destination: "/de/features/purchase-invoices", permanent: true },
       // Section links without a language (old links, shared URLs, typed addresses) were 404s in Search Console.
       {
         source: "/:section(features|integrations|pricing|tax-advisors|blog|demo|contact|legal|solutions)/:rest*",

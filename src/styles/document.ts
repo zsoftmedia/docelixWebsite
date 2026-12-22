@@ -1,5 +1,7 @@
 import localFont from "next/font/local";
 
+// Preloaded on every route by next/font. Note: builds made on Windows omit the preload (Next 14.2's font manifest plugin
+// matches "/next-font-loader/" with forward slashes only); Linux builds such as Netlify's include it.
 const figtree = localFont({
   src: "../../public/fonts/figtree/Figtree-Variable.woff2",
   weight: "300 900",

@@ -51,17 +51,7 @@ export const twButtonVariantSmall = [
 
 export const twEyebrow = "eyebrow block text-brand-blue text-[.74rem] font-extrabold tracking-[.13em] uppercase";
 
-export const twFaq = [
-  "[&_.section-heading]:mb-[35px] [&_details]:[border-bottom:1px_solid_theme(colors.brand.line)] [&_summary]:p-[22px_0]",
-  "[&_summary]:flex [&_summary]:justify-between [&_summary]:cursor-pointer [&_summary]:text-brand-navy",
-  "[&_summary]:text-[.95rem] [&_summary]:font-bold [&_summary]:list-none",
-  "[&_summary::-webkit-details-marker]:hidden [&_summary_span]:text-brand-blue [&_summary_span]:text-[1.2rem]",
-  "[&_details[open]_summary_span]:[transform:rotate(45deg)] [&_details_p]:max-w-[720px]",
-  "[&_details_p]:m-[-5px_0_22px] [&_details_p]:text-[.85rem] [&_summary_span]:[transition:transform_.2s_ease]",
-  "[&_summary_span]:leading-[1] [&_summary]:gap-4 [&_summary]:[transition:color_.2s_ease] [&_summary:hover]:text-brand-blue",
-  "[&_summary:focus-visible]:[outline:3px_solid_theme(colors.brand.blue)] [&_summary:focus-visible]:[outline-offset:4px]",
-  "[&_summary:focus-visible]:rounded-[6px]",
-].join(" ");
+export const twFaq = "[&_.section-heading]:mb-[35px]";
 
 export const twIntegrationStatusNote = [
   "mb-[42px] p-[22px_24px] flex items-start gap-[15px] text-brand-blue bg-brand-blue-soft",

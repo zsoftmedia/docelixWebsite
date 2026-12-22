@@ -1,5 +1,4 @@
 import Image from "next/image";
-import type { ReactElement } from "react";
 import type { Locale } from "@/lib/site";
 import registerScreen from "../../public/images/product/docelix-austrian-cash-register-rksv.png";
 import { Icon } from "./Icon";
@@ -18,15 +17,14 @@ const cardShare = 0.68;
 const qrBits =
   "101101001011010010110101011001101010110100101101011010100110101101010011010110101";
 function ReceiptCode({ className }: { className: string }) {
-  const cells: ReactElement[] = [];
+  // One path for all data modules instead of ~40 <rect> elements (smaller DOM, Lighthouse "DOM size").
+  let d = "";
   for (let y = 0; y < 9; y++) {
     for (let x = 0; x < 9; x++) {
-      if (qrBits[y * 9 + x] === "1")
-        cells.push(
-          <rect key={`${x}-${y}`} x={6 + x} y={6 + y} width="1" height="1" />,
-        );
+      if (qrBits[y * 9 + x] === "1") d += `M${6 + x} ${6 + y}h1v1h-1z`;
     }
   }
+  const cells = <path d={d} />;
   const finder = (x: number, y: number) => (
     <g key={`f${x}-${y}`}>
       <rect
