@@ -142,7 +142,7 @@
       "assets_management": "Anlagenverwaltung und Abschreibung",
       "vehicles_logbook": "Fahrtenbuch",
       "tax_vat": "USt-Vorbereitung",
-      "integrations_finapi": "Automatische Bankanbindung (finAPI)",
+      "integrations_finapi": "Automatische Bankanbindung (sobald verfügbar)",
       "pos_rksv": "RKSV-Registrierkasse",
       "mail_inbox": "Mail-Postfach",
       "audit_activity_log": "Aktivitätsprotokoll",

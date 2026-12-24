@@ -26,7 +26,7 @@ export const PLAN_FEATURE_LABELS: Array<[feature: string, fallback: string]> = [
   ['assets.management', 'Fixed assets and depreciation'],
   ['vehicles.logbook', 'Vehicle logbook'],
   ['tax.vat', 'VAT preparation'],
-  ['integrations.finapi', 'Automatic bank connection (finAPI)'],
+  ['integrations.finapi', 'Automatic bank connection (when available)'],
   ['pos.rksv', 'RKSV cash register'],
   ['mail.inbox', 'Mail inbox'],
   ['audit.activity_log', 'Activity log'],

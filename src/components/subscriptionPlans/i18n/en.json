@@ -142,7 +142,7 @@
       "assets_management": "Fixed assets and depreciation",
       "vehicles_logbook": "Vehicle logbook",
       "tax_vat": "VAT preparation",
-      "integrations_finapi": "Automatic bank connection (finAPI)",
+      "integrations_finapi": "Automatic bank connection (when available)",
       "pos_rksv": "RKSV cash register",
       "mail_inbox": "Mail inbox",
       "audit_activity_log": "Activity log",
