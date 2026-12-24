@@ -19,12 +19,34 @@ type PageMetadataInput = {
    * language (blog articles) passes only the versions that exist, each with its own slug.
    */
   alternates?: Partial<Record<Locale, string>>;
+  /** Social sharing image (absolute HTTPS URL); defaults to the product screenshot. */
+  image?: string | null;
 };
+
+/** Titles longer than this lose the " · Docelix" suffix (layout title template) instead of being cut off in results. */
+const TITLE_BUDGET = 60;
+const SUFFIX = " · Docelix";
+/** Search results show about 155 to 160 characters of a description. */
+const DESCRIPTION_BUDGET = 160;
+
+/** The page title, with the brand suffix only when it still fits. */
+export function seoTitle(title: string): Metadata["title"] {
+  return title.length + SUFFIX.length > TITLE_BUDGET || title.includes("Docelix") ? { absolute: title } : title;
+}
+
+/** Description clipped at a word boundary, for meta tags only (the page keeps the full text). */
+export function seoDescription(text: string, budget = DESCRIPTION_BUDGET): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= budget) return clean;
+  const cut = clean.slice(0, budget - 1);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > budget * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:.]+$/, "")}…`;
+}
 
 /** Creates consistent canonical, language, and social metadata for public pages. */
 const normalise = (path: string) => (path ? (path.startsWith("/") ? path : `/${path}`) : "");
 
-export function pageMetadata({ locale, path = "", title, description, alternates }: PageMetadataInput): Metadata {
+export function pageMetadata({ locale, path = "", title, description, alternates, image }: PageMetadataInput): Metadata {
   const normalizedPath = normalise(path);
   const canonical = `/${locale}${normalizedPath}`;
   const paths: Partial<Record<Locale, string>> = alternates
@@ -35,9 +57,11 @@ export function pageMetadata({ locale, path = "", title, description, alternates
   const other: Locale = locale === "de" ? "en" : "de";
   const alternateLocale = paths[other] !== undefined ? (other === "en" ? "en_US" : "de_AT") : undefined;
 
+  const metaDescription = seoDescription(description);
+
   return {
-    title,
-    description,
+    title: seoTitle(title),
+    description: metaDescription,
     alternates: {
       canonical,
       languages: Object.fromEntries([
@@ -50,16 +74,16 @@ export function pageMetadata({ locale, path = "", title, description, alternates
       url: `${siteUrl}${canonical}`,
       siteName: "Docelix",
       title,
-      description,
+      description: metaDescription,
       locale: locale === "de" ? "de_AT" : "en_US",
       alternateLocale,
-      images: [socialImage],
+      images: [image ? { url: image, alt: title } : socialImage],
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description,
-      images: [socialImage.url],
+      description: metaDescription,
+      images: [image || socialImage.url],
     },
   };
 }

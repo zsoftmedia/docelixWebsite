@@ -1,7 +1,22 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
+import { siteUrl } from "@/lib/site";
+
+/** docelix.at (with or without www) or a root-relative path: the site's own pages. */
+const ownSite = new RegExp(`^(?:${siteUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}|https://(?:www\\.)?docelix\\.at)(?=/|$)`);
+
+/**
+ * Links to the site's own pages stay in the tab as client-side navigation (and keep the referrer for analytics);
+ * links to other sites open in a new tab without passing the opener.
+ */
+function markdownLink(key: string, label: string, href: string): ReactNode {
+  const internal = href.startsWith("/") ? href : ownSite.test(href) ? href.replace(ownSite, "") || "/" : null;
+  if (internal) return <Link key={key} href={internal}>{label}</Link>;
+  return <a key={key} href={href} target="_blank" rel="noopener noreferrer">{label}</a>;
+}
 
 function inline(text: string, keyPrefix: string): ReactNode[] {
-  const token = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g;
+  const token = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\((?:https?:\/\/|\/(?!\/))[^)\s]+\))/g;
   const result: ReactNode[] = [];
   let cursor = 0;
   let index = 0;
@@ -14,8 +29,8 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
     else if (value.startsWith("*")) result.push(<em key={`${keyPrefix}-${index++}`}>{value.slice(1, -1)}</em>);
     else if (value.startsWith("`")) result.push(<code key={`${keyPrefix}-${index++}`}>{value.slice(1, -1)}</code>);
     else {
-      const link = value.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
-      result.push(link ? <a key={`${keyPrefix}-${index++}`} href={link[2]} target="_blank" rel="noreferrer noopener">{link[1]}</a> : value);
+      const link = value.match(/^\[([^\]]+)\]\(((?:https?:\/\/|\/(?!\/))[^)\s]+)\)$/);
+      result.push(link ? markdownLink(`${keyPrefix}-${index++}`, link[1], link[2]) : value);
     }
     cursor = start + value.length;
   }

@@ -50,10 +50,26 @@ type Post = {
   published_at: string | null; updated_at: string;
   /** Posts sharing a group are the same article in different languages. */
   translation_group: string | null;
+  author_name?: string | null;
+  seo_title?: string | null; meta_description?: string | null; og_image_url?: string | null;
+  reviewed_by?: string | null; reviewed_at?: string | null; sources?: Source[];
 };
+type Source = { title: string; url: string };
 /** translation_of: id of the post in the other language this one translates; "" for none. */
-type PostForm = { locale: "de" | "en"; slug: string; title: string; excerpt: string; content: string; cover_image_url: string; status: "draft" | "published"; translation_of: string };
-const blankPost = (): PostForm => ({ locale: "de", slug: "", title: "", excerpt: "", content: "", cover_image_url: "", status: "draft", translation_of: "" });
+type PostForm = {
+  locale: "de" | "en"; slug: string; title: string; excerpt: string; content: string; cover_image_url: string; status: "draft" | "published"; translation_of: string;
+  author_name: string; seo_title: string; meta_description: string; og_image_url: string; reviewed_by: string; reviewed_at: string; sources: Source[];
+};
+const blankPost = (): PostForm => ({ locale: "de", slug: "", title: "", excerpt: "", content: "", cover_image_url: "", status: "draft", translation_of: "", author_name: "Docelix", seo_title: "", meta_description: "", og_image_url: "", reviewed_by: "", reviewed_at: "", sources: [] });
+/** Search results show about 60 characters of a title and 160 of a description; the API accepts up to 70 and 170. */
+const SEO_TITLE_LIMIT = { ideal: 60, max: 70 };
+const META_DESCRIPTION_LIMIT = { ideal: 160, max: 170 };
+
+/** "42 / 60" counter under a field (counting the fallback text while the field is empty); amber past the ideal length. */
+function CharCount({ value, limit, fallback }: { value: string; limit: { ideal: number; max: number }; fallback: string }) {
+  const length = (value || fallback).length;
+  return <small aria-live="polite" className={length > limit.ideal ? "text-[#b45309]" : undefined}>{length} / {limit.ideal}</small>;
+}
 
 /** The linked post in another language, if any. */
 const translationOf = (post: Pick<Post, "id" | "locale" | "translation_group">, posts: Post[]) =>
@@ -157,7 +173,7 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
 
   function editPost(post: Post) {
     setEditingId(post.id);
-    setForm({ locale: post.locale, slug: post.slug, title: post.title, excerpt: post.excerpt, content: post.content, cover_image_url: post.cover_image_url || "", status: post.status, translation_of: translationOf(post, posts)?.id ?? "" });
+    setForm({ locale: post.locale, slug: post.slug, title: post.title, excerpt: post.excerpt, content: post.content, cover_image_url: post.cover_image_url || "", status: post.status, translation_of: translationOf(post, posts)?.id ?? "", author_name: post.author_name || "Docelix", seo_title: post.seo_title || "", meta_description: post.meta_description || "", og_image_url: post.og_image_url || "", reviewed_by: post.reviewed_by || "", reviewed_at: post.reviewed_at || "", sources: post.sources ?? [] });
     setNotice("");
     setTab("blog");
   }
@@ -176,7 +192,7 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
     setSaving(true); setError(""); setNotice("");
     try {
       const path = editingId ? `/api/admin/blog-posts/${encodeURIComponent(editingId)}` : "/api/admin/blog-posts";
-      const result = await adminFetch(path, { method: editingId ? "PATCH" : "POST", body: JSON.stringify({ ...form, cover_image_url: form.cover_image_url || null, translation_of: form.translation_of || null }) });
+      const result = await adminFetch(path, { method: editingId ? "PATCH" : "POST", body: JSON.stringify({ ...form, cover_image_url: form.cover_image_url || null, translation_of: form.translation_of || null, seo_title: form.seo_title || null, meta_description: form.meta_description || null, og_image_url: form.og_image_url || null, reviewed_by: form.reviewed_by || null, reviewed_at: form.reviewed_at || null, sources: form.sources.filter((source) => source.title.trim() || source.url.trim()) }) });
       await loadDashboard();
       resetEditor();
       setNotice(de ? (form.status === "published" ? "Beitrag veröffentlicht." : "Entwurf gespeichert.") : (form.status === "published" ? "Article published." : "Draft saved."));
@@ -243,6 +259,28 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
           <label>{de ? "Kurzbeschreibung" : "Excerpt"}<textarea value={form.excerpt} maxLength={500} rows={3} onChange={(event) => setForm((current) => ({ ...current, excerpt: event.target.value }))} required/></label>
           <label>{de ? "Titelbild-URL (optional)" : "Cover image URL (optional)"}<input type="url" value={form.cover_image_url} onChange={(event) => setForm((current) => ({ ...current, cover_image_url: event.target.value }))} placeholder="https://…"/></label>
           <label>{de ? "Artikeltext (Markdown)" : "Article body (Markdown)"}<textarea className="admin-content-input" value={form.content} maxLength={100000} rows={14} onChange={(event) => setForm((current) => ({ ...current, content: event.target.value }))} placeholder={de ? "# Zwischenüberschrift\n\nAbsatztext …" : "# Section heading\n\nParagraph text …"} required/></label>
+          <fieldset className="m-0 grid gap-4 rounded-[12px] border border-solid border-brand-line p-4">
+            <legend className="px-1 font-bold text-brand-navy">{de ? "Suche & fachliche Prüfung" : "Search & review"}</legend>
+            <label>{de ? "Autor:in" : "Author"}<input value={form.author_name} maxLength={120} onChange={(event) => setForm((current) => ({ ...current, author_name: event.target.value }))} placeholder="Docelix"/><small>{de ? "Name, wie er im Beitrag steht. Leer: Docelix." : "Name shown on the article. Empty: Docelix."}</small></label>
+            <label>{de ? "SEO-Titel (optional)" : "SEO title (optional)"}<input value={form.seo_title} maxLength={SEO_TITLE_LIMIT.max} onChange={(event) => setForm((current) => ({ ...current, seo_title: event.target.value }))} placeholder={form.title}/><CharCount value={form.seo_title} limit={SEO_TITLE_LIMIT} fallback={form.title}/><small>{de ? "Titel in Google und anderen Suchmaschinen. Leer: der Beitragstitel." : "Title in Google and other search engines. Empty: the article title."}</small></label>
+            <label>{de ? "Meta-Beschreibung (optional)" : "Meta description (optional)"}<textarea value={form.meta_description} maxLength={META_DESCRIPTION_LIMIT.max} rows={2} onChange={(event) => setForm((current) => ({ ...current, meta_description: event.target.value }))} placeholder={form.excerpt}/><CharCount value={form.meta_description} limit={META_DESCRIPTION_LIMIT} fallback={form.excerpt}/><small>{de ? "Text unter dem Titel in den Suchergebnissen. Leer: die Kurzbeschreibung." : "Text under the title in search results. Empty: the excerpt."}</small></label>
+            <label>{de ? "Social-Media-Bild (optional)" : "Social image (optional)"}<input type="url" value={form.og_image_url} onChange={(event) => setForm((current) => ({ ...current, og_image_url: event.target.value }))} placeholder={form.cover_image_url || "https://…"}/><small>{de ? "Vorschaubild beim Teilen (1200 × 630 px). Leer: das Titelbild." : "Preview image when shared (1200 × 630 px). Empty: the cover image."}</small></label>
+            <div className={twAdminFormGrid}>
+              <label>{de ? "Fachlich geprüft von" : "Fact-checked by"}<input value={form.reviewed_by} maxLength={160} onChange={(event) => setForm((current) => ({ ...current, reviewed_by: event.target.value }))} placeholder={de ? "z. B. Mag. Maria Huber, Steuerberaterin" : "e.g. Mag. Maria Huber, tax adviser"}/></label>
+              <label>{de ? "Prüfdatum" : "Review date"}<input type="date" value={form.reviewed_at} max={new Date().toISOString().slice(0, 10)} onChange={(event) => setForm((current) => ({ ...current, reviewed_at: event.target.value }))}/></label>
+            </div>
+            <small>{de ? "Nur ausfüllen, wenn eine fachkundige Person den Beitrag tatsächlich geprüft hat. Beides oder keines." : "Fill in only when a qualified person has actually checked the article. Both or neither."}</small>
+            <div className="grid gap-2">
+              <strong className="text-brand-navy">{de ? "Quellen" : "Sources"}</strong>
+              {form.sources.map((source, index) => <div key={index} className="grid grid-cols-[1fr_1.4fr_auto] gap-2 down-600:grid-cols-1">
+                <input aria-label={de ? `Quelle ${index + 1}: Titel` : `Source ${index + 1}: title`} value={source.title} maxLength={200} placeholder={de ? "z. B. BMF: Kleinunternehmerregelung" : "e.g. BMF: small business exemption"} onChange={(event) => setForm((current) => ({ ...current, sources: current.sources.map((item, i) => i === index ? { ...item, title: event.target.value } : item) }))}/>
+                <input aria-label={de ? `Quelle ${index + 1}: Link` : `Source ${index + 1}: link`} type="url" value={source.url} placeholder="https://www.bmf.gv.at/…" onChange={(event) => setForm((current) => ({ ...current, sources: current.sources.map((item, i) => i === index ? { ...item, url: event.target.value } : item) }))}/>
+                <button type="button" className={twAdminTextButton} onClick={() => setForm((current) => ({ ...current, sources: current.sources.filter((_, i) => i !== index) }))}>{de ? "Entfernen" : "Remove"}</button>
+              </div>)}
+              {form.sources.length < 20 && <button type="button" className={`${twAdminTextButton} justify-self-start`} onClick={() => setForm((current) => ({ ...current, sources: [...current.sources, { title: "", url: "" }] }))}>+ {de ? "Quelle hinzufügen" : "Add source"}</button>}
+              <small>{de ? "Primärquellen bevorzugen: BMF, RIS (Gesetzestext), USP. Erscheinen als Liste unter dem Beitrag." : "Prefer primary sources: BMF, RIS (law text), USP. Shown as a list under the article."}</small>
+            </div>
+          </fieldset>
           <div className={twAdminEditorPartActions}><button className={twButton} type="submit" disabled={saving}>{saving ? (de ? "Wird gespeichert …" : "Saving …") : (form.status === "published" ? (de ? "Veröffentlichen" : "Publish") : (de ? "Entwurf speichern" : "Save draft"))}</button></div>
         </form>
       </section>

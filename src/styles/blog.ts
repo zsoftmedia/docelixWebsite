@@ -2,7 +2,17 @@ export const twBlogArticle = "max-w-[1030px]";
 
 export const twBlogArticlePage = "pt-[var(--space-page-top)] pb-[var(--space-page-end)] bg-[#fbfcfd]";
 
-export const twBlogArticlePartByline = "mt-[22px] flex justify-center gap-[9px] text-[#748695] text-[.78rem]";
+export const twBlogArticlePartByline = "mt-[22px] flex flex-wrap justify-center gap-[9px] text-[#748695] text-[.78rem]";
+
+/** "Fachlich geprüft von ... am ..." under the byline. */
+export const twBlogArticlePartReview = "mt-2 mb-0 text-center text-[#5d7183] text-[.78rem] font-[650]";
+
+/** Cited sources after the article text. */
+export const twBlogArticlePartSources = [
+  "max-w-[720px] m-[48px_auto_0] p-[24px_0_0] text-[.9rem] text-[#526a7d] [border-top:1px_solid_theme(colors.brand.line)]",
+  "[&_h2]:m-[0_0_.8em] [&_h2]:text-brand-navy [&_h2]:text-[1.1rem] [&_ol]:m-0 [&_ol]:pl-[1.4em] [&_li]:m-[.4em_0]",
+  "[&_a]:text-brand-blue [&_a]:underline [&_a]:[text-underline-offset:3px] [&_a]:[overflow-wrap:anywhere]",
+].join(" ");
 
 export const twBlogArticlePartContent = [
   "max-w-[720px] m-[0_auto] text-[#43596b] text-[1.02rem] leading-[1.85] [&_h2]:m-[2.3em_0_.7em]",

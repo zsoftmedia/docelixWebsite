@@ -27,9 +27,13 @@ export async function generateMetadata(props: { params: Promise<{ lang: string; 
     ? de
       ? "Impressum und Unternehmensangaben der Berrinex FlexKapG für das Produkt Docelix."
       : "Imprint and company details of Berrinex FlexKapG for the Docelix product."
-    : de
-      ? `Rechtliche Informationen zu ${titles[params.slug]} bei Docelix.`
-      : `Legal information about the Docelix ${titles[params.slug].toLowerCase()}.`;
+    : params.slug === "privacy"
+      ? de
+        ? "Wie die Berrinex FlexKapG personenbezogene Daten auf docelix.at und in Docelix verarbeitet: Zwecke, Rechtsgrundlagen, Empfänger und Ihre Rechte."
+        : "How Berrinex FlexKapG processes personal data on docelix.at and in Docelix: purposes, legal bases, recipients, and your rights."
+      : de
+        ? "Welche Cookies und ähnlichen Technologien docelix.at verwendet, wofür sie dienen und wie Sie Ihre Einwilligung ändern."
+        : "Which cookies and similar technologies docelix.at uses, what they are for, and how you can change your consent.";
 
   return pageMetadata({ locale: params.lang, path: `/legal/${params.slug}`, title: titles[params.slug], description });
 }

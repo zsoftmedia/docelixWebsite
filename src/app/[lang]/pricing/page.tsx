@@ -16,8 +16,8 @@ export async function generateMetadata(props: { params: Promise<{ lang: string }
     path: '/pricing',
     title: de ? 'Preise und Funktionsvergleich' : 'Pricing and capability comparison',
     description: de
-      ? 'Docelix Pakete, Preise, Limits und Funktionen transparent vergleichen.'
-      : 'Compare Docelix plans, prices, limits, and features transparently.',
+      ? 'Docelix Pakete, Preise, Limits und Funktionen transparent vergleichen: monatlich oder jährlich, mit den Funktionen jedes Pakets im Überblick.'
+      : 'Compare Docelix plans, prices, limits, and features transparently: monthly or yearly billing, with the features of each plan side by side.',
   });
 }
 

@@ -21,7 +21,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:seo": "node scripts/seo-check.mjs"
   },
   "devDependencies": {
     "eslint": "^9.39.5",

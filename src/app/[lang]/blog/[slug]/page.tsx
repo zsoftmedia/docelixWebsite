@@ -8,6 +8,8 @@ import {
   twBlogArticlePartExcerpt,
   twBlogArticlePartFooter,
   twBlogArticlePartHeader,
+  twBlogArticlePartReview,
+  twBlogArticlePartSources,
   twBlogBack,
 } from "@/styles/blog";
 import type { Metadata } from "next";
@@ -17,6 +19,8 @@ import { getPublishedPost, type BlogPost } from "@/lib/marketingApi";
 import { isLocale, type Locale } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { renderMarkdown } from "@/lib/renderMarkdown";
+import { JsonLd } from "@/components/JsonLd";
+import { blogPosting, breadcrumbs, graph, reviewedWebPage } from "@/lib/structuredData";
 
 type PageParams = { params: Promise<{ lang: string; slug: string }> };
 
@@ -24,6 +28,9 @@ const copy = {
   de: {
     notFound: "Artikel nicht gefunden",
     allArticles: "Alle Beiträge",
+    updated: "Aktualisiert",
+    reviewed: (name: string, date: string) => `Fachlich geprüft von ${name} am ${date}`,
+    sources: "Quellen",
     eyebrow: "Finanzen & Unternehmertum",
     cta: "Möchten Sie Docelix in Ihren eigenen Abläufen sehen?",
     demo: "Demo anfragen",
@@ -35,6 +42,9 @@ const copy = {
   en: {
     notFound: "Article not found",
     allArticles: "All articles",
+    updated: "Updated",
+    reviewed: (name: string, date: string) => `Fact-checked by ${name} on ${date}`,
+    sources: "Sources",
     eyebrow: "Finance & business",
     cta: "Want to see Docelix in your own workflows?",
     demo: "Request a demo",
@@ -46,6 +56,12 @@ const copy = {
 } as const;
 
 const otherLocale = (locale: Locale): Locale => (locale === "de" ? "en" : "de");
+
+/** The last edit, when it came at least a day after publication (same-day fixes are not "updates" to a reader). */
+function updatedAfterPublishing(post: BlogPost): string | null {
+  if (!post.updated_at || !post.published_at) return null;
+  return new Date(post.updated_at).getTime() - new Date(post.published_at).getTime() >= 86_400_000 ? post.updated_at : null;
+}
 
 /**
  * The post in the requested language. Posts are written per language with their own slug, so the language switch lands
@@ -75,8 +91,10 @@ export async function generateMetadata(props: PageParams): Promise<Metadata> {
   return pageMetadata({
     locale: params.lang,
     path: `/blog/${found.post.slug}`,
-    title: found.post.title,
-    description: found.post.excerpt,
+    // The SEO fields override the visible heading and excerpt in search results only.
+    title: found.post.seo_title || found.post.title,
+    description: found.post.meta_description || found.post.excerpt,
+    image: found.post.og_image_url || found.post.cover_image_url,
     // Only announce translations that exist, each under its own slug.
     alternates: articleAlternates(found.post),
   });
@@ -108,18 +126,32 @@ export default async function BlogArticlePage(props: PageParams) {
     </main>;
   }
 
+  const updatedAt = updatedAfterPublishing(post);
+  const formatDate = (value: string) => new Intl.DateTimeFormat(locale === "de" ? "de-AT" : "en-AT", { dateStyle: "long" }).format(new Date(value));
+  const articlePath = `/blog/${post.slug}`;
+  const sources = post.sources ?? [];
+  const review = post.reviewed_by && post.reviewed_at ? { name: post.reviewed_by, date: post.reviewed_at } : null;
+  const structuredData = graph(
+    blogPosting({ locale, path: articlePath, headline: post.title, description: post.excerpt, authorName: post.author_name, publishedAt: post.published_at, modifiedAt: updatedAt ?? post.published_at, image: post.og_image_url || post.cover_image_url, sources }),
+    review && reviewedWebPage({ locale, path: articlePath, reviewedBy: review.name, reviewedAt: review.date }),
+    breadcrumbs(locale, [{ name: "Blog", path: "/blog" }, { name: post.title, path: articlePath }]),
+  );
+
   return <main className={twBlogArticlePage}>
+    <JsonLd data={structuredData}/>
     <article className={`${twBlogArticle} ${twSectionShell}`}>
       <Link className={twBlogBack} href={`/${locale}/blog`}>← {t.allArticles}</Link>
       <header className={twBlogArticlePartHeader}>
         <span className={twEyebrow}>{t.eyebrow}</span>
         <h1>{post.title}</h1>
         <p className={twBlogArticlePartExcerpt}>{post.excerpt}</p>
-        <div className={twBlogArticlePartByline}><span>{post.author_name || "Docelix"}</span>{post.published_at && <><span aria-hidden="true">·</span><time dateTime={post.published_at}>{new Intl.DateTimeFormat(locale === "de" ? "de-AT" : "en-AT", { dateStyle: "long" }).format(new Date(post.published_at))}</time></>}</div>
+        <div className={twBlogArticlePartByline}><span>{post.author_name || "Docelix"}</span>{post.published_at && <><span aria-hidden="true">·</span><time dateTime={post.published_at}>{formatDate(post.published_at)}</time></>}{updatedAt && <><span aria-hidden="true">·</span><span>{t.updated} <time dateTime={updatedAt}>{formatDate(updatedAt)}</time></span></>}</div>
+        {review && <p className={twBlogArticlePartReview}>{t.reviewed(review.name, formatDate(review.date))}</p>}
       </header>
       {/* eslint-disable-next-line @next/next/no-img-element -- cover images are on arbitrary hosts */}
       {post.cover_image_url && <img className={twBlogArticlePartCover} src={post.cover_image_url} alt="" fetchPriority="high"/>}
       <div className={twBlogArticlePartContent}>{renderMarkdown(post.content || "")}</div>
+      {sources.length > 0 && <section className={twBlogArticlePartSources} aria-labelledby="article-sources"><h2 id="article-sources">{t.sources}</h2><ol>{sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a></li>)}</ol></section>}
       <footer className={twBlogArticlePartFooter}><p>{t.cta}</p><Link className={twButton} href={`/${locale}/demo`}>{t.demo} <span aria-hidden="true">→</span></Link></footer>
     </article>
   </main>;

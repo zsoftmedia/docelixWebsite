@@ -3,6 +3,24 @@ import { NextResponse } from "next/server";
 /** Server-side Docelix API base. Local development uses the Docelix API on port 3000. */
 export const apiBase = (process.env.DOCELIX_API_URL || process.env.NEXT_PUBLIC_DOCELIX_API_URL || (process.env.NODE_ENV === "development" ? "http://127.0.0.1:3000/api" : "https://main.docelix.at/api")).replace(/\/$/, "");
 
+/**
+ * Public content requests give up after this long, so a slow or unreachable API cannot hold up a page or the sitemap:
+ * callers then show their "unavailable" state (blog list empty, adviser directory notice) instead of hanging.
+ */
+const PUBLIC_FETCH_TIMEOUT_MS = 6000;
+
+/** Fetch for public, cacheable content, with a timeout and a server log line that names what failed. */
+async function publicFetch(path: string): Promise<Response | null> {
+  try {
+    const response = await fetch(`${apiBase}${path}`, { next: { revalidate: 300 }, signal: AbortSignal.timeout(PUBLIC_FETCH_TIMEOUT_MS) });
+    if (!response.ok && response.status !== 404 && response.status !== 400) console.warn(`[marketingApi] ${path} answered ${response.status}`);
+    return response;
+  } catch (error) {
+    console.warn(`[marketingApi] ${path} failed: ${error instanceof Error ? error.name : "error"}`);
+    return null;
+  }
+}
+
 export type BlogPost = {
   id: string;
   locale: "de" | "en";
@@ -18,12 +36,19 @@ export type BlogPost = {
   translations?: { locale: "de" | "en"; slug: string }[];
   created_at?: string;
   updated_at?: string;
+  /** SEO and review fields (single-post endpoint; absent on older APIs, so every one is optional). */
+  seo_title?: string | null;
+  meta_description?: string | null;
+  og_image_url?: string | null;
+  reviewed_by?: string | null;
+  reviewed_at?: string | null;
+  sources?: { title: string; url: string }[];
 };
 
 export async function getPublishedPosts(locale: string): Promise<BlogPost[]> {
   try {
-    const response = await fetch(`${apiBase}/public/blog?locale=${encodeURIComponent(locale)}`, { next: { revalidate: 300 } });
-    if (!response.ok) return [];
+    const response = await publicFetch(`/public/blog?locale=${encodeURIComponent(locale)}`);
+    if (!response?.ok) return [];
     const result = await response.json();
     return Array.isArray(result.data) ? result.data : [];
   } catch {
@@ -33,7 +58,8 @@ export async function getPublishedPosts(locale: string): Promise<BlogPost[]> {
 
 export async function getPublishedPost(locale: string, slug: string): Promise<BlogPost | null> {
   try {
-    const response = await fetch(`${apiBase}/public/blog/${encodeURIComponent(slug)}?locale=${encodeURIComponent(locale)}`, { next: { revalidate: 300 } });
+    const response = await publicFetch(`/public/blog/${encodeURIComponent(slug)}?locale=${encodeURIComponent(locale)}`);
+    if (!response) return null;
     if (!response.ok) return null;
     const result = await response.json();
     return result.data || null;
@@ -72,8 +98,8 @@ export async function getPublicAdvisers(query: AdviserQuery = {}): Promise<Advis
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(query)) if (value !== undefined && value !== "") params.set(key, String(value));
   try {
-    const response = await fetch(`${apiBase}/public/advisers${params.size ? `?${params}` : ""}`, { next: { revalidate: 300 } });
-    if (!response.ok) return null;
+    const response = await publicFetch(`/public/advisers${params.size ? `?${params}` : ""}`);
+    if (!response?.ok) return null;
     const result = await response.json();
     return Array.isArray(result.data) ? { data: result.data, total: Number(result.total) || 0, page: Number(result.page) || 1, limit: Number(result.limit) || result.data.length } : null;
   } catch {
@@ -85,7 +111,8 @@ export async function getPublicAdvisers(query: AdviserQuery = {}): Promise<Advis
 export async function getPublicAdviser(id: string): Promise<PublicAdviser | "not_found" | null> {
   if (!/^[a-f0-9]{16}$/.test(id)) return "not_found";
   try {
-    const response = await fetch(`${apiBase}/public/advisers/${id}`, { next: { revalidate: 300 } });
+    const response = await publicFetch(`/public/advisers/${id}`);
+    if (!response) return null;
     if (response.status === 404 || response.status === 400) return "not_found";
     if (!response.ok) return null;
     const result = await response.json();

@@ -32,9 +32,10 @@ import {
 } from "@/styles/shared";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { faqPage, graph, organization, softwareApplication, website } from "@/lib/structuredData";
 import { copy } from "@/lib/content";
 import { activeFreeStartupOffer, offerLastDay } from "@/lib/freeStartupOffer";
-import { appRegisterUrl, siteUrl, type Locale } from "@/lib/site";
+import { appRegisterUrl, type Locale } from "@/lib/site";
 import { solutionIcon } from "@/lib/solutionIcons";
 import { FaqAccordion } from "./FaqAccordion";
 import { FinalCTA } from "./FinalCTA";
@@ -122,52 +123,13 @@ export function HomePage({ locale }: { locale: Locale }) {
       ];
   // Six solutions keep the grid even; finance teams stay on the solutions page.
   const audience = c.audience.items.filter(([slug]) => slug !== "finance-teams");
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${siteUrl}/#organization`,
-        name: "Docelix",
-        url: siteUrl,
-        logo: `${siteUrl}/images/brand/docelix-logo.png`,
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${siteUrl}/#website`,
-        url: siteUrl,
-        name: "Docelix",
-        publisher: { "@id": `${siteUrl}/#organization` },
-        inLanguage: locale,
-      },
-      {
-        "@type": "SoftwareApplication",
-        name: "Docelix",
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Web",
-        description: c.hero.text,
-        url: `${siteUrl}/${locale}/features`,
-        ...(offer && {
-          offers: {
-            "@type": "Offer",
-            name: "Free Startup 2026",
-            price: "0",
-            priceCurrency: "EUR",
-            priceValidUntil: offer.lastDayIso,
-            url: `${siteUrl}/${locale}/pricing`,
-          },
-        }),
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: homeFaq.map(([question, answer]) => ({
-          "@type": "Question",
-          name: question,
-          acceptedAnswer: { "@type": "Answer", text: answer },
-        })),
-      },
-    ],
-  };
+  const structuredData = graph(
+    organization(),
+    website(),
+    softwareApplication({ locale, description: c.hero.text, offer: offer ? { name: "Free Startup 2026", price: "0", validUntil: offer.lastDayIso } : undefined }),
+    // The same questions and answers as the visible FAQ below (FaqAccordion items={homeFaq}).
+    faqPage(homeFaq),
+  );
   return (
     <main className={twHomeMain}>
       <JsonLd data={structuredData} />

@@ -18,6 +18,8 @@ import { solutionVisuals } from "@/lib/solutionVisuals";
 import { ProductVisual } from "@/components/ProductVisual";
 import { isLocale, locales, type Locale } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs, graph } from "@/lib/structuredData";
 
 const solutionSlugs = ["business-owners", "finance-teams", "quotations", "freelancers", "saas-online-sales", "austrian-invoicing", "tax-adviser-collaboration", "accountants", "consultants"] as const;
 
@@ -114,7 +116,10 @@ export default async function Page(props: { params: Promise<{ lang: string; slug
   const cards = detail?.cards ?? fallbackCards;
   const visual = solutionVisuals[params.slug];
 
+  const trail = [{ name: de ? "Lösungen" : "Solutions", path: "/solutions" }, { name: data[0], path: `/solutions/${params.slug}` }];
+
   return <main>
+    <JsonLd data={graph(breadcrumbs(locale, trail))}/>
     <PageHero locale={locale} eyebrow={data[0]} title={data[1]} text={data[2]}/>
     {visual && <section className={`${twSolutionDetailVisual} ${twSectionShell}`}><div className={twSolutionDetailImage}><ProductVisual slug={visual.slug} coded={visual.coded} locale={locale} priority/></div></section>}
     <section className={`${twSolutionValue} ${twSectionShell} ${twSectionBlock}`}>
