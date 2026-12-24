@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 
-import s from '@/components/PricingPage.styles';
 import { SubscriptionPlans } from '@/components/SubscriptionPlans';
 import { pageMetadata } from '@/lib/seo';
 import { isLocale } from '@/lib/site';
@@ -23,5 +22,5 @@ export async function generateMetadata(props: { params: Promise<{ lang: string }
 
 export default async function Page(props: { params: Promise<{ lang: string }> }) { const params = await props.params;
   if (!isLocale(params.lang)) return null;
-  return <main className={s.subscriptionPage}><SubscriptionPlans locale={params.lang} /></main>;
+  return <main className="bg-[#f8fafc] p-[0_0_64px] min-h-[75vh]"><SubscriptionPlans locale={params.lang} /></main>;
 }

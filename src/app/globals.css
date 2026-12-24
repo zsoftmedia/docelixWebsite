@@ -28,12 +28,6 @@
 @keyframes enter-shift {
   from { translate: 0 14px; }
 }
-@keyframes card-in {
-  from { opacity: 0; scale: 0.94; }
-}
-@keyframes card-float {
-  50% { translate: 0 -7px; }
-}
 @keyframes value-pop {
   from { opacity: 0.35; translate: 0 4px; }
 }
@@ -85,7 +79,6 @@
   .hero-enter > :nth-child(5) { animation-delay: 220ms; }
   .hero-enter > :nth-child(6) { animation-delay: 260ms; }
   .hero-visual-enter { animation: enter-shift 600ms var(--ease-out) 150ms both; }
-  .hero-float { animation: card-in 500ms var(--ease-out) var(--card-delay, 450ms) both; }
 
   /* Media reveal: a slight settle of the image inside its frame. */
   .media-reveal img { transition: scale 600ms var(--ease-out), opacity 600ms var(--ease-out); }
@@ -103,15 +96,6 @@
 
   .value-pop { animation: value-pop 240ms var(--ease-out); }
   details[open] > summary ~ * { animation: fade-in 240ms var(--ease-out); }
-}
-
-/* Gentle float for the hero cards on wide screens only. */
-@media (prefers-reduced-motion: no-preference) and (min-width: 1101px) {
-  .hero-float {
-    animation:
-      card-in 500ms var(--ease-out) var(--card-delay, 450ms) both,
-      card-float 7s ease-in-out calc(var(--card-delay, 450ms) + 600ms) infinite;
-  }
 }
 
 /* Card elevation on hover, only for real pointers. */

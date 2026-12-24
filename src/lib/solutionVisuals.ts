@@ -3,7 +3,7 @@
  * a visitor choosing a workflow sees the part of Docelix that does the work. coded: show the quote editor, not the
  * invoice-list screenshot.
  */
-export type SolutionVisual = { slug: string; coded?: boolean };
+type SolutionVisual = { slug: string; coded?: boolean };
 
 export const solutionVisuals: Record<string, SolutionVisual> = {
   quotations: { slug: "documents", coded: true },

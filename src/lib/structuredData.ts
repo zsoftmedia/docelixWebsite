@@ -8,8 +8,8 @@ import { siteUrl, type Locale } from "@/lib/site";
 
 type Node = Record<string, unknown>;
 
-export const organizationId = `${siteUrl}/#organization`;
-export const websiteId = `${siteUrl}/#website`;
+const organizationId = `${siteUrl}/#organization`;
+const websiteId = `${siteUrl}/#website`;
 const logoUrl = `${siteUrl}/images/brand/docelix-logo.png`;
 const schemaLanguage = (locale: Locale) => (locale === "de" ? "de-AT" : "en");
 
@@ -47,7 +47,7 @@ export function website(): Node {
 }
 
 /** Short reference to the organisation for nodes on pages that do not carry the full Organization node. */
-export const publisherRef = (): Node => ({ "@type": "Organization", "@id": organizationId, name: "Docelix", logo: { "@type": "ImageObject", url: logoUrl } });
+const publisherRef = (): Node => ({ "@type": "Organization", "@id": organizationId, name: "Docelix", logo: { "@type": "ImageObject", url: logoUrl } });
 
 export function softwareApplication(input: { locale: Locale; description: string; offer?: { name: string; price: string; validUntil?: string } }): Node {
   return {

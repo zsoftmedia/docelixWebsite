@@ -22,29 +22,6 @@ const styles = {
     "grid grid-cols-[repeat(4,minmax(0,1fr))] gap-5 pt-2 down-1200:grid-cols-[repeat(2,minmax(0,1fr))]",
     "down-640:grid-cols-[1fr] down-640:gap-7",
   ].join(" "),
-  offer: [
-    "grid grid-cols-[1fr_auto] overflow-hidden [border:1px_solid_#dce5ee] rounded-[12px] [background:white]",
-    "text-[#182638] down-640:grid-cols-[1fr]",
-  ].join(" "),
-  offerMain: [
-    "p-[25px_28px] [&_>_span]:text-[#647084] [&_>_span]:text-[12px] [&_h2]:text-[22px] [&_h2]:font-[650]",
-    "[&_h2]:tracking-[-.5px] [&_h2]:m-[10px_0_9px] [&_p]:text-[13px] [&_p]:leading-[1.6] [&_p]:m-[5px_0_0]",
-    "[&_p]:text-[#647084]",
-  ].join(" "),
-  offerPrice: [
-    "p-[30px_28px] flex flex-col items-end justify-center gap-[5px] [&_strong]:text-[30px] [&_strong]:font-semibold",
-    "[&_strong]:tracking-[-1px] [&_span]:text-[12px] [&_span]:text-[#647084] down-640:items-start down-640:pt-0",
-  ].join(" "),
-  setup: [
-    "[grid-column:1/-1] flex justify-between items-center gap-5 p-[20px_28px] [border-top:1px_solid_#edf0f5]",
-    "[&_h3]:m-0 [&_h3]:text-[14px] [&_h3]:font-semibold [&_p]:text-[13px] [&_p]:leading-[1.6] [&_p]:text-[#647084]",
-    "[&_p]:m-[5px_0] [&_small]:text-[12px] [&_small]:text-[#647084] [&_a]:whitespace-nowrap [&_a]:text-[13px]",
-    "[&_a]:text-[#1c3e5e] [&_a]:font-semibold down-640:items-start down-640:flex-col",
-  ].join(" "),
-  offerFooter: [
-    "[grid-column:1/-1] m-0 p-[12px_28px] bg-[#f8fafc] [border-top:1px_solid_#edf0f5] text-[12px] text-[#54647a]",
-    "leading-[1.5]",
-  ].join(" "),
 } as const;
 
 export default styles;

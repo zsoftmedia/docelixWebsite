@@ -30,12 +30,12 @@ const SUFFIX = " · Docelix";
 const DESCRIPTION_BUDGET = 160;
 
 /** The page title, with the brand suffix only when it still fits. */
-export function seoTitle(title: string): Metadata["title"] {
+function seoTitle(title: string): Metadata["title"] {
   return title.length + SUFFIX.length > TITLE_BUDGET || title.includes("Docelix") ? { absolute: title } : title;
 }
 
 /** Description clipped at a word boundary, for meta tags only (the page keeps the full text). */
-export function seoDescription(text: string, budget = DESCRIPTION_BUDGET): string {
+function seoDescription(text: string, budget = DESCRIPTION_BUDGET): string {
   const clean = text.replace(/\s+/g, " ").trim();
   if (clean.length <= budget) return clean;
   const cut = clean.slice(0, budget - 1);

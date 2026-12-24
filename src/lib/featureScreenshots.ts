@@ -3,7 +3,7 @@
  * blurred figures, so finance keeps its coded screen.) A feature without an entry here shows its
  * coded product screen (FeatureVisual) instead. To add one: drop the file in public/images/product/ and add a line.
  */
-export type ProductScreenshot = {
+type ProductScreenshot = {
   src: string;
   width: number;
   height: number;
