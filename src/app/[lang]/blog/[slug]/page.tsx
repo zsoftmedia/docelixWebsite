@@ -21,6 +21,9 @@ import { pageMetadata } from "@/lib/seo";
 import { renderMarkdown } from "@/lib/renderMarkdown";
 import { JsonLd } from "@/components/JsonLd";
 import { blogPosting, breadcrumbs, graph, reviewedWebPage } from "@/lib/structuredData";
+import { getBlogTopic } from "@/lib/landingContent";
+import { publishedGuides } from "@/components/LandingSections";
+import { twReadNext } from "@/styles/landing";
 
 type PageParams = { params: Promise<{ lang: string; slug: string }> };
 
@@ -31,6 +34,8 @@ const copy = {
     updated: "Aktualisiert",
     reviewed: (name: string, date: string) => `Fachlich geprüft von ${name} am ${date}`,
     sources: "Quellen",
+    readNext: "Weiterlesen",
+    inDocelix: "In Docelix",
     eyebrow: "Finanzen & Unternehmertum",
     cta: "Möchten Sie Docelix in Ihren eigenen Abläufen sehen?",
     demo: "Demo anfragen",
@@ -45,6 +50,8 @@ const copy = {
     updated: "Updated",
     reviewed: (name: string, date: string) => `Fact-checked by ${name} on ${date}`,
     sources: "Sources",
+    readNext: "Read next",
+    inDocelix: "In Docelix",
     eyebrow: "Finance & business",
     cta: "Want to see Docelix in your own workflows?",
     demo: "Request a demo",
@@ -131,6 +138,11 @@ export default async function BlogArticlePage(props: PageParams) {
   const articlePath = `/blog/${post.slug}`;
   const sources = post.sources ?? [];
   const review = post.reviewed_by && post.reviewed_at ? { name: post.reviewed_by, date: post.reviewed_at } : null;
+  // "Read next": the product page that does this work (unless the article already links it) and related articles.
+  const topic = getBlogTopic(locale, post.slug);
+  const productPath = topic && `/${locale}${topic.product.path}`;
+  const showProduct = Boolean(productPath && !(post.content || "").includes(productPath));
+  const related = topic ? await publishedGuides(locale, topic.related) : [];
   const structuredData = graph(
     blogPosting({ locale, path: articlePath, headline: post.title, description: post.excerpt, authorName: post.author_name, publishedAt: post.published_at, modifiedAt: updatedAt ?? post.published_at, image: post.og_image_url || post.cover_image_url, sources }),
     review && reviewedWebPage({ locale, path: articlePath, reviewedBy: review.name, reviewedAt: review.date }),
@@ -152,6 +164,10 @@ export default async function BlogArticlePage(props: PageParams) {
       {post.cover_image_url && <img className={twBlogArticlePartCover} src={post.cover_image_url} alt="" fetchPriority="high"/>}
       <div className={twBlogArticlePartContent}>{renderMarkdown(post.content || "")}</div>
       {sources.length > 0 && <section className={twBlogArticlePartSources} aria-labelledby="article-sources"><h2 id="article-sources">{t.sources}</h2><ol>{sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a></li>)}</ol></section>}
+      {(showProduct || related.length > 0) && <nav className={twReadNext} aria-labelledby="article-read-next"><h2 id="article-read-next">{t.readNext}</h2><ul>
+        {topic && showProduct && <li><Link href={`/${locale}${topic.product.path}`}>{topic.product.label}</Link><small>{t.inDocelix}</small></li>}
+        {related.map((item) => <li key={item.slug}><Link href={`/${locale}/blog/${item.slug}`}>{item.title}</Link><small>{item.excerpt}</small></li>)}
+      </ul></nav>}
       <footer className={twBlogArticlePartFooter}><p>{t.cta}</p><Link className={twButton} href={`/${locale}/demo`}>{t.demo} <span aria-hidden="true">→</span></Link></footer>
     </article>
   </main>;

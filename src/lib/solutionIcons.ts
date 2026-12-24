@@ -9,6 +9,7 @@ const solutionIcons: Record<string, IconName> = {
   "austrian-invoicing": "percent",
   "tax-adviser-collaboration": "shield",
   "finance-teams": "users",
+  accountants: "scan",
 };
 
 export const solutionIcon = (slug: string): IconName => solutionIcons[slug] ?? "spark";

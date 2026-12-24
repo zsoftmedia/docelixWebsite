@@ -36,6 +36,9 @@ import { ProductVisual } from "./ProductVisual";
 import { Icon } from "./Icon";
 import { FeatureVisual } from "./ProductMockups";
 import { FaqAccordion } from "./FaqAccordion";
+import { GuideList, LandingSections } from "./LandingSections";
+import type { Landing } from "@/lib/landingContent";
+import type { BlogPost } from "@/lib/marketingApi";
 
 export function PageHero({
   eyebrow,
@@ -141,9 +144,15 @@ export function FeatureOverview({ locale }: { locale: Locale }) {
 export function FeatureDetail({
   locale,
   feature,
+  landing,
+  guides = [],
 }: {
   locale: Locale;
   feature: ReturnType<typeof getFeatures>[number];
+  /** Search-intent content for the page's target query (lib/landingContent). */
+  landing?: Landing;
+  /** Published articles about this feature. */
+  guides?: BlogPost[];
 }) {
   const de = locale === "de";
   const related = getFeatures(locale)
@@ -167,8 +176,8 @@ export function FeatureDetail({
       <PageHero
         locale={locale}
         eyebrow={feature.eyebrow}
-        title={feature.headline}
-        text={feature.description}
+        title={landing?.h1 ?? feature.headline}
+        text={landing?.intro ?? feature.description}
       />
       <section className={`${twDetailVisual} ${twSectionShell}`}>
         <FeatureVisual type={feature.slug} locale={locale} />
@@ -233,6 +242,7 @@ export function FeatureDetail({
           </div>
         )}
       </section>
+      {landing ? <LandingSections landing={landing} locale={locale} guides={guides} /> : <GuideList locale={locale} guides={guides} />}
       <section className={`${twRelatedFeatures} ${twSectionShell}`}>
         <span className={twEyebrow}>
           {de ? "Verwandte Funktionen" : "Related capabilities"}
@@ -249,15 +259,16 @@ export function FeatureDetail({
           ))}
         </div>
       </section>
-      <FAQ locale={locale} />
+      <FaqSection locale={locale} items={landing?.faq ?? genericFaq(locale)} />
       <FinalCTA locale={locale} />
     </main>
   );
 }
 
-function FAQ({ locale }: { locale: Locale }) {
+/** The questions every feature page shares; pages with search-intent content bring their own. */
+function genericFaq(locale: Locale): ReadonlyArray<ReadonlyArray<string>> {
   const de = locale === "de";
-  const items = de
+  return de
     ? [
         [
           "Kann ich Docelix mit mehreren Unternehmen nutzen?",
@@ -286,6 +297,10 @@ function FAQ({ locale }: { locale: Locale }) {
           "Supported email and other connections depend on provider, plan, and individual setup.",
         ],
       ];
+}
+
+export function FaqSection({ locale, items }: { locale: Locale; items: ReadonlyArray<ReadonlyArray<string>> }) {
+  const de = locale === "de";
   return (
     <section className={`${twFaq} ${twSectionBlock} ${twSectionShell}`}>
       <div className={`${twSectionHeading} centered`}>

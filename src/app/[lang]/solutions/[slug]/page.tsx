@@ -12,14 +12,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Icon } from "@/components/Icon";
-import { PageHero } from "@/components/PageTemplates";
+import { FaqSection, PageHero } from "@/components/PageTemplates";
+import { GuideList, LandingSections, publishedGuides } from "@/components/LandingSections";
+import { getLanding, guidesForPath } from "@/lib/landingContent";
 import { solutionData } from "@/lib/content";
 import { solutionVisuals } from "@/lib/solutionVisuals";
 import { ProductVisual } from "@/components/ProductVisual";
 import { isLocale, locales, type Locale } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbs, graph } from "@/lib/structuredData";
+import { breadcrumbs, faqPage, graph } from "@/lib/structuredData";
 
 const solutionSlugs = ["business-owners", "finance-teams", "quotations", "freelancers", "saas-online-sales", "austrian-invoicing", "tax-adviser-collaboration", "accountants", "consultants"] as const;
 
@@ -100,7 +102,8 @@ export async function generateMetadata(props: { params: Promise<{ lang: string; 
   if (!isLocale(params.lang)) return {};
   const data = solutionData[params.lang][params.slug as keyof typeof solutionData.de];
   if (!data) return {};
-  return pageMetadata({ locale: params.lang, path: `/solutions/${params.slug}`, title: data[0], description: data[2] });
+  const landing = getLanding(params.lang, `solutions/${params.slug}`);
+  return pageMetadata({ locale: params.lang, path: `/solutions/${params.slug}`, title: landing?.metaTitle ?? data[0], description: landing?.metaDescription ?? data[2] });
 }
 
 export default async function Page(props: { params: Promise<{ lang: string; slug: string }> }) { const params = await props.params;
@@ -115,18 +118,22 @@ export default async function Page(props: { params: Promise<{ lang: string; slug
     : [{ title: "Visibility", text: "Relevant tasks and numbers in one place." }, { title: "Ownership", text: "Clear roles for preparation, review, and approval." }, { title: "Collaboration", text: "Share information with the context intact." }];
   const cards = detail?.cards ?? fallbackCards;
   const visual = solutionVisuals[params.slug];
+  const landing = getLanding(locale, `solutions/${params.slug}`);
+  const guides = await publishedGuides(locale, landing?.guides ?? guidesForPath(locale, `/solutions/${params.slug}`));
 
   const trail = [{ name: de ? "Lösungen" : "Solutions", path: "/solutions" }, { name: data[0], path: `/solutions/${params.slug}` }];
 
   return <main>
-    <JsonLd data={graph(breadcrumbs(locale, trail))}/>
-    <PageHero locale={locale} eyebrow={data[0]} title={data[1]} text={data[2]}/>
+    <JsonLd data={graph(breadcrumbs(locale, trail), landing && faqPage(landing.faq))}/>
+    <PageHero locale={locale} eyebrow={data[0]} title={landing?.h1 ?? data[1]} text={landing?.intro ?? data[2]}/>
     {visual && <section className={`${twSolutionDetailVisual} ${twSectionShell}`}><div className={twSolutionDetailImage}><ProductVisual slug={visual.slug} coded={visual.coded} locale={locale} priority/></div></section>}
-    <section className={`${twSolutionValue} ${twSectionShell} ${twSectionBlock}`}>
+    {/* The generic fallback cards repeat across pages; a page with its own search-intent content skips them. */}
+    {(detail || !landing) && <section className={`${twSolutionValue} ${twSectionShell} ${twSectionBlock}`}>
       <div><span className={twEyebrow}>{de ? "Im Alltag" : "In daily work"}</span><h2>{detail?.heading ?? (de ? "Weniger Reibung zwischen Aufgabe, Daten und Entscheidung." : "Less friction between the task, the data, and the decision.")}</h2></div>
       <div className={twValueCards}>{cards.map((card, index) => <article key={card.title}><span>0{index + 1}</span><h3>{card.title}</h3><p>{card.text}</p><Icon name="arrow"/></article>)}</div>
-    </section>
+    </section>}
     {detail?.note && <section className={`${twSolutionValue} ${twSectionShell} ${twSectionBlock}`}><div className={twIntegrationStatusNote}><Icon name="shield" size={24}/><div><strong>{detail.note.title}</strong><p>{detail.note.text}</p><Link className={twTextArrow} href={`/${locale}${detail.note.href}`}>{detail.note.link}<Icon name="arrow" size={18}/></Link></div></div></section>}
+    {landing ? <><LandingSections landing={landing} locale={locale} guides={guides}/><FaqSection locale={locale} items={landing.faq}/></> : <GuideList locale={locale} guides={guides}/>}
     <FinalCTA locale={locale}/>
   </main>;
 }
