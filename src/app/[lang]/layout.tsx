@@ -15,9 +15,15 @@ import { CONSENT_COOKIE } from "@/lib/cookieConsent";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://docelix.at"),
-  title: { default: "Docelix | Business documents and finance workflows", template: "%s · Docelix" },
-  description: "Business documents and financial workflows in one structured workspace.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://docelix.at",
+  ),
+  title: {
+    default: "Docelix | Business documents and finance workflows",
+    template: "%s · Docelix",
+  },
+  description:
+    "Business documents and financial workflows in one structured workspace.",
   applicationName: "Docelix",
   category: "Business software",
   robots: {
@@ -39,11 +45,21 @@ export const metadata: Metadata = {
     apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
   formatDetection: { email: false, address: false, telephone: false },
+  // Bing Webmaster Tools ownership (msvalidate.01). Keep it: removing it ends the verification.
+  // The same code is in public/BingSiteAuth.xml (Bing's file method).
+  verification: {
+    other: { "msvalidate.01": "0003B8DE950608BE45431F1DFD0E038D" },
+  },
 };
 
-export function generateStaticParams() { return locales.map((lang) => ({ lang })); }
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
 
-export default async function LocaleLayout(props: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
+export default async function LocaleLayout(props: {
+  children: React.ReactNode;
+  params: Promise<{ lang: string }>;
+}) {
   const { children } = props;
   const params = await props.params;
   if (!isLocale(params.lang)) notFound();
@@ -56,7 +72,37 @@ export default async function LocaleLayout(props: { children: React.ReactNode; p
   // suppressHydrationWarning on <html> and <body> only ignores their own attributes, never their content: browser
   // translation (Chrome sets lang and a translated-ltr class) and extensions such as Grammarly (data-gr-*) change them
   // before React hydrates.
-  return <html className={documentClasses} lang={params.lang} suppressHydrationWarning>
-    <head>{gtmId && <GoogleTagManager id={gtmId} nonce={nonce}/>}</head>
-    <body className="m-0 bg-white text-brand-ink antialiased" suppressHydrationWarning><a className={twSkipLink} href="#main">{params.lang === "de" ? "Zum Inhalt springen" : "Skip to content"}</a>{/* Early in the HTML so the fixed banner paints with the first bytes, not after the whole page has arrived. */}<CookieConsent locale={params.lang} initialConsent={initialConsent}/><SiteHeader locale={params.lang}/><div id="main">{children}</div><SiteFooter locale={params.lang}/>{plausibleDomain && <><script async data-domain={plausibleDomain} src={plausibleScriptSrc} nonce={nonce}/><SignupTracking/></>}</body></html>;
+  return (
+    <html
+      className={documentClasses}
+      lang={params.lang}
+      suppressHydrationWarning
+    >
+      <head>{gtmId && <GoogleTagManager id={gtmId} nonce={nonce} />}</head>
+      <body
+        className="m-0 bg-white text-brand-ink antialiased"
+        suppressHydrationWarning
+      >
+        <a className={twSkipLink} href="#main">
+          {params.lang === "de" ? "Zum Inhalt springen" : "Skip to content"}
+        </a>
+        {/* Early in the HTML so the fixed banner paints with the first bytes, not after the whole page has arrived. */}
+        <CookieConsent locale={params.lang} initialConsent={initialConsent} />
+        <SiteHeader locale={params.lang} />
+        <div id="main">{children}</div>
+        <SiteFooter locale={params.lang} />
+        {plausibleDomain && (
+          <>
+            <script
+              async
+              data-domain={plausibleDomain}
+              src={plausibleScriptSrc}
+              nonce={nonce}
+            />
+            <SignupTracking />
+          </>
+        )}
+      </body>
+    </html>
+  );
 }
