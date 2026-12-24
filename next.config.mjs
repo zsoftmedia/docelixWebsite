@@ -19,6 +19,8 @@ const nextConfig = {
   // Keep development and production artifacts separate. This prevents an
   // active `next dev` process from reading chunks replaced by `next build`.
   distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
+  // src/app/global-not-found.tsx: the site has two root layouts, so unmatched URLs need their own 404 document.
+  experimental: { globalNotFound: true },
   images: {
     // WebP only: AVIF was smaller but its decoding blocked the main thread for 2–5 s on throttled phones (Lighthouse,
     // 2026-12-18), while WebP kept the home page at 82–88.
