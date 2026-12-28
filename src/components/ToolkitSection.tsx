@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
+import { formatMoney } from '@/lib/numbers';
 import type { Locale } from '@/lib/site';
 import { toolkitContent } from '@/lib/toolkitContent';
 
@@ -26,13 +27,7 @@ const exampleTransactions = [
 export function ToolkitSection({ locale }: { locale: Locale }) {
   const c = toolkitContent[locale],
     p = c.preview;
-  const money = (amount: number, cents = false) =>
-    new Intl.NumberFormat(locale === 'de' ? 'de-AT' : 'en-IE', {
-      style: 'currency',
-      currency: 'EUR',
-      minimumFractionDigits: cents ? 2 : 0,
-      maximumFractionDigits: cents ? 2 : 0,
-    }).format(amount);
+  const money = (amount: number, cents = false) => formatMoney(amount, locale, { fraction: cents ? 2 : 0 });
   const href = (slug: string) => `/${locale}/features/${slug}`;
   const header = (icon: IconName) => (
     <div className={s.cardHeader}>

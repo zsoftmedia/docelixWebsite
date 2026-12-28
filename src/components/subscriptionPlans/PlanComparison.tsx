@@ -1,3 +1,5 @@
+import { formatMoney } from "@/lib/numbers";
+import type { Locale } from "@/lib/site";
 import type { BillingInterval, BillingPlan } from "./billingPlanTypes";
 import {
   type PlanTranslate,
@@ -21,7 +23,7 @@ export function PlanComparison({
   plans: BillingPlan[];
   interval: BillingInterval;
   t: PlanTranslate;
-  locale: string;
+  locale: Locale;
 }) {
   const features = PLAN_FEATURE_LABELS.map(([feature]) => feature).filter(
     (feature) => plans.some((plan) => getPlanFeatures(plan).includes(feature)),
@@ -81,10 +83,7 @@ export function PlanComparison({
                     <small className="mt-1 block text-xs font-normal text-slate-600">
                       {price == null
                         ? t("billingExtras.ui.notAvailable")
-                        : new Intl.NumberFormat(locale, {
-                            style: "currency",
-                            currency: plan.currency,
-                          }).format(price)}
+                        : formatMoney(price, locale, { currency: plan.currency, fraction: "auto" })}
                       /
                       {t(
                         `subscriptionPlans.period_short.${interval === "monthly" ? "month" : "year"}`,

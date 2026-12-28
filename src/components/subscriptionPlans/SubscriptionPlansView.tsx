@@ -4,6 +4,7 @@ import { twBillingButton } from "@/styles/SubscriptionPlansView";
 import { type ReactNode, useState } from 'react';
 
 import { offerLastDay } from '@/lib/freeStartupOffer';
+import { eurosToCents, formatCents, formatMoney, formatPercent } from '@/lib/numbers';
 
 import { PlanCard } from './PlanCard';
 import { PlanComparison } from './PlanComparison';
@@ -72,9 +73,9 @@ export function SubscriptionPlansView({
   const [users, setUsers] = useState(1);
   const core = catalogue.plans.filter((plan) => plan.kind === 'core').map((plan) => ({ ...plan, features: getPlanFeatures(plan) }));
   const ui = (key: string, values?: Record<string, unknown>) => t(`billingExtras.ui.${key}`, values);
-  const locale = language === 'de' ? 'de-AT' : 'en-GB';
-  const money = (amount: number, currency = 'EUR') =>
-    new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 }).format(amount);
+  // Plan prices arrive from the backend in euros; add-ons in cents. Both render the same way:
+  // whole amounts without ",00" (15 €), others with two decimals (12,50 €).
+  const money = (amount: number, currency = 'EUR') => formatMoney(amount, language, { currency, fraction: 'auto' });
   const period = t(`subscriptionPlans.period.${interval === 'monthly' ? 'month' : 'year'}`);
   const plans = (
     <>
@@ -110,7 +111,7 @@ export function SubscriptionPlansView({
                   {discount && (
                     <p className={s.discount}>
                       <s>{money(discount.priceNet, plan.currency)}</s>
-                      <span>{t('subscriptionPlans.discount_off', { percent: discount.percentOff })}</span>
+                      <span>{t('subscriptionPlans.discount_off', { percent: formatPercent(discount.percentOff, language) })}</span>
                       {t(discount.duration === 'once' ? 'subscriptionPlans.discount_once_note' : 'subscriptionPlans.discount_recurring_note')}
                     </p>
                   )}
@@ -143,7 +144,7 @@ export function SubscriptionPlansView({
           <SubscriptionIcon name="lock" /> {t('subscriptionPlans.stripe_footer')}
         </p>
       </div>
-      {comparison && <PlanComparison plans={core} interval={interval} t={t} locale={locale} />}
+      {comparison && <PlanComparison plans={core} interval={interval} t={t} locale={language} />}
     </>
   );
   const startup = catalogue.freeStartup?.active ? catalogue.plans.find((plan) => plan.id === catalogue.freeStartup?.planId) : undefined;
@@ -175,7 +176,7 @@ export function SubscriptionPlansView({
             const included = startup.limits.seats ?? 1;
             const total = Math.max(included, users);
             const extra = Math.max(0, total - included);
-            const baseCents = Math.round((startup.monthlyPriceNet ?? 0) * 100);
+            const baseCents = eurosToCents(startup.monthlyPriceNet ?? 0);
             const text = (key: string, values?: Record<string, unknown>) => t(`billingExtras.seats.${key}`, values);
             const valid = Number.isInteger(total) && total >= included && total <= 100;
             return (
@@ -191,7 +192,7 @@ export function SubscriptionPlansView({
                 baseCents={baseCents}
                 totalPeriod={baseCents + extra * (extraUserMonthlyCents ?? 0)}
                 interval="monthly"
-                money={(cents) => new Intl.NumberFormat(locale, { style: 'currency', currency: startup.currency }).format(cents / 100)}
+                money={(cents) => formatCents(cents, language, { currency: startup.currency, fraction: 'auto' })}
                 onChange={setUsers}
                 note={text('freeExpiry')}
               >

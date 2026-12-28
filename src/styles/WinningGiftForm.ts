@@ -32,7 +32,7 @@ export const twGiftExample = [
 export const twGiftField = [
   "[&_>_span]:mb-[7px] [&_>_span]:block [&_>_span]:p-0 [&_>_span]:text-brand-navy [&_>_span]:text-[.8rem]",
   "[&_>_span]:font-bold [&_input]:w-full [&_input]:h-[46px] [&_input]:p-[0_14px] [&_input]:text-brand-ink",
-  "[&_input]:bg-white [&_input]:[border:1px_solid_#cfdae1] [&_input]:rounded-[9px] [&_input]:[outline:none]",
+  "[&_input]:bg-white [&_input]:[border:1px_solid_#cfdae1] [&_input]:rounded-[9px] [&_input]:[outline:2px_solid_transparent] [&_input]:[outline-offset:2px] [&_input:focus-visible]:[outline-color:theme(colors.brand.blue)]",
   "[&_input]:text-[.95rem] [&_input]:[transition:border-color_.15s_ease,_box-shadow_.15s_ease]",
   "[&_input:focus]:border-brand-blue [&_input:focus]:[box-shadow:0_0_0_4px_rgba(23,93,204,.12)]",
   "[&_input[aria-invalid='true']]:border-[#d14a5a]",

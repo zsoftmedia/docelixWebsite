@@ -9,7 +9,7 @@ import { ADVISER_ROLES, roleLabel } from "@/lib/advisers";
 import type { AdviserRole } from "@/lib/marketingApi";
 import type { Locale } from "@/lib/site";
 
-const FIELD = "h-11 rounded-[9px] border border-solid border-brand-line bg-white px-3 text-[0.95rem] text-brand-ink outline-none focus:border-brand-blue focus:shadow-[0_0_0_3px_theme(colors.brand.blue-soft)]";
+const FIELD = "h-11 rounded-[9px] border border-solid border-brand-line bg-white px-3 text-[0.95rem] text-brand-ink outline outline-2 outline-offset-2 outline-transparent focus-visible:outline-brand-blue focus:border-brand-blue focus:shadow-[0_0_0_3px_theme(colors.brand.blue-soft)]";
 const LABEL = "flex flex-col gap-1.5 text-sm font-semibold text-brand-navy";
 
 type Filters = { role?: AdviserRole; city?: string; q?: string };

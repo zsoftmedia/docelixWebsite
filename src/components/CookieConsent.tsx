@@ -110,6 +110,10 @@ export function CookieSettingsButton({ locale }: { locale: Locale }) {
 export function CookieConsent({ locale, initialConsent }: { locale: Locale; initialConsent: string }) {
   const de = locale === "de";
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
+  const bannerSettingsRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
   const raw = useSyncExternalStore(subscribeConsent, readRawConsent, () => initialConsent);
   const stored = useMemo<Preferences | null>(() => {
     const saved = parseConsent(raw);
@@ -134,14 +138,46 @@ export function CookieConsent({ locale, initialConsent }: { locale: Locale; init
     return () => window.removeEventListener(OPEN_SETTINGS_EVENT, openSettings);
   }, []);
 
+  // Modal dialog: focus starts on the heading, Tab stays inside, Escape closes, and focus returns to whatever opened it.
   useEffect(() => {
-    if (!settingsOpen) return;
+    if (!settingsOpen) {
+      // Runs after the closed state is committed, so the re-mounted banner button exists (the banner is
+      // unmounted while the dialog is open). After saving there is no banner; focus then returns to the
+      // opener only if it is still on the page, such as the footer's cookie settings link.
+      if (!wasOpenRef.current) return;
+      wasOpenRef.current = false;
+      const opener = openerRef.current;
+      openerRef.current = null;
+      (opener?.isConnected ? opener : bannerSettingsRef.current)?.focus();
+      return;
+    }
+    wasOpenRef.current = true;
+    // Opened from the banner, the button is already unmounted here and focus sits on <body>.
+    const active = document.activeElement;
+    openerRef.current = active instanceof HTMLElement && active !== document.body ? active : null;
     headingRef.current?.focus();
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSettingsOpen(false);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSettingsOpen(false);
+        return;
+      }
+      const dialog = dialogRef.current;
+      if (event.key !== "Tab" || !dialog) return;
+      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || !dialog.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !dialog.contains(active))) {
+        event.preventDefault();
+        first.focus();
+      }
     };
-    document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [settingsOpen]);
 
   function save(next: Preferences) {
@@ -165,12 +201,12 @@ export function CookieConsent({ locale, initialConsent }: { locale: Locale; init
       <div className={twCookieBannerPartActions}>
         <button className={`${twCookieAction} ${twBannerNecessary}`} type="button" onClick={() => save(necessaryOnly)}>{de ? "Nur notwendige" : "Necessary only"}</button>
         <button className={`${twCookieAction} ${twBannerAccept}`} type="button" onClick={() => save({ necessary: true, analytics: true, marketing: true })}>{de ? "Alle akzeptieren" : "Accept all"}</button>
-        <button className={twCookieSettingsLink} type="button" onClick={() => setSettingsOpen(true)}>{de ? "Einstellungen" : "Settings"}</button>
+        <button ref={bannerSettingsRef} className={twCookieSettingsLink} type="button" onClick={() => setSettingsOpen(true)}>{de ? "Einstellungen" : "Settings"}</button>
       </div>
     </section>}
 
     {settingsOpen && <div className={twCookieModalBackdrop} role="presentation">
-      <section className={twCookieModal} role="dialog" aria-modal="true" aria-labelledby="cookie-settings-title">
+      <section ref={dialogRef} className={twCookieModal} role="dialog" aria-modal="true" aria-labelledby="cookie-settings-title">
         <button className={twCookieModalPartClose} type="button" onClick={() => setSettingsOpen(false)} aria-label={de ? "Cookie-Einstellungen schließen" : "Close cookie settings"}><Icon name="close" size={20}/></button>
         <span className={twEyebrow}>{de ? "Datenschutz" : "Privacy"}</span>
         <h2 id="cookie-settings-title" ref={headingRef} tabIndex={-1}>{de ? "Cookie-Einstellungen" : "Cookie settings"}</h2>

@@ -1,4 +1,5 @@
 import { formatDate } from "@/lib/dates";
+import { formatCents, formatPercent } from "@/lib/numbers";
 import type { Locale } from "@/lib/site";
 import { Icon } from "./Icon";
 import s from "./MobileAppMockup.styles";
@@ -39,7 +40,7 @@ export function MobileAppMockup({ locale }: { locale: Locale }) {
             <div className={s.fields}>
               <div><span><small>{de ? "Lieferant" : "Supplier"}</small><strong>Bürobedarf Huber</strong></span><span className={s.ok}><Icon name="check" size={12} /></span></div>
               <div><span><small>{de ? "Datum" : "Date"}</small><strong>{formatDate("2026-12-18", locale, "medium")}</strong></span><span className={s.ok}><Icon name="check" size={12} /></span></div>
-              <div><span><small>{de ? "Betrag inkl. 20 % USt." : "Amount incl. 20% VAT"}</small><strong>{de ? "€ 432,00" : "€432.00"}</strong></span><span className={s.ok}><Icon name="check" size={12} /></span></div>
+              <div><span><small>{de ? `Betrag inkl. ${formatPercent(20, locale)} USt.` : `Amount incl. ${formatPercent(20, locale)} VAT`}</small><strong>{formatCents(43200, locale)}</strong></span><span className={s.ok}><Icon name="check" size={12} /></span></div>
             </div>
             <div className={s.action}><Icon name="check" size={15} />{de ? "Prüfen und speichern" : "Review and save"}</div>
           </div>

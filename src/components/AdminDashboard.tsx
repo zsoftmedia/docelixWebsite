@@ -67,9 +67,10 @@ const SEO_TITLE_LIMIT = { ideal: 60, max: 70 };
 const META_DESCRIPTION_LIMIT = { ideal: 160, max: 170 };
 
 /** "42 / 60" counter under a field (counting the fallback text while the field is empty); amber past the ideal length. */
-function CharCount({ value, limit, fallback }: { value: string; limit: { ideal: number; max: number }; fallback: string }) {
+function CharCount({ id, value, limit, fallback }: { id: string; value: string; limit: { ideal: number; max: number }; fallback: string }) {
   const length = (value || fallback).length;
-  return <small aria-live="polite" className={length > limit.ideal ? "text-[#b45309]" : undefined}>{length} / {limit.ideal}</small>;
+  // aria-hidden keeps the count out of the field's name; the field still reads it as its description (aria-describedby).
+  return <small id={id} aria-hidden="true" className={length > limit.ideal ? "text-[#b45309]" : undefined}>{length} / {limit.ideal}</small>;
 }
 
 /** The linked post in another language, if any. */
@@ -222,16 +223,25 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
 
   return <section className={twAdminShell}>
     <header className={twAdminTopbar}><div><span className={twEyebrow}>Docelix CMS</span><h1>{de ? "Inhalte & Anfragen" : "Content & requests"}</h1><p>{session.user.email}</p></div><button type="button" className={`${twButton} ${twButtonVariantSecondary}`} onClick={signOut}>{de ? "Abmelden" : "Sign out"}</button></header>
-    <div className={twAdminTabs} role="tablist">
-      <button type="button" role="tab" aria-selected={tab === "requests"} className={tab === "requests" ? "is-active" : ""} onClick={() => setTab("requests")}>{de ? "Demo-Anfragen" : "Demo requests"} <span>{requests.length}</span></button>
-      <button type="button" role="tab" aria-selected={tab === "blog"} className={tab === "blog" ? "is-active" : ""} onClick={() => setTab("blog")}>{de ? "Blog" : "Blog"} <span>{posts.length}</span></button>
+    <div className={twAdminTabs}>
+      {/* Tabs pattern: one tab stop, arrow keys move between tabs; Refresh is a normal button outside the tablist. */}
+      <div role="tablist" aria-label={de ? "Bereiche" : "Sections"} className="contents" onKeyDown={(event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        const next = event.key === "Home" ? "requests" : event.key === "End" ? "blog" : tab === "requests" ? "blog" : "requests";
+        setTab(next);
+        document.getElementById(`admin-tab-${next}`)?.focus();
+      }}>
+      <button type="button" role="tab" id="admin-tab-requests" aria-controls="admin-panel-requests" tabIndex={tab === "requests" ? 0 : -1} aria-selected={tab === "requests"} className={tab === "requests" ? "is-active" : ""} onClick={() => setTab("requests")}>{de ? "Demo-Anfragen" : "Demo requests"} <span>{requests.length}</span></button>
+      <button type="button" role="tab" id="admin-tab-blog" aria-controls="admin-panel-blog" tabIndex={tab === "blog" ? 0 : -1} aria-selected={tab === "blog"} className={tab === "blog" ? "is-active" : ""} onClick={() => setTab("blog")}>Blog <span>{posts.length}</span></button>
+      </div>
       <button type="button" className="admin-refresh" onClick={() => void loadDashboard()} disabled={busy}>{de ? "Aktualisieren" : "Refresh"} ↻</button>
     </div>
     {error && <p className={`${twAdminError} ${twAdminAlert}`} role="alert">{error}</p>}
     {notice && <p className={twAdminNotice} role="status">{notice}</p>}
-    {busy && <p className={twAdminLoading}>{de ? "Wird geladen …" : "Loading …"}</p>}
+    {busy && <p className={twAdminLoading} role="status">{de ? "Wird geladen …" : "Loading …"}</p>}
 
-    {tab === "requests" && <div className={twAdminRequests}>
+    {tab === "requests" && <div className={twAdminRequests} role="tabpanel" id="admin-panel-requests" aria-labelledby="admin-tab-requests">
       {requests.length === 0 && !busy && <div className={twAdminEmpty}><h2>{de ? "Noch keine Anfragen" : "No demo requests yet"}</h2><p>{de ? "Neue Anfragen aus dem Website-Formular erscheinen hier." : "New website requests will appear here."}</p></div>}
       {requests.map((request) => <article className={twAdminRequest} key={request.id}>
         <div className={twAdminRequestPartMain}><div className={twAdminRequestPartHeading}><h2>{request.first_name} {request.last_name}</h2><time dateTime={request.created_at}>{formatDate(request.created_at, locale, "timestamp")}</time></div>
@@ -245,7 +255,7 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
       </article>)}
     </div>}
 
-    {tab === "blog" && <div className={twAdminBlogLayout}>
+    {tab === "blog" && <div className={twAdminBlogLayout} role="tabpanel" id="admin-panel-blog" aria-labelledby="admin-tab-blog">
       <section className={twAdminEditor}>
         <div className={twAdminSectionHeading}><div><span className={twEyebrow}>{editingId ? (de ? "Beitrag bearbeiten" : "Edit article") : (de ? "Neuer Beitrag" : "New article")}</span><h2>{de ? "Blogbeitrag erstellen" : "Create a blog article"}</h2></div>{editingId && <button className={twAdminTextButton} type="button" onClick={resetEditor}>{de ? "Abbrechen" : "Cancel"}</button>}</div>
         <form onSubmit={savePost}>
@@ -263,8 +273,8 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
           <fieldset className="m-0 grid gap-4 rounded-[12px] border border-solid border-brand-line p-4">
             <legend className="px-1 font-bold text-brand-navy">{de ? "Suche & fachliche Prüfung" : "Search & review"}</legend>
             <label>{de ? "Autor:in" : "Author"}<input value={form.author_name} maxLength={120} onChange={(event) => setForm((current) => ({ ...current, author_name: event.target.value }))} placeholder="Docelix"/><small>{de ? "Name, wie er im Beitrag steht. Leer: Docelix." : "Name shown on the article. Empty: Docelix."}</small></label>
-            <label>{de ? "SEO-Titel (optional)" : "SEO title (optional)"}<input value={form.seo_title} maxLength={SEO_TITLE_LIMIT.max} onChange={(event) => setForm((current) => ({ ...current, seo_title: event.target.value }))} placeholder={form.title}/><CharCount value={form.seo_title} limit={SEO_TITLE_LIMIT} fallback={form.title}/><small>{de ? "Titel in Google und anderen Suchmaschinen. Leer: der Beitragstitel." : "Title in Google and other search engines. Empty: the article title."}</small></label>
-            <label>{de ? "Meta-Beschreibung (optional)" : "Meta description (optional)"}<textarea value={form.meta_description} maxLength={META_DESCRIPTION_LIMIT.max} rows={2} onChange={(event) => setForm((current) => ({ ...current, meta_description: event.target.value }))} placeholder={form.excerpt}/><CharCount value={form.meta_description} limit={META_DESCRIPTION_LIMIT} fallback={form.excerpt}/><small>{de ? "Text unter dem Titel in den Suchergebnissen. Leer: die Kurzbeschreibung." : "Text under the title in search results. Empty: the excerpt."}</small></label>
+            <label>{de ? "SEO-Titel (optional)" : "SEO title (optional)"}<input aria-describedby="admin-seo-title-count" value={form.seo_title} maxLength={SEO_TITLE_LIMIT.max} onChange={(event) => setForm((current) => ({ ...current, seo_title: event.target.value }))} placeholder={form.title}/><CharCount id="admin-seo-title-count" value={form.seo_title} limit={SEO_TITLE_LIMIT} fallback={form.title}/><small>{de ? "Titel in Google und anderen Suchmaschinen. Leer: der Beitragstitel." : "Title in Google and other search engines. Empty: the article title."}</small></label>
+            <label>{de ? "Meta-Beschreibung (optional)" : "Meta description (optional)"}<textarea aria-describedby="admin-meta-description-count" value={form.meta_description} maxLength={META_DESCRIPTION_LIMIT.max} rows={2} onChange={(event) => setForm((current) => ({ ...current, meta_description: event.target.value }))} placeholder={form.excerpt}/><CharCount id="admin-meta-description-count" value={form.meta_description} limit={META_DESCRIPTION_LIMIT} fallback={form.excerpt}/><small>{de ? "Text unter dem Titel in den Suchergebnissen. Leer: die Kurzbeschreibung." : "Text under the title in search results. Empty: the excerpt."}</small></label>
             <label>{de ? "Social-Media-Bild (optional)" : "Social image (optional)"}<input type="url" value={form.og_image_url} onChange={(event) => setForm((current) => ({ ...current, og_image_url: event.target.value }))} placeholder={form.cover_image_url || "https://…"}/><small>{de ? "Vorschaubild beim Teilen (1200 × 630 px). Leer: das Titelbild." : "Preview image when shared (1200 × 630 px). Empty: the cover image."}</small></label>
             <div className={twAdminFormGrid}>
               <label>{de ? "Fachlich geprüft von" : "Fact-checked by"}<input value={form.reviewed_by} maxLength={160} onChange={(event) => setForm((current) => ({ ...current, reviewed_by: event.target.value }))} placeholder={de ? "z. B. Mag. Maria Huber, Steuerberaterin" : "e.g. Mag. Maria Huber, tax adviser"}/></label>

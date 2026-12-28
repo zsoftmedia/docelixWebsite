@@ -18,13 +18,14 @@ import {
 } from "@/styles/VatCalculator";
 import { useState } from "react";
 import type { Locale } from "@/lib/site";
+import { formatCents, formatPercent, netFromGrossCents, parseAmountToCents, rateToBasisPoints, vatFromNetCents } from "@/lib/numbers";
 
 type RateKind = "standard" | "reduced" | "super-reduced" | "parking" | "zero";
 type VatRate = { value: number; kind: RateKind };
 type VatCountry = { code: string; name: string; nameDe: string; currency: "EUR" | "GBP"; rates: VatRate[] };
 
 const vatCountries: VatCountry[] = [
-  { code: "AT", name: "Austria", nameDe: "Österreich", currency: "EUR", rates: [{ value: 20, kind: "standard" }, { value: 10, kind: "reduced" }, { value: 13, kind: "reduced" }] },
+  { code: "AT", name: "Austria", nameDe: "Österreich", currency: "EUR", rates: [{ value: 20, kind: "standard" }, { value: 10, kind: "reduced" }, { value: 13, kind: "reduced" }, { value: 4.9, kind: "reduced" }] },
   { code: "BE", name: "Belgium", nameDe: "Belgien", currency: "EUR", rates: [{ value: 21, kind: "standard" }, { value: 6, kind: "reduced" }, { value: 12, kind: "reduced" }] },
   { code: "BG", name: "Bulgaria", nameDe: "Bulgarien", currency: "EUR", rates: [{ value: 20, kind: "standard" }, { value: 9, kind: "reduced" }] },
   { code: "CY", name: "Cyprus", nameDe: "Zypern", currency: "EUR", rates: [{ value: 19, kind: "standard" }, { value: 5, kind: "reduced" }, { value: 9, kind: "reduced" }, { value: 3, kind: "super-reduced" }] },
@@ -61,11 +62,6 @@ const sourceForCountry = (code: string) => code === "DE"
       ? "https://www.gov.uk/vat-rates"
       : officialRatesUrl;
 
-function parseAmount(value: string): number {
-  const parsed = Number(value.trim().replace(/\s/g, "").replace(",", "."));
-  return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
-}
-
 export function VatCalculator({ locale }: { locale: Locale }) {
   const de = locale === "de";
   const [countryCode, setCountryCode] = useState("AT");
@@ -75,18 +71,24 @@ export function VatCalculator({ locale }: { locale: Locale }) {
   const [amount, setAmount] = useState("1000");
   const [inputVat, setInputVat] = useState("0");
   const country = vatCountries.find((item) => item.code === countryCode) || vatCountries[0];
-  const selectedRate = country.rates.find((item) => item.value === rate) || country.rates[0];
-  const amountValue = parseAmount(amount);
-  const rateFactor = selectedRate.value / 100;
-  const invoiceNet = calculation === "add" ? amountValue : amountValue / (1 + rateFactor);
-  const invoiceGross = calculation === "add" ? amountValue * (1 + rateFactor) : amountValue;
-  const invoiceVat = invoiceGross - invoiceNet;
-  const outputVat = amountValue * rateFactor;
-  const inputVatValue = parseAmount(inputVat);
+  const selectedRate = country.rates.find((item) => rateToBasisPoints(item.value) === rateToBasisPoints(rate)) || country.rates[0];
+  // All arithmetic runs in integer cents and basis points, rounded once per line like an
+  // invoice, so net + VAT always equals gross on screen.
+  const amountCents = parseAmountToCents(amount, locale);
+  const inputVatCents = parseAmountToCents(inputVat, locale);
+  const amountValue = amountCents ?? 0;
+  const inputVatValue = inputVatCents ?? 0;
+  const basisPoints = rateToBasisPoints(selectedRate.value);
+  const invoiceNet = calculation === "add" ? amountValue : netFromGrossCents(amountValue, basisPoints);
+  const invoiceVat = calculation === "add" ? vatFromNetCents(amountValue, basisPoints) : amountValue - invoiceNet;
+  const invoiceGross = invoiceNet + invoiceVat;
+  const outputVat = vatFromNetCents(amountValue, basisPoints);
   const vatDue = outputVat - inputVatValue;
-  const formatter = new Intl.NumberFormat(de ? "de-AT" : "en-GB", { style: "currency", currency: country.currency, minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const money = (cents: number) => formatCents(cents, locale, { currency: country.currency });
+  const percent = (value: number) => formatPercent(value, locale);
   const countryName = de ? country.nameDe : country.name;
-  const percent = (value: number) => `${new Intl.NumberFormat(de ? "de-AT" : "en-GB", { maximumFractionDigits: 2 }).format(value)}${de ? " %" : "%"}`;
+  const invalidHint = de ? "Bitte einen gültigen Betrag eingeben, z. B. 1.250,50" : "Please enter a valid amount, e.g. 1,250.50";
+  const invalid = (text: string, cents: number | null) => cents === null && text.trim() !== "";
   const rateKind = (kind: RateKind) => ({
     standard: de ? "Regelsteuersatz" : "Standard rate",
     reduced: de ? "Ermäßigter Satz" : "Reduced rate",
@@ -115,7 +117,7 @@ export function VatCalculator({ locale }: { locale: Locale }) {
             setCountryCode(nextCountry.code);
             setRate(nextCountry.rates.find((item) => item.kind === "standard")?.value || nextCountry.rates[0].value);
           }}>{vatCountries.map((item) => <option value={item.code} key={item.code}>{de ? item.nameDe : item.name}</option>)}</select></label>
-          <label className={twVatField}><span>{de ? "Umsatzsteuersatz" : "VAT rate"}</span><select name="vat-rate" value={String(selectedRate.value)} onChange={(event) => setRate(Number(event.target.value))}>{country.rates.map((item, index) => <option value={item.value} key={`${item.value}-${index}`}>{rateKind(item.kind)} · {percent(item.value)}</option>)}</select></label>
+          <label className={twVatField}><span>{de ? "Umsatzsteuersatz" : "VAT rate"}</span><select name="vat-rate" value={String(rateToBasisPoints(selectedRate.value))} onChange={(event) => setRate(Number(event.target.value) / 100)}>{country.rates.map((item) => <option value={rateToBasisPoints(item.value)} key={item.value}>{rateKind(item.kind)} · {percent(item.value)}</option>)}</select></label>
         </div>
 
         {mode === "invoice" ? <>
@@ -123,17 +125,17 @@ export function VatCalculator({ locale }: { locale: Locale }) {
             <button type="button" className={calculation === "add" ? "is-active" : ""} aria-pressed={calculation === "add"} onClick={() => setCalculation("add")}>{de ? "USt. aufschlagen · Netto zu Brutto" : "Add VAT · Net to gross"}</button>
             <button type="button" className={calculation === "extract" ? "is-active" : ""} aria-pressed={calculation === "extract"} onClick={() => setCalculation("extract")}>{de ? "USt. herausrechnen · Brutto zu Netto" : "Extract VAT · Gross to net"}</button>
           </div>
-          <label className={`${twVatField} ${twVatFieldVariantAmount}`}><span>{calculation === "add" ? (de ? "Nettobetrag" : "Net amount") : (de ? "Bruttobetrag" : "Gross amount")} ({country.currency})</span><input name="vat-amount" type="text" inputMode="decimal" value={amount} onChange={(event) => setAmount(event.target.value)} aria-describedby="vat-amount-hint"/><small id="vat-amount-hint">{calculation === "add" ? (de ? "Betrag vor Umsatzsteuer" : "Amount before VAT") : (de ? "Betrag inklusive Umsatzsteuer" : "Amount including VAT")}</small></label>
+          <label className={`${twVatField} ${twVatFieldVariantAmount}`}><span>{calculation === "add" ? (de ? "Nettobetrag" : "Net amount") : (de ? "Bruttobetrag" : "Gross amount")} ({country.currency})</span><input name="vat-amount" type="text" inputMode="decimal" value={amount} onChange={(event) => setAmount(event.target.value)} aria-invalid={invalid(amount, amountCents) || undefined} aria-describedby="vat-amount-hint"/><small id="vat-amount-hint">{invalid(amount, amountCents) ? invalidHint : calculation === "add" ? (de ? "Betrag vor Umsatzsteuer" : "Amount before VAT") : (de ? "Betrag inklusive Umsatzsteuer" : "Amount including VAT")}</small></label>
           <div className={twVatCalculatorPartResult} aria-live="polite">
-            <div className={twVatCalculatorPartResultMain}><span>{de ? "Umsatzsteuer" : "VAT amount"}</span><strong className="value-pop" key={`${mode}-${formatter.format(invoiceVat)}`}>{formatter.format(invoiceVat)}</strong><small>{formatter.format(invoiceGross)} {de ? "brutto" : "including VAT"}</small></div>
-            <dl className={twVatCalculatorPartBreakdown}><div><dt>{de ? "Netto" : "Net"}</dt><dd>{formatter.format(invoiceNet)}</dd></div><div><dt>{de ? "USt." : "VAT"} · {percent(selectedRate.value)}</dt><dd>{formatter.format(invoiceVat)}</dd></div><div><dt>{de ? "Brutto" : "Gross"}</dt><dd>{formatter.format(invoiceGross)}</dd></div></dl>
+            <div className={twVatCalculatorPartResultMain}><span>{de ? "Umsatzsteuer" : "VAT amount"}</span><strong className="value-pop" key={`${mode}-${money(invoiceVat)}`}>{money(invoiceVat)}</strong><small>{money(invoiceGross)} {de ? "brutto" : "including VAT"}</small></div>
+            <dl className={twVatCalculatorPartBreakdown}><div><dt>{de ? "Netto" : "Net"}</dt><dd>{money(invoiceNet)}</dd></div><div><dt>{de ? "USt." : "VAT"} · {percent(selectedRate.value)}</dt><dd>{money(invoiceVat)}</dd></div><div><dt>{de ? "Brutto" : "Gross"}</dt><dd>{money(invoiceGross)}</dd></div></dl>
           </div>
         </> : <>
-          <label className={`${twVatField} ${twVatFieldVariantAmount}`}><span>{de ? "Steuerpflichtiger Nettoumsatz" : "Taxable net sales"} ({country.currency})</span><input name="vat-net-sales" type="text" inputMode="decimal" value={amount} onChange={(event) => setAmount(event.target.value)}/><small>{de ? "Umsatz vor Umsatzsteuer für den betrachteten Zeitraum" : "Sales before VAT for the period you are estimating"}</small></label>
-          <label className={`${twVatField} ${twVatFieldVariantAmount}`}><span>{de ? "Abziehbare Vorsteuer laut Eingangsbelegen" : "Deductible input VAT from purchase invoices"} ({country.currency})</span><input name="vat-input-tax" type="text" inputMode="decimal" value={inputVat} onChange={(event) => setInputVat(event.target.value)}/><small>{de ? "Nur Vorsteuer eintragen, die für Ihr Unternehmen abzugsfähig ist." : "Enter only input VAT that is deductible for your business."}</small></label>
+          <label className={`${twVatField} ${twVatFieldVariantAmount}`}><span>{de ? "Steuerpflichtiger Nettoumsatz" : "Taxable net sales"} ({country.currency})</span><input name="vat-net-sales" type="text" inputMode="decimal" value={amount} onChange={(event) => setAmount(event.target.value)} aria-invalid={invalid(amount, amountCents) || undefined} aria-describedby="vat-net-sales-hint"/><small id="vat-net-sales-hint">{invalid(amount, amountCents) ? invalidHint : de ? "Umsatz vor Umsatzsteuer für den betrachteten Zeitraum" : "Sales before VAT for the period you are estimating"}</small></label>
+          <label className={`${twVatField} ${twVatFieldVariantAmount}`}><span>{de ? "Abziehbare Vorsteuer laut Eingangsbelegen" : "Deductible input VAT from purchase invoices"} ({country.currency})</span><input name="vat-input-tax" type="text" inputMode="decimal" value={inputVat} onChange={(event) => setInputVat(event.target.value)} aria-invalid={invalid(inputVat, inputVatCents) || undefined} aria-describedby="vat-input-tax-hint"/><small id="vat-input-tax-hint">{invalid(inputVat, inputVatCents) ? invalidHint : de ? "Nur Vorsteuer eintragen, die für Ihr Unternehmen abzugsfähig ist." : "Enter only input VAT that is deductible for your business."}</small></label>
           <div className={twVatCalculatorPartResult} aria-live="polite">
-            <div className={twVatCalculatorPartResultMain}><span>{vatDue >= 0 ? (de ? "Geschätzte Zahllast" : "Estimated VAT due") : (de ? "Geschätzter Vorsteuerüberschuss" : "Estimated VAT credit")}</span><strong className="value-pop" key={`${mode}-${formatter.format(vatDue)}`}>{formatter.format(Math.abs(vatDue))}</strong><small>{de ? "Vor weiteren Korrekturen und Sonderregeln" : "Before further adjustments and special rules"}</small></div>
-            <dl className={twVatCalculatorPartBreakdown}><div><dt>{de ? "Umsatzsteuer auf Verkäufe" : "VAT on sales"}</dt><dd>{formatter.format(outputVat)}</dd></div><div><dt>{de ? "Abziehbare Vorsteuer" : "Deductible input VAT"}</dt><dd>− {formatter.format(inputVatValue)}</dd></div><div><dt>{de ? "Geschätzter Saldo" : "Estimated balance"}</dt><dd>{formatter.format(vatDue)}</dd></div></dl>
+            <div className={twVatCalculatorPartResultMain}><span>{vatDue >= 0 ? (de ? "Geschätzte Zahllast" : "Estimated VAT due") : (de ? "Geschätzter Vorsteuerüberschuss" : "Estimated VAT credit")}</span><strong className="value-pop" key={`${mode}-${money(vatDue)}`}>{money(Math.abs(vatDue))}</strong><small>{de ? "Vor weiteren Korrekturen und Sonderregeln" : "Before further adjustments and special rules"}</small></div>
+            <dl className={twVatCalculatorPartBreakdown}><div><dt>{de ? "Umsatzsteuer auf Verkäufe" : "VAT on sales"}</dt><dd>{money(outputVat)}</dd></div><div><dt>{de ? "Abziehbare Vorsteuer" : "Deductible input VAT"}</dt><dd>− {money(inputVatValue)}</dd></div><div><dt>{de ? "Geschätzter Saldo" : "Estimated balance"}</dt><dd>{money(vatDue)}</dd></div></dl>
           </div>
         </>}
 

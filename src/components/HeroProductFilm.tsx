@@ -1,6 +1,7 @@
 import { formatDate } from "@/lib/dates";
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { formatCents } from "@/lib/numbers";
 import type { Locale } from "@/lib/site";
 import { HeroFilmControl } from "./HeroFilmControl";
 import s from "./HeroProductFilm.styles";
@@ -42,8 +43,8 @@ const copy = {
       paperLabel: "Rechnung",
       lines: ["Büromaterial", "Druckerpapier", "Toner"],
       total: "Gesamt",
-      fields: ["Lieferant", "Rechnungsnr.", "Datum", "Netto", "USt 20 %", "Gesamt"],
-      confidence: "98 % sicher",
+      fields: ["Lieferant", "Rechnungsnr.", "Datum", "Netto", "USt 20\u00a0%", "Gesamt"],
+      confidence: "98\u00a0% sicher",
       category: "Kategorie: Büromaterial",
     },
     invoice: {
@@ -56,7 +57,7 @@ const copy = {
       cols: ["Beschreibung", "Menge", "Preis", "Betrag"],
       items: [["Beratung", "12 h"], ["Einrichtung", "1"]],
       net: "Netto",
-      vat: "USt 20 %",
+      vat: "USt 20\u00a0%",
       total: "Gesamt",
       send: "Rechnung senden",
       sent: "Gesendet",
@@ -108,8 +109,8 @@ const copy = {
       paperLabel: "Invoice",
       lines: ["Office supplies", "Printer paper", "Toner"],
       total: "Total",
-      fields: ["Supplier", "Invoice no.", "Date", "Net", "VAT 20 %", "Total"],
-      confidence: "98 % confidence",
+      fields: ["Supplier", "Invoice no.", "Date", "Net", "VAT 20%", "Total"],
+      confidence: "98% confidence",
       category: "Category: Office supplies",
     },
     invoice: {
@@ -122,7 +123,7 @@ const copy = {
       cols: ["Description", "Qty", "Price", "Amount"],
       items: [["Consulting", "12 h"], ["Setup", "1"]],
       net: "Net",
-      vat: "VAT 20 %",
+      vat: "VAT 20%",
       total: "Total",
       send: "Send invoice",
       sent: "Sent",
@@ -162,8 +163,7 @@ const revenueCents = [3184000, 3620000, 2975000, 4110000, 3890000, 4832000];
 export function HeroProductFilm({ locale }: { locale: Locale }) {
   const de = locale === "de";
   const t = copy[de ? "de" : "en"];
-  const money = (cents: number, digits = 2) =>
-    new Intl.NumberFormat(de ? "de-AT" : "en-IE", { style: "currency", currency: "EUR", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(cents / 100);
+  const money = (cents: number, digits: 0 | 2 = 2) => formatCents(cents, locale, { fraction: digits });
   const maxRevenue = Math.max(...revenueCents);
   const scene = (index: number) => ({ className: s.scene, style: at(index), "data-static": index === STATIC_SCENE || undefined });
 

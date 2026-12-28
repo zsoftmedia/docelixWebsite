@@ -137,4 +137,12 @@ export const twHomeFaq = [
  * One size for every section heading on the home page (sections set their own sizes elsewhere, 39 to 53 px before).
  * Important so it wins over those section rules; the small titles of the feature strip keep their own size.
  */
-export const twHomeMain = "[&_h2:not(.strip-title)]:!text-[clamp(2rem,2.9vw,2.75rem)] [&_h2:not(.strip-title)]:!leading-[1.1]";
+/**
+ * Sections after the hero and the strip are below the fold on every screen. content-visibility lets the browser
+ * skip their style, layout and paint until they approach the viewport (most of the first frame on mobile);
+ * "auto 900px" remembers each section's real height once rendered, so the scrollbar does not jump.
+ */
+export const twHomeMain = [
+  "[&_h2:not(.strip-title)]:!text-[clamp(2rem,2.9vw,2.75rem)] [&_h2:not(.strip-title)]:!leading-[1.1]",
+  "[&>section:nth-of-type(n+3)]:[content-visibility:auto] [&>section:nth-of-type(n+3)]:[contain-intrinsic-size:auto_900px]",
+].join(" ");

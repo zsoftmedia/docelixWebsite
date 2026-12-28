@@ -121,7 +121,7 @@
       "monthly": "Monatliche Abrechnung",
       "yearly": "Jährliche Abrechnung"
     },
-    "discount_off": "{{percent}}% Rabatt",
+    "discount_off": "{{percent}} Rabatt",
     "discount_once_note": "Nur erste Zahlung",
     "discount_recurring_note": "Jede Verlängerung",
     "feature_ids": {

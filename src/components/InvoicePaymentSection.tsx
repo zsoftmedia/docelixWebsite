@@ -1,3 +1,4 @@
+import { formatMoney } from '@/lib/numbers';
 import type { Locale } from '@/lib/site';
 
 import { Icon, type IconName } from './Icon';
@@ -41,7 +42,6 @@ const invoices = [
 
 export function InvoicePaymentSection({ locale }: { locale: Locale }) {
   const c = content[locale];
-  const money = new Intl.NumberFormat(locale === 'de' ? 'de-AT' : 'en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   return (
     <section className={s.section} aria-labelledby="invoice-payment-title">
       <div className={s.copy} data-reveal>
@@ -77,7 +77,7 @@ export function InvoicePaymentSection({ locale }: { locale: Locale }) {
                 <span>{invoice.customer}</span>
               </div>
               <div className={s.invoiceStatus}>
-                <strong>{money.format(invoice.amount)}</strong>
+                <strong>{formatMoney(invoice.amount, locale, { fraction: 0 })}</strong>
                 <span className={`${s.status} ${s[invoice.status]}`}>{c.statuses[invoice.status]}</span>
               </div>
             </li>

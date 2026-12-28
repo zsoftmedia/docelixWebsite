@@ -1,5 +1,6 @@
 import { formatDate } from "@/lib/dates";
 import type { ReactNode } from "react";
+import { formatMoney, formatPercent } from "@/lib/numbers";
 import type { Locale } from "@/lib/site";
 import { Icon, type IconName } from "./Icon";
 
@@ -90,7 +91,8 @@ const grid2 = "grid grid-cols-[1.45fr_1fr] gap-3.5 down-680:grid-cols-[1fr]";
 
 export function FeatureScreen({ type, locale }: { type: string; locale: Locale }) {
   const de = locale === "de";
-  const eur = (n: number, digits = 2) => new Intl.NumberFormat(de ? "de-AT" : "en-IE", { style: "currency", currency: "EUR", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
+  const eur = (n: number, digits: 0 | 2 = 2) => formatMoney(n, locale, { fraction: digits });
+  const pct = (value: number) => formatPercent(value, locale);
   const t = (deText: string, enText: string) => (de ? deText : enText);
 
   switch (type) {
@@ -105,7 +107,7 @@ export function FeatureScreen({ type, locale }: { type: string; locale: Locale }
             ]}/>
             <div className="mt-2 grid gap-1 pt-2 text-[.7rem] [border-top:1px_solid_theme(colors.brand.line)]">
               <span className="flex justify-between text-brand-muted"><span>{t("Netto", "Net")}</span><span>{eur(1120)}</span></span>
-              <span className="flex justify-between text-brand-muted"><span>{t("USt. 20 %", "VAT 20%")}</span><span>{eur(224)}</span></span>
+              <span className="flex justify-between text-brand-muted"><span>{t("USt.", "VAT")} {pct(20)}</span><span>{eur(224)}</span></span>
               <span className="flex justify-between text-[.85rem] font-extrabold text-brand-navy"><span>{t("Gesamt", "Total")}</span><span>{eur(1344)}</span></span>
             </div>
           </Card>
@@ -157,7 +159,7 @@ export function FeatureScreen({ type, locale }: { type: string; locale: Locale }
         <div className="mb-3.5 grid grid-cols-3 gap-3 down-680:grid-cols-1">
           <Kpi label={t("Offen", "Open")} value={eur(6280, 0)} note={t("7 Rechnungen", "7 invoices")} tone="blue"/>
           <Kpi label={t("Überfällig", "Overdue")} value={eur(1890, 0)} note={t("2 Rechnungen", "2 invoices")} tone="red"/>
-          <Kpi label={t("Bezahlt im Dezember", "Paid in December")} value={eur(14320, 0)} note="+12 %" tone="green"/>
+          <Kpi label={t("Bezahlt im Dezember", "Paid in December")} value={eur(14320, 0)} note={`+${pct(12)}`} tone="green"/>
         </div>
         <Card>
           <Table head={[t("Rechnung", "Invoice"), t("Kunde", "Customer"), t("Fällig", "Due"), t("Betrag", "Amount"), "Status"]} align={["l", "l", "l", "r", "r"]} rows={[
@@ -198,10 +200,10 @@ export function FeatureScreen({ type, locale }: { type: string; locale: Locale }
       const costs = [44, 47, 41, 52, 50, 55];
       return <Frame locale={locale} active={3} crumb={t("Finanzen › Übersicht", "Finance › Overview")} title={t("Finanzübersicht 2026", "Finance overview 2026")} action={<Button secondary>{t("Letzte 6 Monate", "Last 6 months")}</Button>}>
         <div className="mb-3.5 grid grid-cols-4 gap-3 down-900:grid-cols-2">
-          <Kpi label={t("Umsatz", "Revenue")} value={eur(86400, 0)} note="+9 %" tone="green"/>
+          <Kpi label={t("Umsatz", "Revenue")} value={eur(86400, 0)} note={`+${pct(9)}`} tone="green"/>
           <Kpi label={t("Forderungen", "Receivables")} value={eur(6280, 0)} note={t("7 offen", "7 open")} tone="blue"/>
           <Kpi label={t("Verbindlichkeiten", "Payables")} value={eur(3150, 0)} note={t("4 offen", "4 open")} tone="orange"/>
-          <Kpi label={t("Bankstand", "Cash")} value={eur(24760, 0)} note="+4 %" tone="green"/>
+          <Kpi label={t("Bankstand", "Cash")} value={eur(24760, 0)} note={`+${pct(4)}`} tone="green"/>
         </div>
         <div className={grid2}>
           <Card title={t("Einnahmen und Ausgaben", "Income and expenses")} action={<span className="flex gap-3 text-[.6875rem] text-brand-muted"><span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-brand-blue"/>{t("Einnahmen", "Income")}</span><span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#f3a27f]"/>{t("Ausgaben", "Expenses")}</span></span>}>
@@ -235,7 +237,7 @@ export function FeatureScreen({ type, locale }: { type: string; locale: Locale }
           </Card>
           <Card title={t("November · Kennzahlen", "November · Key figures")}>
             <div className="grid gap-1.5 text-[.7rem]">
-              {[["KZ 000", t("Gesamtbetrag der Umsätze", "Total turnover"), eur(15800)], ["KZ 022", t("davon 20 % Normalsteuersatz", "of which at 20% standard rate"), eur(15800)], ["", t("Umsatzsteuer 20 %", "VAT at 20%"), eur(3160)], ["KZ 060", t("Vorsteuern", "Input VAT"), eur(-945.6)]].map(([kz, label, value]) => <span key={label} className="grid grid-cols-[52px_1fr_auto] gap-2 text-brand-ink"><b className="text-brand-blue">{kz}</b><span className="text-brand-muted">{label}</span><span>{value}</span></span>)}
+              {[["KZ 000", t("Gesamtbetrag der Umsätze", "Total turnover"), eur(15800)], ["KZ 022", t(`davon ${pct(20)} Normalsteuersatz`, `of which at ${pct(20)} standard rate`), eur(15800)], ["", t(`Umsatzsteuer ${pct(20)}`, `VAT at ${pct(20)}`), eur(3160)], ["KZ 060", t("Vorsteuern", "Input VAT"), eur(-945.6)]].map(([kz, label, value]) => <span key={label} className="grid grid-cols-[52px_1fr_auto] gap-2 text-brand-ink"><b className="text-brand-blue">{kz}</b><span className="text-brand-muted">{label}</span><span>{value}</span></span>)}
               <span className="mt-1 flex justify-between pt-2 text-[.82rem] font-extrabold text-brand-navy [border-top:1px_solid_theme(colors.brand.line)]"><span>{t("Zahllast", "Payable")}</span><span>{eur(2214.4)}</span></span>
             </div>
             <span className="mt-3 flex items-center gap-2 rounded-[10px] bg-brand-blue-soft p-2.5 text-[.6875rem] text-brand-navy"><Icon name="users" size={14}/>{t("Für Ihre Steuerberatung freigegeben", "Shared with your tax adviser")}</span>

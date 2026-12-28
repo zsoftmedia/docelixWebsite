@@ -62,13 +62,14 @@ export const twVatCalculatorSection = "[background:linear-gradient(180deg,_#f5f8
 export const twVatField = [
   "min-w-0 flex flex-col gap-2 text-[#41596d] text-[.8rem] font-[750] [&_select]:w-full [&_select]:min-h-[52px]",
   "[&_select]:p-[0_15px] [&_select]:text-brand-navy [&_select]:bg-white [&_select]:[border:1px_solid_#d6e0e9]",
-  "[&_select]:rounded-[10px] [&_select]:[outline:none] [&_select]:[font:inherit] [&_select]:text-[.95rem]",
+  "[&_select]:rounded-[10px] [&_select]:[outline:2px_solid_transparent] [&_select]:[outline-offset:2px] [&_select:focus-visible]:[outline-color:theme(colors.brand.blue)] [&_select]:[font:inherit] [&_select]:text-[.95rem]",
   "[&_select]:font-semibold [&_input]:w-full [&_input]:min-h-[52px] [&_input]:p-[0_15px] [&_input]:text-brand-navy",
-  "[&_input]:bg-white [&_input]:[border:1px_solid_#d6e0e9] [&_input]:rounded-[10px] [&_input]:[outline:none]",
+  "[&_input]:bg-white [&_input]:[border:1px_solid_#d6e0e9] [&_input]:rounded-[10px] [&_input]:[outline:2px_solid_transparent] [&_input]:[outline-offset:2px] [&_input:focus-visible]:[outline-color:theme(colors.brand.blue)]",
   "[&_input]:[font:inherit] [&_input]:text-[.95rem] [&_input]:font-semibold [&_select:focus]:border-brand-blue",
   "[&_select:focus]:[box-shadow:0_0_0_3px_rgba(34,99,207,.12)] [&_input:focus]:border-brand-blue",
   "[&_input:focus]:[box-shadow:0_0_0_3px_rgba(34,99,207,.12)] [&_small]:text-[#647787] [&_small]:text-[.72rem]",
-  "[&_small]:font-medium [&_small]:leading-[1.5]",
+  "[&_small]:font-medium [&_small]:leading-[1.5] [&_input[aria-invalid='true']]:border-[#b33443]",
+  "[&_input[aria-invalid='true']_~_small]:text-[#b33443]",
 ].join(" ");
 
 export const twVatFieldVariantAmount = "vat-field--amount [&.vat-field--amount]:mb-[18px]";

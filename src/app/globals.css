@@ -16,7 +16,6 @@
 /* Motion tokens shared by the homepage animations. */
 :root {
   --motion-fast: 200ms;
-  --motion-base: 400ms;
   --motion-slow: 600ms;
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
 }

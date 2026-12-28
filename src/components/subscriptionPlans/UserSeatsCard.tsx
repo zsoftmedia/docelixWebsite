@@ -54,7 +54,7 @@ export function UserSeatsCard({
       </label>
       <div className={twBillingSeatStepper}>
         <button type="button" aria-label={text('removeUser')} disabled={locked || total <= minimum || busy || confirming} onClick={() => onChange(total - 1)}>
-          {LuMinus({ size: 15 })}
+          {LuMinus({ size: 15, 'aria-hidden': true })}
         </button>
         <input
           id={inputId}
@@ -64,14 +64,18 @@ export function UserSeatsCard({
           step={1}
           value={total}
           disabled={locked || confirming}
+          inputMode="numeric"
+          aria-invalid={!Number.isInteger(total) || total < minimum || total > 100 || undefined}
+          aria-describedby={`${inputId}-breakdown`}
           onChange={(event) => onChange(Number(event.target.value))}
         />
         <button type="button" aria-label={text('addUser')} disabled={locked || total >= 100 || busy || confirming} onClick={() => onChange(total + 1)}>
-          {LuPlus({ size: 15 })}
+          {LuPlus({ size: 15, 'aria-hidden': true })}
         </button>
       </div>
-      <p className="billing-seat-breakdown">{text('includedAndExtra', { included, extra })}</p>
-      <div className={twBillingProductPartPrice}>
+      <p id={`${inputId}-breakdown`} className="billing-seat-breakdown">{text('includedAndExtra', { included, extra })}</p>
+      {/* Announces the new total after the stepper buttons change the seat count. */}
+      <div className={twBillingProductPartPrice} aria-live="polite" aria-atomic="true">
         <strong>{rate == null ? text('notAvailable') : money(totalPeriod)}</strong>
         <span>{text(interval === 'yearly' ? 'perYear' : 'perMonth')}</span>
       </div>

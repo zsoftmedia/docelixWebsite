@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { formatCents, formatPercent } from "@/lib/numbers";
 import type { Locale } from "@/lib/site";
 import registerScreen from "../../public/images/product/docelix-austrian-cash-register-rksv.png";
 import { Icon } from "./Icon";
@@ -58,16 +59,8 @@ function ReceiptCode({ className }: { className: string }) {
 /** Product-led visual for the cash-register showcase: the real setup screen plus signed-receipt context. */
 export function CashRegisterShowcaseVisual({ locale }: { locale: Locale }) {
   const de = locale === "de";
-  const money = (cents: number) =>
-    new Intl.NumberFormat(de ? "de-AT" : "en-IE", {
-      style: "currency",
-      currency: "EUR",
-    }).format(cents / 100);
-  const percent = (value: number) =>
-    new Intl.NumberFormat(de ? "de-AT" : "en-IE", {
-      style: "percent",
-      maximumFractionDigits: 0,
-    }).format(value);
+  const money = (cents: number) => formatCents(cents, locale);
+  const percent = (share: number) => formatPercent(share * 100, locale, 0);
   const receiptTotal = receiptLines.reduce(
     (sum, line) => sum + line.qty * line.cents,
     0,

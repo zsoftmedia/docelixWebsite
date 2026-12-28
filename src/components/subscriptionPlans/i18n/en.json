@@ -121,7 +121,7 @@
       "monthly": "Monthly billing",
       "yearly": "Annual billing"
     },
-    "discount_off": "{{percent}}% off",
+    "discount_off": "{{percent}} off",
     "discount_once_note": "First payment only",
     "discount_recurring_note": "Every renewal",
     "feature_ids": {

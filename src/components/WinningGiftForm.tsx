@@ -221,7 +221,8 @@ export function WinningGiftForm({ locale }: { locale: Locale }) {
 
   const error = (field: GiftField) =>
     errors[field] ? (
-      <p id={`err-${field}`} className={twGiftFieldError}>
+      // Inside the <label>: aria-hidden keeps it out of the field name; aria-describedby still reads it once.
+      <p id={`err-${field}`} className={twGiftFieldError} aria-hidden="true">
         {errors[field]}
       </p>
     ) : null;

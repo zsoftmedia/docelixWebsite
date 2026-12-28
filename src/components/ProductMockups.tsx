@@ -1,4 +1,5 @@
 import { formatDate } from "@/lib/dates";
+import { formatPercent } from "@/lib/numbers";
 import {
   twAiDot,
   twAssignBox,
@@ -33,7 +34,7 @@ export function InvoiceReviewMockup({ locale }: { locale: "de" | "en" }) {
       </div>
     </div>
     <div className={twExtractPanel}>
-      <div className={twExtractHead}><span className={twAiDot}><Icon name="spark" size={15}/></span><span><strong>{de ? "Erkannte Daten" : "Extracted data"}</strong><small>{de ? "Bereit zur Prüfung" : "Ready for review"}</small></span><em>94%</em></div>
+      <div className={twExtractHead}><span className={twAiDot}><Icon name="spark" size={15}/></span><span><strong>{de ? "Erkannte Daten" : "Extracted data"}</strong><small>{de ? "Bereit zur Prüfung" : "Ready for review"}</small></span><em>{formatPercent(94, locale)}</em></div>
       {[de ? "Lieferant" : "Supplier", de ? "Rechnungsnummer" : "Invoice number", de ? "Rechnungsdatum" : "Invoice date", de ? "Bruttobetrag" : "Gross amount"].map((label, i) => <div className="field" key={label}><span>{label}</span><div>{["North Studio GmbH", "1048", formatDate("2026-09-18", locale, "medium"), "€ 1.248,00"][i]}<Icon name="check" size={15}/></div></div>)}
       <div className={twAssignBox}><span>{de ? "Kategorie & Konto" : "Category & account"}</span><strong>{de ? "Fremdleistungen · 4900" : "External services · 4900"}</strong></div>
       <span className="mock-button"><Icon name="check" size={17}/>{de ? "Prüfen und speichern" : "Review and save"}</span>
