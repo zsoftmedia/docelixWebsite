@@ -48,7 +48,7 @@ export function SubscriptionPlans({ locale }: { locale: Locale }) {
       catalogue={catalogue}
       interval={interval}
       onIntervalChange={setInterval}
-      locale={locale === 'de' ? 'de-AT' : 'en-GB'}
+      locale={locale}
       t={t}
       planHref={planHref}
       contactHref={`/${locale}/contact`}

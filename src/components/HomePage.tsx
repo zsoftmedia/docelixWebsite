@@ -141,7 +141,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <Icon name="check" size={16} />
                 {c.hero.offer.badge.replace(
                   "{date}",
-                  offerLastDay(offer.endsAt, de ? "de-AT" : "en-GB"),
+                  offerLastDay(offer.endsAt, locale),
                 )}
               </Link>
             )}

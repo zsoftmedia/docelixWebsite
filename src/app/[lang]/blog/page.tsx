@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/dates";
 import { twButton, twEyebrow, twSectionShell } from "@/styles/shared";
 import {
   twBlogCard,
@@ -34,7 +35,8 @@ export async function generateMetadata(props: { params: Promise<{ lang: string }
 export default async function BlogIndexPage(props: { params: Promise<{ lang: string }> }) { const params = await props.params;
   if (!isLocale(params.lang)) notFound();
   const de = params.lang === "de";
-  const posts = await getPublishedPosts(params.lang);
+  const locale = params.lang;
+  const posts = await getPublishedPosts(locale);
   return <main className={twBlogPage}>
     <section className={`${twBlogIntro} ${twSectionShell}`}>
       <span className={twEyebrow}>{de ? "Der Docelix Blog" : "The Docelix blog"}</span>
@@ -48,7 +50,7 @@ export default async function BlogIndexPage(props: { params: Promise<{ lang: str
             {/* eslint-disable-next-line @next/next/no-img-element -- cover images are on arbitrary hosts; next/image would need every host allowed */}
             <img src={post.cover_image_url} alt="" loading="lazy"/></div> : <div className={`${twBlogCardPartImage} ${twBlogCardPartImageVariantPlaceholder}`}><span>Docelix Journal</span></div>}
           <div className={twBlogCardPartBody}>
-            <span className={twBlogCardPartDate}>{post.published_at ? new Intl.DateTimeFormat(de ? "de-AT" : "en-AT", { dateStyle: "long" }).format(new Date(post.published_at)) : ""}</span>
+            <span className={twBlogCardPartDate}>{post.published_at ? formatDate(post.published_at, locale) : ""}</span>
             <h2>{post.title}</h2><p>{post.excerpt}</p>
             <span className={twBlogCardPartRead}>{de ? "Artikel lesen" : "Read article"} <span aria-hidden="true">→</span></span>
           </div>

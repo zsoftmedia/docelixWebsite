@@ -1,5 +1,6 @@
 "use client";
 
+import { formatDate, viennaDateKey } from "@/lib/dates";
 import {
   twAdminAlert,
   twAdminBlogLayout,
@@ -233,7 +234,7 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
     {tab === "requests" && <div className={twAdminRequests}>
       {requests.length === 0 && !busy && <div className={twAdminEmpty}><h2>{de ? "Noch keine Anfragen" : "No demo requests yet"}</h2><p>{de ? "Neue Anfragen aus dem Website-Formular erscheinen hier." : "New website requests will appear here."}</p></div>}
       {requests.map((request) => <article className={twAdminRequest} key={request.id}>
-        <div className={twAdminRequestPartMain}><div className={twAdminRequestPartHeading}><h2>{request.first_name} {request.last_name}</h2><time dateTime={request.created_at}>{new Intl.DateTimeFormat(de ? "de-AT" : "en-AT", { dateStyle: "medium", timeStyle: "short" }).format(new Date(request.created_at))}</time></div>
+        <div className={twAdminRequestPartMain}><div className={twAdminRequestPartHeading}><h2>{request.first_name} {request.last_name}</h2><time dateTime={request.created_at}>{formatDate(request.created_at, locale, "timestamp")}</time></div>
           <p className={twAdminRequestPartCompany}>{request.company}{request.team_size ? <span> · {de ? "Team" : "Team"} {request.team_size}</span> : null}</p>
           <a href={`mailto:${encodeURIComponent(request.email)}`}>{request.email}</a>
           {request.message && <p className={twAdminRequestPartMessage}>{request.message}</p>}
@@ -267,7 +268,7 @@ export function AdminDashboard({ locale }: { locale: Locale }) {
             <label>{de ? "Social-Media-Bild (optional)" : "Social image (optional)"}<input type="url" value={form.og_image_url} onChange={(event) => setForm((current) => ({ ...current, og_image_url: event.target.value }))} placeholder={form.cover_image_url || "https://…"}/><small>{de ? "Vorschaubild beim Teilen (1200 × 630 px). Leer: das Titelbild." : "Preview image when shared (1200 × 630 px). Empty: the cover image."}</small></label>
             <div className={twAdminFormGrid}>
               <label>{de ? "Fachlich geprüft von" : "Fact-checked by"}<input value={form.reviewed_by} maxLength={160} onChange={(event) => setForm((current) => ({ ...current, reviewed_by: event.target.value }))} placeholder={de ? "z. B. Mag. Maria Huber, Steuerberaterin" : "e.g. Mag. Maria Huber, tax adviser"}/></label>
-              <label>{de ? "Prüfdatum" : "Review date"}<input type="date" value={form.reviewed_at} max={new Date().toISOString().slice(0, 10)} onChange={(event) => setForm((current) => ({ ...current, reviewed_at: event.target.value }))}/></label>
+              <label>{de ? "Prüfdatum" : "Review date"}<input type="date" value={form.reviewed_at} max={viennaDateKey(new Date())} onChange={(event) => setForm((current) => ({ ...current, reviewed_at: event.target.value }))}/></label>
             </div>
             <small>{de ? "Nur ausfüllen, wenn eine fachkundige Person den Beitrag tatsächlich geprüft hat. Beides oder keines." : "Fill in only when a qualified person has actually checked the article. Both or neither."}</small>
             <div className="grid gap-2">

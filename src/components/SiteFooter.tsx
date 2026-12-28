@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/dates";
 import {
   twFooterBadge,
   twFooterBottom,
@@ -20,6 +21,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       <div><h3>{c.footer.company}</h3><Link href={`/${locale}/guide`}>{c.nav.guide}</Link><Link href={`/${locale}/blog`}>{c.nav.blog}</Link><Link href={`/${locale}/pricing`}>{c.nav.pricing}</Link><Link href={`/${locale}/demo`}>{c.nav.demo}</Link><Link href={`/${locale}/contact`}>{c.footer.contact}</Link></div>
       <div><h3>{c.footer.legal}</h3><Link href={`/${locale}/legal/privacy`}>{c.footer.privacy}</Link><Link href={`/${locale}/legal/imprint`}>{c.footer.imprint}</Link><Link href={`/${locale}/legal/cookies`}>{c.footer.cookies}</Link><CookieSettingsButton locale={locale}/></div>
     </div>
-    <div className={twFooterBottom}><span>© {new Date().getFullYear()} Docelix. {c.footer.rights}</span><span>Deutsch · English</span></div>
+    <div className={twFooterBottom}><span>© {formatDate(new Date(), locale, "year")} Docelix. {c.footer.rights}</span><span>Deutsch · English</span></div>
   </footer>;
 }

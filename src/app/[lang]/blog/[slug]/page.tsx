@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/dates";
 import { twButton, twButtonVariantSecondary, twEyebrow, twSectionShell } from "@/styles/shared";
 import {
   twBlogArticle,
@@ -134,7 +135,6 @@ export default async function BlogArticlePage(props: PageParams) {
   }
 
   const updatedAt = updatedAfterPublishing(post);
-  const formatDate = (value: string) => new Intl.DateTimeFormat(locale === "de" ? "de-AT" : "en-AT", { dateStyle: "long" }).format(new Date(value));
   const articlePath = `/blog/${post.slug}`;
   const sources = post.sources ?? [];
   const review = post.reviewed_by && post.reviewed_at ? { name: post.reviewed_by, date: post.reviewed_at } : null;
@@ -157,8 +157,8 @@ export default async function BlogArticlePage(props: PageParams) {
         <span className={twEyebrow}>{t.eyebrow}</span>
         <h1>{post.title}</h1>
         <p className={twBlogArticlePartExcerpt}>{post.excerpt}</p>
-        <div className={twBlogArticlePartByline}><span>{post.author_name || "Docelix"}</span>{post.published_at && <><span aria-hidden="true">·</span><time dateTime={post.published_at}>{formatDate(post.published_at)}</time></>}{updatedAt && <><span aria-hidden="true">·</span><span>{t.updated} <time dateTime={updatedAt}>{formatDate(updatedAt)}</time></span></>}</div>
-        {review && <p className={twBlogArticlePartReview}>{t.reviewed(review.name, formatDate(review.date))}</p>}
+        <div className={twBlogArticlePartByline}><span>{post.author_name || "Docelix"}</span>{post.published_at && <><span aria-hidden="true">·</span><time dateTime={post.published_at}>{formatDate(post.published_at, locale)}</time></>}{updatedAt && <><span aria-hidden="true">·</span><span>{t.updated} <time dateTime={updatedAt}>{formatDate(updatedAt, locale)}</time></span></>}</div>
+        {review && <p className={twBlogArticlePartReview}>{t.reviewed(review.name, formatDate(review.date, locale))}</p>}
       </header>
       {/* eslint-disable-next-line @next/next/no-img-element -- cover images are on arbitrary hosts */}
       {post.cover_image_url && <img className={twBlogArticlePartCover} src={post.cover_image_url} alt="" fetchPriority="high"/>}

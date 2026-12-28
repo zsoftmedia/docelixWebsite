@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/dates";
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/site";
 import { Icon, type IconName } from "./Icon";
@@ -145,7 +146,7 @@ export function FeatureScreen({ type, locale }: { type: string; locale: Locale }
             <Card>
               <small className="block text-[.6875rem] font-bold uppercase tracking-[.06em] text-brand-muted">{t("Empfänger", "Recipient")}</small>
               <strong className="mt-1 block text-[.78rem] text-brand-navy">Meridian Handels GmbH</strong>
-              <span className="text-[.68rem] text-brand-muted">{eur(2460)} · {t("fällig 15.01.2027", "due 15 Jan 2027")}</span>
+              <span className="text-[.68rem] text-brand-muted">{eur(2460)} · {t("fällig", "due")} {formatDate("2027-01-15", locale, "medium")}</span>
             </Card>
           </div>
         </div>
@@ -160,10 +161,10 @@ export function FeatureScreen({ type, locale }: { type: string; locale: Locale }
         </div>
         <Card>
           <Table head={[t("Rechnung", "Invoice"), t("Kunde", "Customer"), t("Fällig", "Due"), t("Betrag", "Amount"), "Status"]} align={["l", "l", "l", "r", "r"]} rows={[
-            ["RE-2048", "North Studio GmbH", t("02.12.2026", "2 Dec 2026"), eur(1248), <Pill key="p" tone="green">{t("Bezahlt", "Paid")}</Pill>],
-            ["RE-2047", "Alpen Works OG", t("10.12.2026", "10 Dec 2026"), eur(890), <Pill key="o" tone="red">{t("Überfällig · 12 Tage", "Overdue · 12 days")}</Pill>],
-            ["RE-2046", "Meridian Handels GmbH", t("08.01.2027", "8 Jan 2027"), eur(2460), <Pill key="b" tone="blue">{t("Offen", "Open")}</Pill>],
-            ["RE-2045", "Studio Lindner", t("15.12.2026", "15 Dec 2026"), eur(1000), <Pill key="r" tone="orange">{t("Erinnert", "Reminded")}</Pill>],
+            ["RE-2048", "North Studio GmbH", formatDate("2026-12-02", locale, "medium"), eur(1248), <Pill key="p" tone="green">{t("Bezahlt", "Paid")}</Pill>],
+            ["RE-2047", "Alpen Works OG", formatDate("2026-12-10", locale, "medium"), eur(890), <Pill key="o" tone="red">{t("Überfällig · 12 Tage", "Overdue · 12 days")}</Pill>],
+            ["RE-2046", "Meridian Handels GmbH", formatDate("2027-01-08", locale, "medium"), eur(2460), <Pill key="b" tone="blue">{t("Offen", "Open")}</Pill>],
+            ["RE-2045", "Studio Lindner", formatDate("2026-12-15", locale, "medium"), eur(1000), <Pill key="r" tone="orange">{t("Erinnert", "Reminded")}</Pill>],
           ]}/>
         </Card>
       </Frame>;
@@ -173,10 +174,10 @@ export function FeatureScreen({ type, locale }: { type: string; locale: Locale }
         <div className={grid2}>
           <Card title={t("Transaktionen", "Transactions")} action={<span className="text-[.6875rem] text-brand-muted">AT61 1904 3002 3457 3201</span>}>
             <Table head={[t("Datum", "Date"), t("Gegenpartei", "Counterparty"), t("Betrag", "Amount"), "Status"]} align={["l", "l", "r", "r"]} rows={[
-              [t("18.12.", "18 Dec"), "North Studio GmbH", <span key="a" className="font-bold text-brand-green">+{eur(1248)}</span>, <Pill key="m" tone="green">RE-2048</Pill>],
-              [t("17.12.", "17 Dec"), t("Büromiete Dezember", "Office rent December"), eur(-650), <Pill key="n" tone="orange">{t("Konto zuordnen", "Assign account")}</Pill>],
-              [t("16.12.", "16 Dec"), "Bürobedarf Huber", eur(-432), <Pill key="e" tone="green">ER-311</Pill>],
-              [t("15.12.", "15 Dec"), "Alpen Works OG", <span key="b" className="font-bold text-brand-green">+{eur(2180)}</span>, <Pill key="m2" tone="green">RE-2044</Pill>],
+              [formatDate("2026-12-18", locale, "day"), "North Studio GmbH", <span key="a" className="font-bold text-brand-green">+{eur(1248)}</span>, <Pill key="m" tone="green">RE-2048</Pill>],
+              [formatDate("2026-12-17", locale, "day"), t("Büromiete Dezember", "Office rent December"), eur(-650), <Pill key="n" tone="orange">{t("Konto zuordnen", "Assign account")}</Pill>],
+              [formatDate("2026-12-16", locale, "day"), "Bürobedarf Huber", eur(-432), <Pill key="e" tone="green">ER-311</Pill>],
+              [formatDate("2026-12-15", locale, "day"), "Alpen Works OG", <span key="b" className="font-bold text-brand-green">+{eur(2180)}</span>, <Pill key="m2" tone="green">RE-2044</Pill>],
             ]}/>
           </Card>
           <Card title={t("Buchungsvorschlag", "Suggested posting")} action={<Pill tone="blue">{t("Zur Prüfung", "For review")}</Pill>}>
@@ -226,10 +227,10 @@ export function FeatureScreen({ type, locale }: { type: string; locale: Locale }
         <div className={grid2}>
           <Card title={t("Zeiträume 2026", "Periods 2026")}>
             <Table head={[t("Zeitraum", "Period"), t("Fällig", "Due"), "Status", t("Zahllast", "Payable")]} align={["l", "l", "l", "r"]} rows={[
-              [t("November", "November"), t("15.01.2027", "15 Jan 2027"), <Pill key="r" tone="blue">{t("Bereit zur Prüfung", "Ready for review")}</Pill>, eur(2214.4)],
-              [t("Oktober", "October"), t("15.12.2026", "15 Dec 2026"), <Pill key="g" tone="green">{t("Abgegeben", "Submitted")}</Pill>, eur(1876.2)],
-              [t("September", "September"), t("16.11.2026", "16 Nov 2026"), <Pill key="g2" tone="green">{t("Abgegeben", "Submitted")}</Pill>, eur(1592)],
-              [t("August", "August"), t("15.10.2026", "15 Oct 2026"), <Pill key="g3" tone="green">{t("Abgegeben", "Submitted")}</Pill>, eur(2031.8)],
+              [t("November", "November"), formatDate("2027-01-15", locale, "medium"), <Pill key="r" tone="blue">{t("Bereit zur Prüfung", "Ready for review")}</Pill>, eur(2214.4)],
+              [t("Oktober", "October"), formatDate("2026-12-15", locale, "medium"), <Pill key="g" tone="green">{t("Abgegeben", "Submitted")}</Pill>, eur(1876.2)],
+              [t("September", "September"), formatDate("2026-11-16", locale, "medium"), <Pill key="g2" tone="green">{t("Abgegeben", "Submitted")}</Pill>, eur(1592)],
+              [t("August", "August"), formatDate("2026-10-15", locale, "medium"), <Pill key="g3" tone="green">{t("Abgegeben", "Submitted")}</Pill>, eur(2031.8)],
             ]}/>
           </Card>
           <Card title={t("November · Kennzahlen", "November · Key figures")}>
@@ -251,10 +252,10 @@ export function FeatureScreen({ type, locale }: { type: string; locale: Locale }
         </div>
         <Card>
           <Table head={[t("Anlage", "Asset"), t("Angeschafft", "Acquired"), t("Nutzungsdauer", "Useful life"), t("AfA p. a.", "Depr. p.a."), t("Buchwert", "Book value")]} align={["l", "l", "r", "r", "r"]} rows={[
-            [t("Firmenwagen E-Kombi", "Company car (EV)"), t("03/2025", "03/2025"), t("8 Jahre", "8 years"), eur(4500), eur(27000)],
-            [t("Notebooks (3 Stück)", "Laptops (3 units)"), t("01/2026", "01/2026"), t("3 Jahre", "3 years"), eur(1800), eur(3600)],
-            [t("Büroeinrichtung", "Office furniture"), t("09/2023", "09/2023"), t("10 Jahre", "10 years"), eur(720), eur(4680)],
-            [t("Registrierkasse mit Drucker", "Cash register with printer"), t("06/2026", "06/2026"), t("5 Jahre", "5 years"), eur(380), eur(1710)],
+            [t("Firmenwagen E-Kombi", "Company car (EV)"), formatDate("2025-03-01", locale, "month"), t("8 Jahre", "8 years"), eur(4500), eur(27000)],
+            [t("Notebooks (3 Stück)", "Laptops (3 units)"), formatDate("2026-01-01", locale, "month"), t("3 Jahre", "3 years"), eur(1800), eur(3600)],
+            [t("Büroeinrichtung", "Office furniture"), formatDate("2023-09-01", locale, "month"), t("10 Jahre", "10 years"), eur(720), eur(4680)],
+            [t("Registrierkasse mit Drucker", "Cash register with printer"), formatDate("2026-06-01", locale, "month"), t("5 Jahre", "5 years"), eur(380), eur(1710)],
           ]}/>
         </Card>
       </Frame>;

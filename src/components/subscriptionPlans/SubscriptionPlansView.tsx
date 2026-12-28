@@ -1,3 +1,4 @@
+import type { Locale } from '@/lib/site';
 import { twBillingProductPartAction } from "@/styles/shared";
 import { twBillingButton } from "@/styles/SubscriptionPlansView";
 import { type ReactNode, useState } from 'react';
@@ -42,7 +43,7 @@ export function SubscriptionPlansView({
   catalogue,
   interval,
   onIntervalChange,
-  locale,
+  locale: language,
   t,
   planHref,
   contactHref,
@@ -56,7 +57,7 @@ export function SubscriptionPlansView({
   catalogue: SubscriptionCatalogue;
   interval: BillingInterval;
   onIntervalChange: (interval: BillingInterval) => void;
-  locale: string;
+  locale: Locale;
   t: PlanTranslate;
   planHref?: (plan: BillingPlan, interval: BillingInterval, users?: number) => string;
   contactHref: string;
@@ -71,6 +72,7 @@ export function SubscriptionPlansView({
   const [users, setUsers] = useState(1);
   const core = catalogue.plans.filter((plan) => plan.kind === 'core').map((plan) => ({ ...plan, features: getPlanFeatures(plan) }));
   const ui = (key: string, values?: Record<string, unknown>) => t(`billingExtras.ui.${key}`, values);
+  const locale = language === 'de' ? 'de-AT' : 'en-GB';
   const money = (amount: number, currency = 'EUR') =>
     new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 }).format(amount);
   const period = t(`subscriptionPlans.period.${interval === 'monthly' ? 'month' : 'year'}`);
@@ -146,7 +148,7 @@ export function SubscriptionPlansView({
   );
   const startup = catalogue.freeStartup?.active ? catalogue.plans.find((plan) => plan.id === catalogue.freeStartup?.planId) : undefined;
   const end = catalogue.freeStartup?.endsAt;
-  const freeEnd = end ? offerLastDay(end, locale) : '';
+  const freeEnd = end ? offerLastDay(end, language) : '';
   const publicBilling = (
     <>
       {startup && (

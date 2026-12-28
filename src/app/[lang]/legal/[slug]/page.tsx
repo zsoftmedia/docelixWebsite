@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/dates";
 import { twEyebrow, twSectionShell } from "@/styles/shared";
 import { twLegalPage, twLegalUpdated } from "@/styles/legal";
 import type { Metadata } from "next";
@@ -40,7 +41,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: string; 
 
 function Imprint({ de }: { de: boolean }) {
   return <>
-    <p className={twLegalUpdated}>{de ? "Zuletzt aktualisiert: 15. Oktober 2026" : "Last updated: 15 October 2026"}</p>
+    <p className={twLegalUpdated}>{de ? "Zuletzt aktualisiert" : "Last updated"}: {formatDate("2026-10-15", de ? "de" : "en")}</p>
 
     <h2>{de ? "Diensteanbieter und Medieninhaber" : "Service provider and media owner"}</h2>
     <p>
@@ -160,7 +161,7 @@ function Imprint({ de }: { de: boolean }) {
 
 function PrivacyPolicy({ de }: { de: boolean }) {
   if (de) return <>
-    <p className={twLegalUpdated}>Zuletzt aktualisiert: 21. Dezember 2026</p>
+    <p className={twLegalUpdated}>Zuletzt aktualisiert: {formatDate("2026-12-21", "de")}</p>
     <p>
       Diese Datenschutzerklärung erläutert, wie die Berrinex FlexKapG personenbezogene Daten bei der Nutzung der
       Docelix-Website und der Docelix-Anwendung verarbeitet. Personenbezogene Daten sind alle Informationen, die sich
@@ -497,7 +498,7 @@ function PrivacyPolicy({ de }: { de: boolean }) {
   </>;
 
   return <>
-    <p className={twLegalUpdated}>Last updated: 21 December 2026</p>
+    <p className={twLegalUpdated}>Last updated: {formatDate("2026-12-21", "en")}</p>
     <p>
       This privacy policy explains how Berrinex FlexKapG processes personal data when you use the Docelix website and
       application. Personal data means any information relating to an identified or identifiable natural person.
@@ -815,7 +816,7 @@ function PrivacyPolicy({ de }: { de: boolean }) {
 
 function CookiePolicy({ de }: { de: boolean }) {
   return <>
-    <p className={twLegalUpdated}>{de ? "Zuletzt aktualisiert: 21. Dezember 2026" : "Last updated: 21 December 2026"}</p>
+    <p className={twLegalUpdated}>{de ? "Zuletzt aktualisiert" : "Last updated"}: {formatDate("2026-12-21", de ? "de" : "en")}</p>
     <h2>{de ? "Technisch notwendige Speicherung" : "Technically necessary storage"}</h2>
     <p>{de
       ? "Docelix verwendet Cookies sowie Local Storage und Session Storage nur, soweit dies für Anmeldung, Sicherheit, Spracheinstellungen, Benutzereinstellungen und die von Ihnen angeforderten Anwendungsfunktionen erforderlich ist. Session-Daten werden beim Ende der Sitzung entfernt; dauerhaft gespeicherte Einstellungen bleiben bis zur Löschung im Browser oder bis zur Abmeldung beziehungsweise Kontolöschung erhalten."

@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/dates";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { Locale } from "@/lib/site";
@@ -42,7 +43,6 @@ const copy = {
       lines: ["Büromaterial", "Druckerpapier", "Toner"],
       total: "Gesamt",
       fields: ["Lieferant", "Rechnungsnr.", "Datum", "Netto", "USt 20 %", "Gesamt"],
-      date: "18.12.2026",
       confidence: "98 % sicher",
       category: "Kategorie: Büromaterial",
     },
@@ -109,7 +109,6 @@ const copy = {
       lines: ["Office supplies", "Printer paper", "Toner"],
       total: "Total",
       fields: ["Supplier", "Invoice no.", "Date", "Net", "VAT 20 %", "Total"],
-      date: "18 Dec 2026",
       confidence: "98 % confidence",
       category: "Category: Office supplies",
     },
@@ -217,7 +216,7 @@ export function HeroProductFilm({ locale }: { locale: Locale }) {
                   <div className={s.uploadText}><b>{t.capture.file}</b><span>{t.capture.size}</span><span className={s.track}><span className={s.trackFill} style={at(0, 0.4)} /></span></div>
                 </div>
                 <div className={s.fields}>
-                  {[["Alpen Office GmbH"], ["AO-2026-0418"], [t.capture.date], [money(124000)], [money(24800)], [money(148800)]].map(([value], index) =>
+                  {[["Alpen Office GmbH"], ["AO-2026-0418"], [formatDate("2026-12-18", locale, "medium")], [money(124000)], [money(24800)], [money(148800)]].map(([value], index) =>
                     <div key={t.capture.fields[index]} className={s.field} style={at(0, 1.5 + index * 0.22)}><span>{t.capture.fields[index]}</span><b>{value}</b></div>)}
                 </div>
                 <div className={s.chipsRow}>
