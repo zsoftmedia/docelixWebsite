@@ -23,7 +23,7 @@ import {
 } from "@/styles/SiteHeader";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { copy, getFeatures } from "@/lib/content";
 import { appLoginUrl, type Locale } from "@/lib/site";
 import { Icon } from "./Icon";
@@ -33,6 +33,7 @@ import { Logo } from "./Logo";
 export function SiteHeader({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const [menuDismissed, setMenuDismissed] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const de = locale === "de";
   const current = pathname === `/${locale}` ? "features" : pathname.split("/")[2];
@@ -60,12 +61,21 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     mobile: ["Docelix für unterwegs", "Docelix on the go"],
   };
   const featureBySlug = new Map(features.map((feature) => [feature.slug, feature]));
-  return <header className={`${twSiteHeader} ${twSiteHeaderVariantPill}`}>
+  return <header className={`${twSiteHeader} ${twSiteHeaderVariantPill}`} onKeyDown={(event) => {
+    if (event.key !== "Escape" || !open) return;
+    setOpen(false);
+    menuButtonRef.current?.focus();
+  }}>
     <div className={twHeaderInner}>
       <Logo locale={locale} />
       <nav className={twDesktopNav} aria-label={de ? "Hauptnavigation" : "Main navigation"}>
         <div className={twNavDropdown} data-dismissed={menuDismissed} onClick={(event) => {
           if (event.target instanceof Element && event.target.closest("a")) setMenuDismissed(true);
+        }} onKeyDown={(event) => {
+          if (event.key !== "Escape") return;
+          // Focus the top link first: focusing it reopens the menu, dismissing afterwards wins.
+          event.currentTarget.querySelector("a")?.focus();
+          setMenuDismissed(true);
         }}>
           <Link onMouseEnter={() => setMenuDismissed(false)} onFocus={() => setMenuDismissed(false)} className={navClass("features")} aria-current={current === "features" && pathname !== `/${locale}` ? "page" : undefined} href={`/${locale}/features`}>{c.nav.features}<Icon className={twNavChevron} name="chevron" size={16}/></Link>
           <div className={twMegaMenu}>
@@ -107,7 +117,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         <LanguageSwitcher locale={locale}/>
         <a className={`${twTextLink} ${twDesktopOnly}`} href={appLoginUrl}>{c.nav.signIn}</a>
         <Link className={`${twButton} ${twButtonVariantSmall} header-demo ${twDesktopOnly}`} href={`/${locale}/demo`}>{bookDemo}<Icon name="arrow" size={18}/></Link>
-        <button className={twMobileMenuButton} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? (de ? "Menü schließen" : "Close menu") : (de ? "Menü öffnen" : "Open menu")}><Icon name={open ? "close" : "menu"}/></button>
+        <button ref={menuButtonRef} type="button" className={twMobileMenuButton} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? (de ? "Menü schließen" : "Close menu") : (de ? "Menü öffnen" : "Open menu")}><Icon name={open ? "close" : "menu"}/></button>
       </div>
     </div>
     {open && <nav id="mobile-nav" className={twMobileNav} aria-label={de ? "Mobile Navigation" : "Mobile navigation"}>
